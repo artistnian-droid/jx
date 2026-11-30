@@ -1,13 +1,13 @@
 {
   "stats": {
     "inputs": 6,
-    "sites_in": 483,
-    "sites_out": 138,
-    "sites_deduped": 85,
-    "dup_configs": 1,
+    "sites_in": 372,
+    "sites_out": 131,
+    "sites_deduped": 32,
+    "dup_configs": 2,
     "api_resolved": 12,
     "jar_kept": 0,
-    "jar_added": 124,
+    "jar_added": 117,
     "ext_resolved": 5,
     "cred_stripped": 0,
     "per_source": {
@@ -15,25 +15,19 @@
         "label": "嗷呜",
         "sites_in": 84,
         "sites_kept": 45,
-        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/8273a7a3-e148-4d4c-ac7a-e3dbd5f020"
+        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f"
       },
       "aowu_mirror": {
         "label": "嗷呜（镜像）",
         "sites_in": 84,
         "sites_kept": 0,
-        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/8273a7a3-e148-4d4c-ac7a-e3dbd5f020"
+        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f"
       },
       "moyu": {
         "label": "摸鱼",
-        "sites_in": 111,
-        "sites_kept": 60,
-        "spider": "https://qiniu.gongxueyun.com/upload/2371282/2026-11-12/noknow/759250805_1_179450"
-      },
-      "moyu_y456y": {
-        "label": "摸鱼（备用）",
         "sites_in": 104,
-        "sites_kept": 0,
-        "spider": "https://qiniu.gongxueyun.com/upload/2371282/2026-11-12/noknow/759250805_1_179450"
+        "sites_kept": 53,
+        "spider": "https://qiniu.gongxueyun.com/upload/4919333/2026-11-29/report/905948676_2_179595"
       },
       "tianshen": {
         "label": "天神",
@@ -43,24 +37,25 @@
       }
     },
     "dup_config_names": [
+      "moyu_y456y 与 moyu 内容相同",
       "tianshen_proxy 与 tianshen 内容相同"
     ],
-    "unique_configs": 5,
+    "unique_configs": 4,
     "excluded": {
-      "用户点名": 128,
-      "直播": 6,
-      "体育": 17,
-      "音乐": 18,
-      "听书": 22,
-      "课堂": 22,
-      "网盘": 49
+      "用户点名": 106,
+      "直播": 5,
+      "体育": 12,
+      "音乐": 13,
+      "听书": 19,
+      "课堂": 18,
+      "网盘": 38
     },
     "headers": 2,
     "lives": 0,
     "parses": 0,
     "rules": 9,
     "flags": 33,
-    "output_bytes": 74081,
+    "output_bytes": 70411,
     "output_file": "/home/runner/work/jx/jx/JX.json"
   },
   "fetch_report": {
@@ -79,13 +74,13 @@
     "aowu_mirror": {
       "label": "嗷呜（镜像）",
       "url": "https://9763.kstore.vip/aowu.json",
-      "status": "HTTP 200, 23128 bytes / 解码 json/single",
+      "status": "HTTP 200, 23131 bytes / 解码 json/single",
       "cached": false
     },
     "moyu": {
       "label": "摸鱼",
       "url": "https://6800.kstore.vip/fish.json",
-      "status": "HTTP 200, 37089 bytes / 解码 json/single",
+      "status": "HTTP 200, 34922 bytes / 解码 json/single",
       "cached": false
     },
     "moyu_y456y": {
