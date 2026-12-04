@@ -12,7 +12,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "Guazi",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "⚙️┃配置┃中心",
@@ -22,7 +22,7 @@
             "searchable": 0,
             "quickSearch": 0,
             "changeable": 0,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📂️┃资源┃中心",
@@ -32,7 +32,7 @@
             "searchable": 0,
             "quickSearch": 0,
             "changeable": 0,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🔥┃短剧┃推荐",
@@ -44,7 +44,7 @@
             "changeable": 0,
             "genre": "shortdrama",
             "ext": "Hgdh",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🔥┃经典┃推荐",
@@ -55,7 +55,7 @@
             "quickSearch": 0,
             "changeable": 0,
             "ext": "Xxxg",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🔥┃下饭┃推荐",
@@ -65,7 +65,7 @@
             "searchable": 0,
             "quickSearch": 0,
             "changeable": 0,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🌟┃玩偶┃4 K",
@@ -76,7 +76,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "woWogg",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🌟┃木偶┃4 K",
@@ -87,38 +87,29 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "moWobg",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
-            "name": "🚀┃韩剧┃秒播",
-            "key": "aowu_Hxq",
+            "name": "🍿┃橘汁┃4 K",
+            "key": "aowu_AppPtbJuzhi",
             "type": 3,
-            "api": "csp_HxqAmns",
+            "api": "csp_AppPtbAmns",
             "searchable": 1,
             "quickSearch": 1,
             "changeable": 1,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "ext": "Juzhi",
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
-            "name": "🚀┃金牌┃秒播",
-            "key": "aowu_JinPai",
+            "name": "🍿┃雪梨┃4 K",
+            "key": "aowu_AppPtbXpguo",
             "type": 3,
-            "api": "csp_JinPaiAmns",
+            "api": "csp_AppPtbAmns",
             "searchable": 1,
             "quickSearch": 1,
             "changeable": 1,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
-        },
-        {
-            "name": "🚀┃秋天┃秒播",
-            "key": "aowu_NewGrV2",
-            "type": 3,
-            "api": "csp_NewGrV2Amns",
-            "searchable": 1,
-            "quickSearch": 1,
-            "changeable": 1,
-            "ext": "NewGrV2",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "ext": "Xpguo",
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📦┃师兄┃APP",
@@ -129,7 +120,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "AppV7Dsx",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📦┃浮舟┃APP",
@@ -140,7 +131,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "AppV7Fz",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📦┃星野┃APP",
@@ -151,7 +142,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "AppV7Xy",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📦┃织锦┃APP",
@@ -162,7 +153,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "AppV7Zjdr",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📦┃玄珠┃APP",
@@ -173,7 +164,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "AppV7Xyz",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📦┃衔梦┃APP",
@@ -184,7 +175,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "AppV7Xnm",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📦┃鸣泉┃APP",
@@ -195,7 +186,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "AppV7Mtq",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📦┃琳琅┃APP",
@@ -206,7 +197,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "AppV7Llq",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📦┃衔石┃APP",
@@ -217,7 +208,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "AppV7Xsz",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📦┃星海┃APP",
@@ -228,7 +219,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "AppV7Xhr",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "💎┃花卷┃4 K",
@@ -239,7 +230,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "PanHj",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "💎┃多多┃4 K",
@@ -250,7 +241,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "ddWobg",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "💎┃虎斑┃4 K",
@@ -261,7 +252,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "hbWobg",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "💎┃蜡笔┃4 K",
@@ -272,7 +263,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "lbWobg",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "💎┃原盘┃4 K",
@@ -283,7 +274,38 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "Zhinan",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
+        },
+        {
+            "name": "🚀┃韩剧┃秒播",
+            "key": "aowu_Hxq",
+            "type": 3,
+            "api": "csp_HxqAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
+        },
+        {
+            "name": "🚀┃金牌┃秒播",
+            "key": "aowu_JinPai",
+            "type": 3,
+            "api": "csp_JinPaiAmns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
+        },
+        {
+            "name": "🚀┃冬天┃秒播",
+            "key": "aowu_NewGrV2",
+            "type": 3,
+            "api": "csp_NewGrV2Amns",
+            "searchable": 1,
+            "quickSearch": 1,
+            "changeable": 1,
+            "ext": "NewGrV2",
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🐱┃牛来┃动漫",
@@ -293,7 +315,7 @@
             "searchable": 1,
             "quickSearch": 1,
             "changeable": 1,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🛸┃厂长┃蓝光",
@@ -304,7 +326,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "Czzy",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🛸┃LBV┃蓝光",
@@ -315,7 +337,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "Libvio",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📽️┃豪堪┃短剧",
@@ -326,7 +348,7 @@
             "quickSearch": 0,
             "changeable": 1,
             "genre": "shortdrama",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "📽️┃盒马┃短剧",
@@ -337,18 +359,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "genre": "shortdrama",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
-        },
-        {
-            "name": "🔆┃橘汁┃快速",
-            "key": "aowu_Juzhi",
-            "type": 3,
-            "api": "csp_JuzhiAmns",
-            "searchable": 1,
-            "quickSearch": 1,
-            "changeable": 1,
-            "ext": "Juzhi",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🔆┃热播┃快速",
@@ -359,7 +370,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "Rbys",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🔆┃杜北┃快速",
@@ -370,7 +381,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "Dubk",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🔆┃荐片┃快速",
@@ -381,7 +392,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "ext": "JPian",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🔆┃爱看┃采集",
@@ -391,7 +402,7 @@
             "searchable": 1,
             "quickSearch": 1,
             "changeable": 1,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🏆┃瓜子┃体育",
@@ -402,7 +413,7 @@
             "quickSearch": 0,
             "changeable": 1,
             "ext": "GuaziLive",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🏆┃飞球┃体育",
@@ -412,7 +423,7 @@
             "searchable": 1,
             "quickSearch": 1,
             "changeable": 1,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🏆┃咖啡┃体育",
@@ -422,7 +433,7 @@
             "searchable": 0,
             "quickSearch": 0,
             "changeable": 1,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🎉┃合集┃哔哩",
@@ -441,7 +452,7 @@
                 "type": "rect",
                 "ratio": 1.433
             },
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🎸┃橙子┃音乐",
@@ -451,7 +462,7 @@
             "searchable": 1,
             "quickSearch": 1,
             "changeable": 0,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🎸┃酷狗┃音乐",
@@ -462,7 +473,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "genre": "music",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🎸┃酷听┃音乐",
@@ -473,7 +484,7 @@
             "quickSearch": 1,
             "changeable": 1,
             "genre": "music",
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🏪┃应用┃商店",
@@ -483,7 +494,7 @@
             "searchable": 0,
             "quickSearch": 0,
             "changeable": 0,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "name": "🏪┃壁纸┃商店",
@@ -493,7 +504,7 @@
             "searchable": 0,
             "quickSearch": 0,
             "changeable": 0,
-            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/afff07ba-f997-427e-a4af-f4ccad891f78.png;md5;ae34b27a6f05ce1dbc413f1615ab1960"
+            "jar": "https://nos.netease.com/vcloud-statistic/nrtc/18d5d81c-476f-40ad-8f2d-408375d5edd6.png;md5;d3ad3d3b1201404e70f7a6617d7e5f6b"
         },
         {
             "key": "hdr_tianshen",
@@ -504,10 +515,32 @@
             "changeable": 0
         },
         {
-            "key": "tianshen_bl",
-            "name": "❤小哩｜4K测试",
+            "key": "tianshen_咕噜",
+            "name": "♨️咕噜｜4K线路",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/bl.py"
+            "api": "csp_Gulu",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
+        },
+        {
+            "key": "tianshen_布布",
+            "name": "♨️布布｜4K线路",
+            "type": 3,
+            "api": "csp_YunDuo",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": {
+                "host": "https://323433ssdfd.top",
+                "finger": "WF-2c064bc5b3400788f31b848849bc3a60f835423ba2dfe69d7ea93974c216e4f2",
+                "aid": "com.web.player",
+                "sk": "WEB-50a8e9c84a1dc05669a692ded99a2dac46527229e607a7be15db88dbc59059d1",
+                "client": "8f3d2a1c7b6e5d4c9a0b1f2e3d4c5b6a",
+                "sign": "ddtvf65f3a83d6d9ad6f"
+            },
+            "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
         },
         {
             "key": "tianshen_半日99",
@@ -579,20 +612,10 @@
             "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
         },
         {
-            "key": "tianshen_剧下饭",
-            "name": "♨️下饭｜4K线路",
+            "key": "tianshen_bl",
+            "name": "♨️小哩｜4K测试",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/jxf.py"
-        },
-        {
-            "key": "tianshen_咕噜",
-            "name": "♨️咕噜｜4K线路",
-            "type": 3,
-            "api": "csp_Gulu",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1,
-            "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
+            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/bl.py"
         },
         {
             "key": "tianshen_瓜子影视",
@@ -602,34 +625,30 @@
             "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
         },
         {
-            "key": "tianshen_妙看",
-            "name": "🌀妙看｜1920",
+            "key": "tianshen_师兄",
+            "name": "🌀师兄｜1920",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/4kvms.py"
-        },
-        {
-            "key": "tianshen_布布",
-            "name": "🌀布布｜1920",
-            "type": 3,
-            "api": "csp_YunDuo",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1,
+            "api": "csp_AppV7",
             "ext": {
-                "host": "https://323433ssdfd.top",
-                "finger": "WF-2c064bc5b3400788f31b848849bc3a60f835423ba2dfe69d7ea93974c216e4f2",
-                "aid": "com.web.player",
-                "sk": "WEB-50a8e9c84a1dc05669a692ded99a2dac46527229e607a7be15db88dbc59059d1",
-                "client": "8f3d2a1c7b6e5d4c9a0b1f2e3d4c5b6a",
-                "sign": "ddtvf65f3a83d6d9ad6f"
+                "host": "http://app2.dsx.ac/ndsx.php",
+                "version": "4.0.6",
+                "version_number": "4006",
+                "pk_id": "com.qdsj.zxt.hzjc",
+                "build_time": "1790053427039",
+                "sign_md5": "56a4bb80bd67422e9c5b48f003d445c8",
+                "apk_length": "59954699",
+                "platform": "",
+                "platform_version": "TP1A.220624.014",
+                "user_agent": "Dart/3.11 (dart:io)",
+                "private_key": "MIICdgIBADANBgkqhkiG9w0BAQEFAASCAmAwggJcAgEAAoGBAO9omsi+ys7fmBH3w1d0DfvRAQlj0wLB1BI3Xsb9WSiu4lEc1Me+XubnzTxaQPCBbnuZURerRrO981n9GhsQkDcWmtW+X1mpCllOWt8bbnWwKPsHqemRFxncDWE/d0nA9yrZn6nLVy/J7DJ3cVJlIs9bNLArqEiR8KVrAf1PNSLXAgMBAAECgYBGPn3z2q8s5cP7uaOSHFYiBZ/1PlniXDa6JY7ked9YJX/35qqz9LJps6evRpf5OTDOiRyXAkUbZedqBu5K9KArSGVyxp/Vym4b0siEVeM8qq9Gbf74lHPH+L+X/NmXemydwZHR1lU9PiLJVMsh8o6aAazkB8ijZcsNMyYZUSH36QJBAPvHq511Uz45lx5BtVSZClcUnqPRFSmNnRdjATikDzFTObemnGJU3eL/7VIPWtjEj9LvGP/WyX6gyo1zKc8BRtUCQQDza9oFnSmMHPkvrll/zMxcy3FeOTW0hctBhdIMbBmjJJyhlfTmBOvxwm8I91F05ydkSZ1yLuLhAjLxbjqs2fD7AkB/KOHQvW+UTqu22ULGfiCNyFkyrSc9/EqphBQa0ijmJX1R9nCm7Ou/eLgYKK8eKW/l/WGn3IeZT4XdGJu185QdAkBthqmivQRktuSoP5qlllCdsCxiaPtxLoI2CTBpxnoCngab7g0zMiO3s/Sh5CYSo69lwHnHVrFe7M5fM2nTPHzhAkEAiJETUvYFwCVKNGTYMzUg7v3QblqYXB+IhzcU37sHZOn6a46V5eJDadavIvuEmoxJHWTybi+1ZkN7LeUUg4ylCw=="
             },
             "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
         },
         {
-            "key": "tianshen_多多",
-            "name": "🌀多多｜1920",
+            "key": "tianshen_妙看",
+            "name": "🌀妙看｜1920",
             "type": 3,
-            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/dd.py"
+            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/4kvms.py"
         },
         {
             "key": "tianshen_高清点播",
@@ -642,6 +661,17 @@
             "name": "🌀星辰｜1920",
             "type": 3,
             "api": "csp_XingChen",
+            "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
+        },
+        {
+            "key": "tianshen_厂长影视",
+            "name": "🌀厂长｜1920",
+            "type": 3,
+            "api": "csp_Czsapp",
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+            "ext": "https://www.4kcz.com",
             "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
         },
         {
@@ -729,7 +759,7 @@
             "name": "🌀金牌｜1920",
             "type": 3,
             "api": "csp_Jpys",
-            "ext": "https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.sizhengxt.com,https://m.jiabaide.cn",
+            "ext": "https://www.sunnafh.com,https://m.sizhengxt.com,https://m.jiabaide.cn",
             "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
         },
         {
@@ -794,6 +824,20 @@
             "type": 3,
             "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/hgdj.py",
             "genre": "shortdrama"
+        },
+        {
+            "key": "tianshen_漫国动漫",
+            "name": "🌈漫国｜动漫",
+            "type": 3,
+            "api": "csp_AnimeGHG",
+            "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
+        },
+        {
+            "key": "tianshen_赏月动漫",
+            "name": "🌈赏月｜动漫",
+            "type": 3,
+            "api": "csp_AnimeTsukimi",
+            "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
         },
         {
             "key": "tianshen_哔哩合集",
