@@ -77,17 +77,17 @@
       "status": "HTTP 200, 14854 bytes / 解码 json/single",
       "cached": false
     },
-    "moyu_y456y": {
-      "label": "摸鱼（备用）",
-      "url": "http://www.y456y.com",
-      "status": "HTTP 200, 34922 bytes / 解码 json/single",
-      "cached": false
-    },
     "moyu": {
       "label": "摸鱼",
       "url": "https://6800.kstore.vip/fish.json",
       "status": "拉取失败(HTTP 401)，用缓存",
       "cached": true
+    },
+    "moyu_y456y": {
+      "label": "摸鱼（备用）",
+      "url": "http://www.y456y.com",
+      "status": "HTTP 200, 34922 bytes / 解码 json/single",
+      "cached": false
     },
     "aowu": {
       "label": "嗷呜",
