@@ -2,12 +2,12 @@
   "stats": {
     "inputs": 6,
     "sites_in": 382,
-    "sites_out": 137,
+    "sites_out": 138,
     "sites_deduped": 35,
     "dup_configs": 2,
     "api_resolved": 10,
     "jar_kept": 0,
-    "jar_added": 125,
+    "jar_added": 126,
     "ext_resolved": 5,
     "cred_stripped": 0,
     "per_source": {
@@ -32,7 +32,7 @@
       "tianshen": {
         "label": "天神",
         "sites_in": 104,
-        "sites_kept": 33,
+        "sites_kept": 34,
         "spider": "https://raw.githubusercontent.com/IY-CPU/IY/main/spider.jar"
       }
     },
@@ -45,7 +45,7 @@
       "用户点名": 105,
       "直播": 5,
       "体育": 12,
-      "音乐": 12,
+      "音乐": 11,
       "听书": 19,
       "课堂": 18,
       "网盘": 41
@@ -55,7 +55,7 @@
     "parses": 0,
     "rules": 9,
     "flags": 33,
-    "output_bytes": 74083,
+    "output_bytes": 74689,
     "output_file": "/home/runner/work/jx/jx/JX.json"
   },
   "fetch_report": {
@@ -77,17 +77,17 @@
       "status": "HTTP 200, 14981 bytes / 解码 json/single",
       "cached": false
     },
-    "moyu_y456y": {
-      "label": "摸鱼（备用）",
-      "url": "http://www.y456y.com",
-      "status": "HTTP 200, 34922 bytes / 解码 json/single",
-      "cached": false
-    },
     "moyu": {
       "label": "摸鱼",
       "url": "https://6800.kstore.vip/fish.json",
       "status": "拉取失败(HTTP 401)，用缓存",
       "cached": true
+    },
+    "moyu_y456y": {
+      "label": "摸鱼（备用）",
+      "url": "http://www.y456y.com",
+      "status": "HTTP 200, 34922 bytes / 解码 json/single",
+      "cached": false
     },
     "aowu": {
       "label": "嗷呜",
