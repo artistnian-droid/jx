@@ -67,9 +67,16 @@ EXCLUDE_NAME = {
 DROP_LIVES = True
 # 解析接口（2026-11-24 用户：没用）：全部去掉，不合并任何 parses。
 DROP_PARSES = True
-# 音乐留 3 个；其余同类站点全部去掉。key 为合并后的完整 key（接口前缀_原 key）。
+# 音乐留嗷呜 3 个 + 摸鱼初心音乐（2026-12-12 用户要求加入，改名 MV）；
+# 其余同类站点全部去掉。key 为合并后的完整 key（接口前缀_原 key）。
+# 摸鱼主源+备用都列，防备用冒泡；同 (type, api, ext) 去重后只留一个。
 SPORTS_KEEP = {'aowu_GuaziLive', 'aowu_FeiqLive', 'aowu_KafLive'}
-MUSIC_KEEP = {'aowu_KuGou', 'aowu_Kuwo', 'aowu_Czyy'}
+MUSIC_KEEP = {'aowu_KuGou', 'aowu_Kuwo', 'aowu_Czyy',
+              'moyu_ChuXin', 'moyu_y456y_ChuXin'}
+# 站点改名（2026-12-12 用户要求）：摸鱼初心音乐显示为 MV。key 为完整 key，
+# 主源+备用两个 cid 都覆盖。
+SITE_RENAME = {'moyu_ChuXin': '🎵┃MV┃初心',
+               'moyu_y456y_ChuXin': '🎵┃MV┃初心'}
 # 嗷呜网盘留 7 个（2026-11-23 用户要求加回 9 个，排除闪电；2026-11-26 又去掉
 # 飞鱼盘搜/觅寻盘搜，见 REMOVE_KEYS）。其余 7 个（玩偶/木偶/花卷/多多/虎斑/
 # 蜡笔/原盘）绕过网盘和 💎4K 过滤。用户同时点名的 Sed/观影/
@@ -430,6 +437,9 @@ def sanitize_site(site, prefix, base_url, spider_url, stats):
     s = dict(site)
     key = str(s.get('key', ''))
     s['key'] = f'{prefix}_{key}' if key else prefix
+    # 站点改名（完整 key 匹配，见 SITE_RENAME）
+    if s['key'] in SITE_RENAME:
+        s['name'] = SITE_RENAME[s['key']]
 
     # type 归一化：字符串数字转 int
     t = s.get('type')
