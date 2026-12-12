@@ -72,11 +72,15 @@ DROP_PARSES = True
 # 摸鱼主源+备用都列，防备用冒泡；同 (type, api, ext) 去重后只留一个。
 SPORTS_KEEP = {'aowu_GuaziLive', 'aowu_FeiqLive', 'aowu_KafLive'}
 MUSIC_KEEP = {'aowu_KuGou', 'aowu_Kuwo', 'aowu_Czyy',
-              'moyu_ChuXin', 'moyu_y456y_ChuXin'}
+              'moyu_ChuXin', 'moyu_y456y_ChuXin',
+              'tianshen_IY音乐台', 'tianshen_proxy_IY音乐台'}
 # 站点改名（2026-12-12 用户要求）：摸鱼初心音乐显示为 MV。key 为完整 key，
-# 主源+备用两个 cid 都覆盖。
+# 主源+备用两个 cid 都覆盖。天神 IY音乐台（csp_Bili，含 MV合集分类）
+# 改名 MV金曲做 MV 主站，初心做备。
 SITE_RENAME = {'moyu_ChuXin': '🎵┃MV┃初心',
-               'moyu_y456y_ChuXin': '🎵┃MV┃初心'}
+               'moyu_y456y_ChuXin': '🎵┃MV┃初心',
+               'tianshen_IY音乐台': '🎵┃MV┃金曲',
+               'tianshen_proxy_IY音乐台': '🎵┃MV┃金曲'}
 # 嗷呜网盘留 7 个（2026-11-23 用户要求加回 9 个，排除闪电；2026-11-26 又去掉
 # 飞鱼盘搜/觅寻盘搜，见 REMOVE_KEYS）。其余 7 个（玩偶/木偶/花卷/多多/虎斑/
 # 蜡笔/原盘）绕过网盘和 💎4K 过滤。用户同时点名的 Sed/观影/
