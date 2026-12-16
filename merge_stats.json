@@ -1,27 +1,27 @@
 {
   "stats": {
     "inputs": 6,
-    "sites_in": 379,
-    "sites_out": 135,
-    "sites_deduped": 35,
+    "sites_in": 381,
+    "sites_out": 136,
+    "sites_deduped": 36,
     "dup_configs": 2,
     "api_resolved": 10,
     "jar_kept": 0,
-    "jar_added": 123,
+    "jar_added": 124,
     "ext_resolved": 5,
     "cred_stripped": 0,
     "per_source": {
       "aowu": {
         "label": "嗷呜",
-        "sites_in": 87,
-        "sites_kept": 48,
-        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/c7d4ffca-14e3-489f-a385-839171aecd"
+        "sites_in": 88,
+        "sites_kept": 49,
+        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a5"
       },
       "aowu_mirror": {
         "label": "嗷呜（镜像）",
-        "sites_in": 87,
+        "sites_in": 88,
         "sites_kept": 0,
-        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/c7d4ffca-14e3-489f-a385-839171aecd"
+        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/e9f0b09b-f21d-4da7-935d-5c23f864a5"
       },
       "moyu": {
         "label": "摸鱼",
@@ -55,7 +55,7 @@
     "parses": 0,
     "rules": 9,
     "flags": 33,
-    "output_bytes": 73359,
+    "output_bytes": 73791,
     "output_file": "/home/runner/work/jx/jx/JX.json"
   },
   "fetch_report": {
@@ -71,16 +71,16 @@
       "status": "HTTP 200, 99264 bytes / 解码 image-tail-b64/single",
       "cached": false
     },
+    "aowu_mirror": {
+      "label": "嗷呜（镜像）",
+      "url": "https://9763.kstore.vip/aowu.json",
+      "status": "HTTP 200, 15131 bytes / 解码 json/single",
+      "cached": false
+    },
     "moyu": {
       "label": "摸鱼",
       "url": "https://6800.kstore.vip/fish.json",
       "status": "HTTP 200, 34071 bytes / 解码 json/single",
-      "cached": false
-    },
-    "aowu_mirror": {
-      "label": "嗷呜（镜像）",
-      "url": "https://9763.kstore.vip/aowu.json",
-      "status": "HTTP 200, 14981 bytes / 解码 json/single",
       "cached": false
     },
     "moyu_y456y": {
@@ -92,7 +92,7 @@
     "aowu": {
       "label": "嗷呜",
       "url": "http://www.2525666.xyz/tv",
-      "status": "HTTP 200, 21296 bytes / 解码 image-tail-b64/single",
+      "status": "HTTP 200, 21496 bytes / 解码 image-tail-b64/single",
       "cached": false
     }
   }
