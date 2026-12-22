@@ -2,7 +2,7 @@
 
 # TVBox 接口聚合
 
-把 5 条 TVBox 影视线路（嗷呜、摸鱼、潇洒、天神、饭太硬）合并成一个配置文件，每天自动刷新，电视每次加载都是最新版。
+把 3 条 TVBox 影视线路（嗷呜、天神、摸鱼）合并成一个配置文件，每天自动刷新，电视每次加载都是最新版。
 
 每天北京时间 10:00 由 GitHub Actions 自动重新拉取并合并，电视每次加载都是最新版。
 
@@ -18,7 +18,7 @@ https://cdn.jsdelivr.net/gh/artistnian-droid/jx@main/JX.json
 
 ## 当前规模
 
-- 5 条线路参与合并（嗷呜、摸鱼、潇洒、天神、饭太硬），每条线都有一条备用接口（主源挂了备用自动顶上，平时去重后不重复显示）
+- 3 条线路参与合并（嗷呜、天神、摸鱼），每条线都有一条备用接口（主源挂了备用自动顶上，平时去重后不重复显示）
 - 约 220 个站点（去重后），19 条解析线路（直播频道已全部去掉）
 - 顶层 spider 为嗷呜新版 loader；各站点保留自己接口的 jar
 
@@ -26,13 +26,13 @@ https://cdn.jsdelivr.net/gh/artistnian-droid/jx@main/JX.json
 
 ## 增删接口
 
-`sources.json` 里只有 11 条在用的线（5 条线 + 各自的备用源）。真正决定哪些接口进合并的是 `merge.py` 里的 `KEEP_CIDS` 白名单。想加新接口时，在 `sources.json` 里加一条，再把它的 cid 加进 `KEEP_CIDS`，然后手动推送一次 JX.json。
+`sources.json` 里只有 6 条在用的源（3 条线 + 各自的备用源）。真正决定哪些接口进合并的是 `merge.py` 里的 `KEEP_CIDS` 白名单。想加新接口时，在 `sources.json` 里加一条，再把它的 cid 加进 `KEEP_CIDS`，然后手动推送一次 JX.json。
 
 ## 文件说明
 
 - `merge.py`：拉取 + 解码 + 合并流水线（`python3 merge.py` 全量刷新）
 - `decode.py`：配置解码器（纯 JSON、图片尾部 base64、TVBox 加密、整文件 base64、gzip）
-- `sources.json`：在用的 11 条接口清单
+- `sources.json`：在用的 6 条接口清单
 - `urlmap.json`：多仓订阅展开映射
 - `decoded/`：各接口解码后的缓存（拉取失败时用缓存顶替，保证不断供）
 - `JX.json`：合并后的最终配置（电视加载这个）
