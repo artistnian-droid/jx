@@ -71,12 +71,6 @@
       "status": "HTTP 200, 95892 bytes / 解码 image-tail-b64/single",
       "cached": false
     },
-    "moyu_y456y": {
-      "label": "摸鱼（备用）",
-      "url": "http://www.y456y.com",
-      "status": "HTTP 200, 34071 bytes / 解码 json/single",
-      "cached": false
-    },
     "aowu_mirror": {
       "label": "嗷呜（镜像）",
       "url": "https://9763.kstore.vip/aowu.json",
@@ -86,6 +80,12 @@
     "moyu": {
       "label": "摸鱼",
       "url": "https://6800.kstore.vip/fish.json",
+      "status": "HTTP 200, 34071 bytes / 解码 json/single",
+      "cached": false
+    },
+    "moyu_y456y": {
+      "label": "摸鱼（备用）",
+      "url": "http://www.y456y.com",
       "status": "HTTP 200, 34071 bytes / 解码 json/single",
       "cached": false
     },
