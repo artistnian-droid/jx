@@ -1,0 +1,654 @@
+# Hong Kong nodes aggregated from public subscriptions
+# Updated: 2026-12-25 22:32 Asia/Shanghai | Count: 50
+# Sources: ripaojiedian, peasoft, Ruk1ng001, lemonnova, ermaozi, Au1rxx, Butterfiy, cheshi888, looomix, hongkongclash
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+ipv6: false
+proxies:
+- name: 🇭🇰 香港01 | ripaojiedian | anytls
+  server: ibsdsf.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 2902c46c8493
+  client-fingerprint: chrome
+  udp: true
+  sni: docs.microsoft.com
+  skip-cert-verify: true
+- name: 🇭🇰 香港02 | ripaojiedian | vless
+  server: 191.223.39.79
+  port: 443
+  type: vless
+  uuid: a406f62a-d043-4660-8ea2-4501462e8032
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM
+    short-id: c6b71ca78e0b8edf
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇭🇰 香港03 | ripaojiedian | anytls
+  server: 177.2.20.245
+  port: 35754
+  type: anytls
+  password: f3153267-c42e-44fc-ae94-b625701af006
+  client-fingerprint: chrome
+  udp: true
+  sni: www.lamer.com
+  skip-cert-verify: true
+- cipher: aes-256-gcm
+  name: 🇭🇰 香港04 | peasoft | ss
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.44.9
+  type: ss
+- cipher: chacha20-ietf-poly1305
+  name: 🇭🇰 香港05 | peasoft | ss
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  port: 3443
+  server: 38.207.142.92
+  type: ss
+- cipher: aes-256-gcm
+  name: 🇭🇰 香港06 | peasoft | ss
+  password: DdJqjGAQ8QZzgSOn4rU/KG3zsNm+SVrDE3wMWxVlHt8=
+  port: 10612
+  server: 47.242.116.137
+  type: ss
+- name: 🇭🇰 香港07 | peasoft | anytls
+  password: 0324fbc29561
+  port: 443
+  server: 5641sdds.df6h451rh.xin
+  skip-cert-verify: true
+  sni: images.ctfassets.net
+  type: anytls
+  udp: true
+- name: 🇭🇰 香港08 | Ruk1ng001 | socks5
+  password: pLBgZ2mOWDopvTI6CUWu5ZkI
+  port: 31003
+  server: 2.26.204.46
+  type: socks5
+  username: socks
+- name: 🇭🇰 香港09 | Ruk1ng001 | http
+  password: 'null'
+  port: 443
+  server: fan.240104.xyz
+  tls: true
+  type: http
+  username: 'null'
+- name: 🇭🇰 香港10 | Ruk1ng001 | socks5
+  password: '888888'
+  port: 5555
+  server: 8.210.165.193
+  type: socks5
+  username: '888888'
+- name: 🇭🇰 香港11 | Ruk1ng001 | socks5
+  password: '6666'
+  port: 6666
+  server: 8.210.222.7
+  type: socks5
+  username: '6666'
+- type: vless
+  server: 154.64.249.76
+  port: 443
+  uuid: 906814df-0fa2-4c20-b061-d5c1a2131bdb
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: liangyan.top
+  client-fingerprint: firefox
+  network: tcp
+  name: 🇭🇰 香港12 | lemonnova-asia | vless
+- name: 🇭🇰 香港13 | ermaozi | anytls
+  server: 56481.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 2902c46c8493
+  sni: images.ctfassets.net
+  skip-cert-verify: true
+- name: 🇭🇰 香港14 | Au1rxx-HK | hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  port: 443
+  server: 202.146.222.29
+  skip-cert-verify: true
+  sni: https%2525253a%2525252f%2525252ft.me%2525252fwangcai2%252525e2%25252589%252525a1%252525c6%25252592%252525c3%252525a7
+  type: hysteria2
+- cipher: aes-256-gcm
+  name: 🇭🇰 香港15 | Au1rxx-HK | ss
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 87.83.171.18
+  type: ss
+  udp: true
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: 🇭🇰 香港16 | Au1rxx-HK | vless
+  network: tcp
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 151.247.44.16
+  servername: cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: 🇭🇰 香港17 | Au1rxx-HK | vless
+  network: tcp
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 151.247.44.7
+  servername: cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- alterId: 0
+  cipher: auto
+  name: 🇭🇰 香港18 | Au1rxx-HK | vmess
+  network: tcp
+  port: 1270
+  server: 151.247.44.8
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇭🇰 香港19 | Au1rxx-HK | vmess
+  network: tcp
+  port: 11371
+  server: 151.247.44.6
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇭🇰 香港20 | Au1rxx-HK | vmess
+  network: tcp
+  port: 11371
+  server: 151.247.44.15
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇭🇰 香港21 | Au1rxx-HK | vmess
+  network: raw
+  port: 1270
+  server: 151.247.44.17
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇭🇰 香港22 | Au1rxx-HK | vmess
+  network: tcp
+  port: 1270
+  server: 87.83.171.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: 🇭🇰 香港23 | Au1rxx-HK | hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  port: 443
+  server: 192.253.229.199
+  skip-cert-verify: true
+  sni: vpn-hk-004.fastervpn.world
+  type: hysteria2
+- name: 🇭🇰 香港24 | Au1rxx-HK | hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  port: 443
+  server: 202.146.222.89
+  skip-cert-verify: true
+  sni: vk.com%22
+  type: hysteria2
+- name: 🇭🇰 香港25 | Au1rxx-HK | vless
+  network: tcp
+  port: 443
+  server: 91.199.84.134
+  servername: ekb.eg
+  skip-cert-verify: true
+  tls: true
+  type: vless
+  udp: true
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+- name: 🇭🇰 香港26 | Butterfiy-HK | vmess
+  type: vmess
+  server: 156.245.232.239
+  port: 35043
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: false
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: ''
+- name: 🇭🇰 香港27 | cheshi888-HK | hysteria2
+  server: 152.32.254.68
+  port: 5010
+  udp: true
+  type: hysteria2
+  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
+  sni: 152.32.254.68
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
+- name: 🇭🇰 香港28 | cheshi888-HK | ss
+  server: 151.247.44.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇭🇰 香港29 | cheshi888-HK | vless
+  server: 8.217.1.203
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
+    short-id: 0bf55f64
+  servername: www.apple.com
+  client-fingerprint: firefox
+- name: 🇭🇰 香港30 | looomix | hysteria2
+  type: hysteria2
+  server: 204.115.18.151
+  port: 8443
+  password: 0c89122e-8757-4e76-bae2-c3b47d581b53
+  sni: hk01.static-s3.org
+  skip-cert-verify: true
+- name: 🇭🇰 香港31 | looomix | ss
+  type: ss
+  server: 141.98.101.181
+  port: 443
+  cipher: aes-128-gcm
+  password: shadowsocks
+  udp: true
+- name: 🇭🇰 香港32 | looomix | ss
+  type: ss
+  server: 216.106.177.118
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇭🇰 香港33 | looomix | ss
+  type: ss
+  server: 66.163.114.236
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇭🇰 香港34 | looomix | trojan
+  type: trojan
+  server: 185.14.47.138
+  port: 443
+  password: UX82473651
+  udp: true
+  tls: true
+  servername: peaceful-lamprey.otter826.click
+  skip-cert-verify: true
+- name: 🇭🇰 香港35 | looomix | vless
+  type: vless
+  server: 139.28.170.43
+  port: 443
+  uuid: a82ec5f3-043b-4f0b-a12e-6c81414fd0bc
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: hk-ufo.maxleshax.icu
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: DuKUpFN1nYgFK1e1jU2CjHI4eGN0g5ilLa8uWj5UzXQ
+    short-id: 7fe95e327ac40d9d
+- name: 🇭🇰 香港36 | looomix | vless
+  type: vless
+  server: 144.31.174.188
+  port: 17443
+  uuid: cbc642b4-1b87-4eab-aa3b-79ac296483ff
+  udp: true
+  tls: true
+  servername: www.samsung.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
+    short-id: f28145401b4f633a
+  network: xhttp
+  xhttp-opts:
+    path: /
+- name: 🇭🇰 香港37 | looomix | vless
+  type: vless
+  server: 145.79.141.163
+  port: 3005
+  uuid: f4068b0c-ce37-4de2-9652-9e6dd86a5d49
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: pl3-g75.wcloud.su
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: gxvR_FWPZ9xnrl4RocwAMFhDlYqQAXPS4uaJqAJ9FyU
+    short-id: 46d0c3bbbc179f81
+- name: 🇭🇰 香港38 | looomix | vless
+  type: vless
+  server: 163.128.99.186
+  port: 443
+  uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
+    short-id: 52cec7b7cc6880ad
+- name: 🇭🇰 香港39 | looomix | vless
+  type: vless
+  server: 172.66.47.161
+  port: 443
+  uuid: cf2f070b-5bac-4fed-8e93-73b29eae513f
+  udp: true
+  tls: true
+  servername: web-k3f9x2.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/GERGH0BSElgPQRcTDQ8YRA0LXkwLWF5IFQlAAw9VT1cAAB1UU1QcVAIEEk4PRQ0TFw8OVVFTFUU=
+    headers:
+      Host: web-k3f9x2.pages.dev
+- name: 🇭🇰 香港40 | looomix | vless
+  type: vless
+  server: 204.115.18.144
+  port: 443
+  uuid: 2b6935ab-328e-4689-82b2-5bb7a62e5166
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: hk01.static-s3.org
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: l2LZUHHMVVbZwaIhBlMr-Vdpfo7I6_oFyOQdgZywOjI
+    short-id: 2fa9b0474b689aff
+- name: 🇭🇰 香港41 | looomix | vless
+  type: vless
+  server: 204.115.18.151
+  port: 8443
+  uuid: 8d235a6e-1f0a-4960-987f-24c488d39877
+  udp: true
+  tls: true
+  servername: hk01.static-s3.org
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: l2LZUHHMVVbZwaIhBlMr-Vdpfo7I6_oFyOQdgZywOjI
+    short-id: 2fa9b0474b689aff
+  network: xhttp
+  xhttp-opts:
+    path: /api
+    mode: auto
+- name: 🇭🇰 香港42 | looomix | vless
+  type: vless
+  server: 82.24.145.119
+  port: 443
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  udp: true
+  tls: true
+  servername: a67a39g.us14.garnetvale.icu
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: S7fbBSpzx7IBASkiG15eWBL1yMFD-P40jFsD-VRduxs
+    short-id: 28b99a1914c6d218
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 27275890f08a
+- name: 🇭🇰 香港43 | looomix | vless
+  type: vless
+  server: 82.29.36.252
+  port: 443
+  uuid: df0afe5d-4300-43fa-ae10-fece8bc90ee4
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.mtr.com.hk
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: N-fcZsehZk3eIoo3bfjCdtYXsy1luM9Iz6LscVEr33U
+- name: 🇭🇰 香港44 | looomix | vless
+  type: vless
+  server: aws-hk.nekocloud.pw
+  port: 54321
+  uuid: aec36b98-3c2c-4959-974a-baa5915cb938
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: download-porter.hoyoverse.com
+  client-fingerprint: ios
+  reality-opts:
+    public-key: lUAIL2pckjRfQk11ttEJM4GWPp_h5VZK_c95eGxcBgs
+    short-id: 28b45d31
+- name: 🇭🇰 香港45 | looomix | vless
+  type: vless
+  server: cmcc.877774.xyz
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇭🇰 香港46 | looomix | vless
+  type: vless
+  server: e3b2d8x.ch1.h1clayd.click
+  port: 443
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  udp: true
+  tls: true
+  servername: e3b2d8x.ch1.h1clayd.click
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: KsGVSj0SERucXqAqKbxFRIv5qioIhW5tCE33Bra2eQE
+    short-id: c898929c408fec52
+  network: xhttp
+  xhttp-opts:
+    path: /958588e311e6
+    mode: auto
+- name: 🇭🇰 香港47 | looomix | vless
+  type: vless
+  server: lb7.yqlink.top
+  port: 10035
+  uuid: 8485a09c-9f3b-4aa7-b006-59c555f44ba5
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.taobao.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Mp9JHwGWY_pc1NZFVBjheFRvObh55VDh5Lv-vIEAPSs
+    short-id: ff9fae48e4ad279c
+- type: vless
+  name: 🇭🇰 香港48 | hongkongclash | vless
+  server: 91.193.58.209
+  port: 80
+  uuid: 26beb784-a664-4c3e-becf-0f0c12568b62
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /pyip=Telegram-WangCai2🇨🇳
+    headers:
+      Host: twilight-poetry-2bfe.218-699.workers.dev
+- type: vless
+  name: 🇭🇰 香港49 | hongkongclash | vless
+  server: 91.193.58.197
+  port: 80
+  uuid: 26beb784-a664-4c3e-becf-0f0c12568b62
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /pyip=Telegram-WangCai2🇨🇳
+    headers:
+      Host: twilight-poetry-2bfe.218-699.workers.dev
+- type: vless
+  name: 🇭🇰 香港50 | hongkongclash | vless
+  server: 91.193.58.179
+  port: 80
+  uuid: 26beb784-a664-4c3e-becf-0f0c12568b62
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /pyip=Telegram-WangCai2🇨🇳
+    headers:
+      Host: twilight-poetry-2bfe.218-699.workers.dev
+proxy-groups:
+- name: 🇭🇰 香港节点
+  type: select
+  proxies:
+  - ♻️ 自动选择
+  - 🇭🇰 香港01 | ripaojiedian | anytls
+  - 🇭🇰 香港02 | ripaojiedian | vless
+  - 🇭🇰 香港03 | ripaojiedian | anytls
+  - 🇭🇰 香港04 | peasoft | ss
+  - 🇭🇰 香港05 | peasoft | ss
+  - 🇭🇰 香港06 | peasoft | ss
+  - 🇭🇰 香港07 | peasoft | anytls
+  - 🇭🇰 香港08 | Ruk1ng001 | socks5
+  - 🇭🇰 香港09 | Ruk1ng001 | http
+  - 🇭🇰 香港10 | Ruk1ng001 | socks5
+  - 🇭🇰 香港11 | Ruk1ng001 | socks5
+  - 🇭🇰 香港12 | lemonnova-asia | vless
+  - 🇭🇰 香港13 | ermaozi | anytls
+  - 🇭🇰 香港14 | Au1rxx-HK | hysteria2
+  - 🇭🇰 香港15 | Au1rxx-HK | ss
+  - 🇭🇰 香港16 | Au1rxx-HK | vless
+  - 🇭🇰 香港17 | Au1rxx-HK | vless
+  - 🇭🇰 香港18 | Au1rxx-HK | vmess
+  - 🇭🇰 香港19 | Au1rxx-HK | vmess
+  - 🇭🇰 香港20 | Au1rxx-HK | vmess
+  - 🇭🇰 香港21 | Au1rxx-HK | vmess
+  - 🇭🇰 香港22 | Au1rxx-HK | vmess
+  - 🇭🇰 香港23 | Au1rxx-HK | hysteria2
+  - 🇭🇰 香港24 | Au1rxx-HK | hysteria2
+  - 🇭🇰 香港25 | Au1rxx-HK | vless
+  - 🇭🇰 香港26 | Butterfiy-HK | vmess
+  - 🇭🇰 香港27 | cheshi888-HK | hysteria2
+  - 🇭🇰 香港28 | cheshi888-HK | ss
+  - 🇭🇰 香港29 | cheshi888-HK | vless
+  - 🇭🇰 香港30 | looomix | hysteria2
+  - 🇭🇰 香港31 | looomix | ss
+  - 🇭🇰 香港32 | looomix | ss
+  - 🇭🇰 香港33 | looomix | ss
+  - 🇭🇰 香港34 | looomix | trojan
+  - 🇭🇰 香港35 | looomix | vless
+  - 🇭🇰 香港36 | looomix | vless
+  - 🇭🇰 香港37 | looomix | vless
+  - 🇭🇰 香港38 | looomix | vless
+  - 🇭🇰 香港39 | looomix | vless
+  - 🇭🇰 香港40 | looomix | vless
+  - 🇭🇰 香港41 | looomix | vless
+  - 🇭🇰 香港42 | looomix | vless
+  - 🇭🇰 香港43 | looomix | vless
+  - 🇭🇰 香港44 | looomix | vless
+  - 🇭🇰 香港45 | looomix | vless
+  - 🇭🇰 香港46 | looomix | vless
+  - 🇭🇰 香港47 | looomix | vless
+  - 🇭🇰 香港48 | hongkongclash | vless
+  - 🇭🇰 香港49 | hongkongclash | vless
+  - 🇭🇰 香港50 | hongkongclash | vless
+- name: ♻️ 自动选择
+  type: url-test
+  proxies:
+  - 🇭🇰 香港01 | ripaojiedian | anytls
+  - 🇭🇰 香港02 | ripaojiedian | vless
+  - 🇭🇰 香港03 | ripaojiedian | anytls
+  - 🇭🇰 香港04 | peasoft | ss
+  - 🇭🇰 香港05 | peasoft | ss
+  - 🇭🇰 香港06 | peasoft | ss
+  - 🇭🇰 香港07 | peasoft | anytls
+  - 🇭🇰 香港08 | Ruk1ng001 | socks5
+  - 🇭🇰 香港09 | Ruk1ng001 | http
+  - 🇭🇰 香港10 | Ruk1ng001 | socks5
+  - 🇭🇰 香港11 | Ruk1ng001 | socks5
+  - 🇭🇰 香港12 | lemonnova-asia | vless
+  - 🇭🇰 香港13 | ermaozi | anytls
+  - 🇭🇰 香港14 | Au1rxx-HK | hysteria2
+  - 🇭🇰 香港15 | Au1rxx-HK | ss
+  - 🇭🇰 香港16 | Au1rxx-HK | vless
+  - 🇭🇰 香港17 | Au1rxx-HK | vless
+  - 🇭🇰 香港18 | Au1rxx-HK | vmess
+  - 🇭🇰 香港19 | Au1rxx-HK | vmess
+  - 🇭🇰 香港20 | Au1rxx-HK | vmess
+  - 🇭🇰 香港21 | Au1rxx-HK | vmess
+  - 🇭🇰 香港22 | Au1rxx-HK | vmess
+  - 🇭🇰 香港23 | Au1rxx-HK | hysteria2
+  - 🇭🇰 香港24 | Au1rxx-HK | hysteria2
+  - 🇭🇰 香港25 | Au1rxx-HK | vless
+  - 🇭🇰 香港26 | Butterfiy-HK | vmess
+  - 🇭🇰 香港27 | cheshi888-HK | hysteria2
+  - 🇭🇰 香港28 | cheshi888-HK | ss
+  - 🇭🇰 香港29 | cheshi888-HK | vless
+  - 🇭🇰 香港30 | looomix | hysteria2
+  - 🇭🇰 香港31 | looomix | ss
+  - 🇭🇰 香港32 | looomix | ss
+  - 🇭🇰 香港33 | looomix | ss
+  - 🇭🇰 香港34 | looomix | trojan
+  - 🇭🇰 香港35 | looomix | vless
+  - 🇭🇰 香港36 | looomix | vless
+  - 🇭🇰 香港37 | looomix | vless
+  - 🇭🇰 香港38 | looomix | vless
+  - 🇭🇰 香港39 | looomix | vless
+  - 🇭🇰 香港40 | looomix | vless
+  - 🇭🇰 香港41 | looomix | vless
+  - 🇭🇰 香港42 | looomix | vless
+  - 🇭🇰 香港43 | looomix | vless
+  - 🇭🇰 香港44 | looomix | vless
+  - 🇭🇰 香港45 | looomix | vless
+  - 🇭🇰 香港46 | looomix | vless
+  - 🇭🇰 香港47 | looomix | vless
+  - 🇭🇰 香港48 | hongkongclash | vless
+  - 🇭🇰 香港49 | hongkongclash | vless
+  - 🇭🇰 香港50 | hongkongclash | vless
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+rules:
+- MATCH,🇭🇰 香港节点
