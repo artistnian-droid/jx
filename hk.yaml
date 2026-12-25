@@ -1,5 +1,5 @@
 # Hong Kong nodes aggregated from public subscriptions
-# Updated: 2026-12-25 22:39 Asia/Shanghai | Count: 80
+# Updated: 2026-12-25 22:43 Asia/Shanghai | Count: 120
 # Sources: ripaojiedian, peasoft, Ruk1ng001, lemonnova-asia, ermaozi, Au1rxx-HK, Butterfiy-HK, cheshi888-HK, looomix, hongkongclash, clashnodefree
 mixed-port: 7890
 allow-lan: true
@@ -858,6 +858,348 @@ proxies:
   network: ws
   ws-opts:
     path: /
+- name: 🇭🇰 香港81 | clashnodefree | trojan
+  type: trojan
+  server: 209.33.166.199
+  port: 443
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  sni: tjsp.hhxaf.cc.cd
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇭🇰 香港82 | clashnodefree | trojan
+  type: trojan
+  server: d1.catcat321.com
+  port: 42531
+  password: 63872b0d-87dd-4474-b690-92773af2922e
+  sni: d.usj1.cat.bilibili.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港83 | clashnodefree | trojan
+  type: trojan
+  server: d1.catcat321.com
+  port: 50009
+  password: 7e70223b-f331-41d5-9313-02b8d2df2885
+  sni: d.usj1.cat.bilibili.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港84 | clashnodefree | trojan
+  type: trojan
+  server: d1.catcat321.com
+  port: 44304
+  password: 7e70223b-f331-41d5-9313-02b8d2df2885
+  sni: d.usj1.cat.bilibili.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港85 | clashnodefree | trojan
+  type: trojan
+  server: 119.246.1.143
+  port: 443
+  password: BxceQaOe
+  sni: t.me/ripaojiedian
+  skip-cert-verify: false
+- name: 🇭🇰 香港86 | clashnodefree | trojan
+  type: trojan
+  server: d1.catcat321.com
+  port: 29187
+  password: 7e70223b-f331-41d5-9313-02b8d2df2885
+  sni: d.usj1.cat.bilibili.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港87 | clashnodefree | trojan
+  type: trojan
+  server: d1.catcat321.com
+  port: 56826
+  password: 7e70223b-f331-41d5-9313-02b8d2df2885
+  sni: d.usj1.cat.bilibili.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港88 | clashnodefree | trojan
+  type: trojan
+  server: d1.catcat321.com
+  port: 56168
+  password: 7e70223b-f331-41d5-9313-02b8d2df2885
+  sni: d.usj1.cat.bilibili.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港89 | clashnodefree | trojan
+  type: trojan
+  server: d1.catcat321.com
+  port: 30800
+  password: 7e70223b-f331-41d5-9313-02b8d2df2885
+  sni: d.usj1.cat.bilibili.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港90 | clashnodefree | trojan
+  type: trojan
+  server: d1.catcat321.com
+  port: 14912
+  password: 7e70223b-f331-41d5-9313-02b8d2df2885
+  sni: d.usj1.cat.bilibili.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港91 | clashnodefree | trojan
+  type: trojan
+  server: 45.38.60.139
+  port: 443
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  sni: hhcm.hhxaf.cc.cd
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇭🇰 香港92 | clashnodefree | trojan
+  type: trojan
+  server: d1.catcat321.com
+  port: 13320
+  password: 7e70223b-f331-41d5-9313-02b8d2df2885
+  sni: d.usj1.cat.bilibili.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港93 | clashnodefree | vmess
+  type: vmess
+  server: c004e6fe-t1i9s0-tm53cm-1ol97.hkt.tcpbbr.net
+  port: 80
+  uuid: 93fb69fc-77cf-11ee-85ee-f23c91369f2d
+  alterId: 0
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: c004e6fe-t1i9s0-tm53cm-1ol97.hkt.tcpbbr.net
+- name: 🇭🇰 香港94 | clashnodefree | vmess
+  type: vmess
+  server: 64.120.121.21
+  port: 30002
+  uuid: b2aea3f4-c6bb-4efa-bc44-85fe0bb9aaf7
+  alterId: 64
+  cipher: auto
+  tls: true
+  network: ws
+  ws-opts:
+    path: /path/191019072927
+    headers:
+      Host: www.19509655.xyz
+- name: 🇭🇰 香港95 | clashnodefree | vmess
+  type: vmess
+  server: 104.208.96.44
+  port: 80
+  uuid: 80e94af6-e42a-4dbc-8f4b-c5f99bf97d3d
+  alterId: 0
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /zh-cn/download
+- name: 🇭🇰 香港96 | clashnodefree | trojan
+  type: trojan
+  server: 103.135.103.229
+  port: 443
+  password: 265f092f-418b-30c9-a479-4800fd44dd19mielink
+  sni: 103.135.103.229
+  skip-cert-verify: false
+- name: 🇭🇰 香港97 | clashnodefree | vmess
+  type: vmess
+  server: 8.210.153.242
+  port: 48577
+  uuid: dd3c5ce4-6741-4cdb-a54d-bf43475969e5
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港98 | clashnodefree | vmess
+  type: vmess
+  server: 8.210.131.2
+  port: 31357
+  uuid: 618c0914-e31e-4b82-8289-2e7a47e48dfd
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港99 | clashnodefree | vmess
+  type: vmess
+  server: 47.242.69.124
+  port: 54620
+  uuid: 7c3008e5-9665-4319-a2b9-ac7370665f1a
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港100 | clashnodefree | vmess
+  type: vmess
+  server: 47.243.230.222
+  port: 35668
+  uuid: ab4df3ef-e77f-4f2a-bfb8-63604412f73b
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港101 | clashnodefree | vmess
+  type: vmess
+  server: 47.243.187.171
+  port: 60808
+  uuid: 99c3c1c3-c27c-49a0-9c2c-7c77c3d92bf6
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港102 | clashnodefree | vmess
+  type: vmess
+  server: 47.243.185.128
+  port: 47365
+  uuid: fb695171-6b24-4255-9893-8921f53a0548
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港103 | clashnodefree | vmess
+  type: vmess
+  server: 8.210.15.231
+  port: 41083
+  uuid: 1d1ad417-29ed-41e8-aaed-323f797efe6b
+  alterId: 0
+  cipher: auto
+  tls: false
+  servername: 8.210.15.231
+- name: 🇭🇰 香港104 | clashnodefree | vmess
+  type: vmess
+  server: 47.242.26.30
+  port: 28045
+  uuid: bb73d6fe-9700-4607-8dc1-eb9f15253e9d
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港105 | clashnodefree | vmess
+  type: vmess
+  server: fullaccesstohongkongnet.azurewebsites.net
+  port: 443
+  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
+  alterId: 0
+  cipher: auto
+  tls: true
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: fullaccesstohongkongnet.azurewebsites.net
+  servername: fullaccesstohongkongnet.azurewebsites.net
+- name: 🇭🇰 香港106 | clashnodefree | vmess
+  type: vmess
+  server: 47.242.65.80
+  port: 62307
+  uuid: 48f3fa93-1722-4f8d-af74-fcc54c2f21d5
+  alterId: 0
+  cipher: auto
+  tls: false
+  servername: 47.242.65.80
+- name: 🇭🇰 香港107 | clashnodefree | vmess
+  type: vmess
+  server: 8.210.236.45
+  port: 61228
+  uuid: 7e0ee5c7-46ff-42f8-ab7c-06d8227da454
+  alterId: 0
+  cipher: auto
+  tls: false
+  servername: 8.210.236.45
+- name: 🇭🇰 香港108 | clashnodefree | vmess
+  type: vmess
+  server: 47.242.1.160
+  port: 36298
+  uuid: 6cea7176-148d-4f51-9bf4-313199c839ba
+  alterId: 0
+  cipher: auto
+  tls: false
+  servername: 47.242.1.160
+- name: 🇭🇰 香港109 | clashnodefree | vmess
+  type: vmess
+  server: 8.210.166.114
+  port: 48236
+  uuid: 9a3ab916-0662-45ae-8844-8efa29365f84
+  alterId: 0
+  cipher: auto
+  tls: false
+  servername: 8.210.166.114
+- name: 🇭🇰 香港110 | clashnodefree | trojan
+  type: trojan
+  server: 43.154.172.79
+  port: 10102
+  password: 0f098bb2-9fad-3cc3-8acf-2a3268c1eb27
+  sni: 43.154.172.79
+  skip-cert-verify: false
+- name: 🇭🇰 香港111 | clashnodefree | vmess
+  type: vmess
+  server: 8.210.248.210
+  port: 54570
+  uuid: aa1d02a4-60e6-4671-8107-4d5e6bacd265
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港112 | clashnodefree | vmess
+  type: vmess
+  server: 47.242.21.177
+  port: 51007
+  uuid: 318b3dd1-09cf-4980-81ed-6cf689e5825a
+  alterId: 0
+  cipher: auto
+  tls: false
+  servername: 47.242.21.177
+- name: 🇭🇰 香港113 | clashnodefree | vmess
+  type: vmess
+  server: 202.64.124.252
+  port: 80
+  uuid: 58d4ad2b-82d5-4847-b88c-889de4d38c19
+  alterId: 0
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇭🇰 香港114 | clashnodefree | trojan
+  type: trojan
+  server: 103.103.245.125
+  port: 50418
+  password: a70b39d1-62ea-4d9e-b681-9c5408352234
+  sni: 103.103.245.125
+  skip-cert-verify: false
+- name: 🇭🇰 香港115 | clashnodefree | vmess
+  type: vmess
+  server: 8.210.20.159
+  port: 45751
+  uuid: 3a0d252e-cddf-4695-ab0f-95a0ce7abcc0
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港116 | clashnodefree | vmess
+  type: vmess
+  server: 188.116.22.171
+  port: 80
+  uuid: 3c6c608d-68c0-4782-86ac-98ea1ada3a25
+  alterId: 0
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /vmess
+- name: 🇭🇰 香港117 | clashnodefree | vmess
+  type: vmess
+  server: 8.210.206.163
+  port: 45719
+  uuid: a220dad2-a34e-4460-b0f7-eaba9c46e639
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港118 | clashnodefree | vmess
+  type: vmess
+  server: 47.242.52.13
+  port: 31152
+  uuid: 59cf21e6-d029-47d8-9c37-7ef34280b9d1
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港119 | clashnodefree | vmess
+  type: vmess
+  server: 8.210.48.219
+  port: 26812
+  uuid: cbe5ac22-eb42-4ca9-9fdc-283e57f98008
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 🇭🇰 香港120 | clashnodefree | vmess
+  type: vmess
+  server: 47.242.95.19
+  port: 40988
+  uuid: 1e60b35a-db17-4283-8b99-7358ee7d5fd5
+  alterId: 0
+  cipher: auto
+  tls: false
 proxy-groups:
 - name: 🇭🇰 香港节点
   type: select
@@ -943,6 +1285,46 @@ proxy-groups:
   - 🇭🇰 香港78 | clashnodefree | trojan
   - 🇭🇰 香港79 | clashnodefree | trojan
   - 🇭🇰 香港80 | clashnodefree | trojan
+  - 🇭🇰 香港81 | clashnodefree | trojan
+  - 🇭🇰 香港82 | clashnodefree | trojan
+  - 🇭🇰 香港83 | clashnodefree | trojan
+  - 🇭🇰 香港84 | clashnodefree | trojan
+  - 🇭🇰 香港85 | clashnodefree | trojan
+  - 🇭🇰 香港86 | clashnodefree | trojan
+  - 🇭🇰 香港87 | clashnodefree | trojan
+  - 🇭🇰 香港88 | clashnodefree | trojan
+  - 🇭🇰 香港89 | clashnodefree | trojan
+  - 🇭🇰 香港90 | clashnodefree | trojan
+  - 🇭🇰 香港91 | clashnodefree | trojan
+  - 🇭🇰 香港92 | clashnodefree | trojan
+  - 🇭🇰 香港93 | clashnodefree | vmess
+  - 🇭🇰 香港94 | clashnodefree | vmess
+  - 🇭🇰 香港95 | clashnodefree | vmess
+  - 🇭🇰 香港96 | clashnodefree | trojan
+  - 🇭🇰 香港97 | clashnodefree | vmess
+  - 🇭🇰 香港98 | clashnodefree | vmess
+  - 🇭🇰 香港99 | clashnodefree | vmess
+  - 🇭🇰 香港100 | clashnodefree | vmess
+  - 🇭🇰 香港101 | clashnodefree | vmess
+  - 🇭🇰 香港102 | clashnodefree | vmess
+  - 🇭🇰 香港103 | clashnodefree | vmess
+  - 🇭🇰 香港104 | clashnodefree | vmess
+  - 🇭🇰 香港105 | clashnodefree | vmess
+  - 🇭🇰 香港106 | clashnodefree | vmess
+  - 🇭🇰 香港107 | clashnodefree | vmess
+  - 🇭🇰 香港108 | clashnodefree | vmess
+  - 🇭🇰 香港109 | clashnodefree | vmess
+  - 🇭🇰 香港110 | clashnodefree | trojan
+  - 🇭🇰 香港111 | clashnodefree | vmess
+  - 🇭🇰 香港112 | clashnodefree | vmess
+  - 🇭🇰 香港113 | clashnodefree | vmess
+  - 🇭🇰 香港114 | clashnodefree | trojan
+  - 🇭🇰 香港115 | clashnodefree | vmess
+  - 🇭🇰 香港116 | clashnodefree | vmess
+  - 🇭🇰 香港117 | clashnodefree | vmess
+  - 🇭🇰 香港118 | clashnodefree | vmess
+  - 🇭🇰 香港119 | clashnodefree | vmess
+  - 🇭🇰 香港120 | clashnodefree | vmess
 - name: ♻️ 自动选择
   type: url-test
   proxies:
@@ -1026,6 +1408,46 @@ proxy-groups:
   - 🇭🇰 香港78 | clashnodefree | trojan
   - 🇭🇰 香港79 | clashnodefree | trojan
   - 🇭🇰 香港80 | clashnodefree | trojan
+  - 🇭🇰 香港81 | clashnodefree | trojan
+  - 🇭🇰 香港82 | clashnodefree | trojan
+  - 🇭🇰 香港83 | clashnodefree | trojan
+  - 🇭🇰 香港84 | clashnodefree | trojan
+  - 🇭🇰 香港85 | clashnodefree | trojan
+  - 🇭🇰 香港86 | clashnodefree | trojan
+  - 🇭🇰 香港87 | clashnodefree | trojan
+  - 🇭🇰 香港88 | clashnodefree | trojan
+  - 🇭🇰 香港89 | clashnodefree | trojan
+  - 🇭🇰 香港90 | clashnodefree | trojan
+  - 🇭🇰 香港91 | clashnodefree | trojan
+  - 🇭🇰 香港92 | clashnodefree | trojan
+  - 🇭🇰 香港93 | clashnodefree | vmess
+  - 🇭🇰 香港94 | clashnodefree | vmess
+  - 🇭🇰 香港95 | clashnodefree | vmess
+  - 🇭🇰 香港96 | clashnodefree | trojan
+  - 🇭🇰 香港97 | clashnodefree | vmess
+  - 🇭🇰 香港98 | clashnodefree | vmess
+  - 🇭🇰 香港99 | clashnodefree | vmess
+  - 🇭🇰 香港100 | clashnodefree | vmess
+  - 🇭🇰 香港101 | clashnodefree | vmess
+  - 🇭🇰 香港102 | clashnodefree | vmess
+  - 🇭🇰 香港103 | clashnodefree | vmess
+  - 🇭🇰 香港104 | clashnodefree | vmess
+  - 🇭🇰 香港105 | clashnodefree | vmess
+  - 🇭🇰 香港106 | clashnodefree | vmess
+  - 🇭🇰 香港107 | clashnodefree | vmess
+  - 🇭🇰 香港108 | clashnodefree | vmess
+  - 🇭🇰 香港109 | clashnodefree | vmess
+  - 🇭🇰 香港110 | clashnodefree | trojan
+  - 🇭🇰 香港111 | clashnodefree | vmess
+  - 🇭🇰 香港112 | clashnodefree | vmess
+  - 🇭🇰 香港113 | clashnodefree | vmess
+  - 🇭🇰 香港114 | clashnodefree | trojan
+  - 🇭🇰 香港115 | clashnodefree | vmess
+  - 🇭🇰 香港116 | clashnodefree | vmess
+  - 🇭🇰 香港117 | clashnodefree | vmess
+  - 🇭🇰 香港118 | clashnodefree | vmess
+  - 🇭🇰 香港119 | clashnodefree | vmess
+  - 🇭🇰 香港120 | clashnodefree | vmess
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
