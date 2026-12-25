@@ -1,6 +1,6 @@
 # Hong Kong nodes aggregated from public subscriptions
-# Updated: 2026-12-25 22:32 Asia/Shanghai | Count: 50
-# Sources: ripaojiedian, peasoft, Ruk1ng001, lemonnova, ermaozi, Au1rxx, Butterfiy, cheshi888, looomix, hongkongclash
+# Updated: 2026-12-25 22:39 Asia/Shanghai | Count: 80
+# Sources: ripaojiedian, peasoft, Ruk1ng001, lemonnova-asia, ermaozi, Au1rxx-HK, Butterfiy-HK, cheshi888-HK, looomix, hongkongclash, clashnodefree
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -539,6 +539,325 @@ proxies:
     path: /pyip=Telegram-WangCai2🇨🇳
     headers:
       Host: twilight-poetry-2bfe.218-699.workers.dev
+- type: vless
+  name: 🇭🇰 香港51 | hongkongclash | vless
+  server: 91.193.58.93
+  port: 443
+  uuid: 9419f782-b18e-4c4b-ae95-a7a279fd021f
+  udp: true
+  tls: true
+  servername: jamph131-1228.pages.dev
+  sni: jamph131-1228.pages.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: Telegram-WangCai2🇨🇳
+    headers:
+      Host: jamph131-1228.pages.dev
+- type: vless
+  name: 🇭🇰 香港52 | hongkongclash | vless
+  server: 91.193.58.195
+  port: 443
+  uuid: 9419f782-b18e-4c4b-ae95-a7a279fd021f
+  udp: true
+  tls: true
+  servername: jamph131-1228.pages.dev
+  sni: jamph131-1228.pages.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: Telegram-WangCai2🇨🇳
+    headers:
+      Host: jamph131-1228.pages.dev
+- type: vless
+  name: 🇭🇰 香港53 | hongkongclash | vless
+  server: 91.193.58.141
+  port: 443
+  uuid: 9419f782-b18e-4c4b-ae95-a7a279fd021f
+  udp: true
+  tls: true
+  servername: jamph131-1228.pages.dev
+  sni: jamph131-1228.pages.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: Telegram-WangCai2🇨🇳
+    headers:
+      Host: jamph131-1228.pages.dev
+- type: vless
+  name: 🇭🇰 香港54 | hongkongclash | vless
+  server: 91.193.58.117
+  port: 443
+  uuid: 9419f782-b18e-4c4b-ae95-a7a279fd021f
+  udp: true
+  tls: true
+  servername: jamph131-1228.pages.dev
+  sni: jamph131-1228.pages.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: Telegram-WangCai2🇨🇳
+    headers:
+      Host: jamph131-1228.pages.dev
+- type: vless
+  name: 🇭🇰 香港55 | hongkongclash | vless
+  server: 91.193.58.93
+  port: 80
+  uuid: f2d55510-fa3c-4e3b-adfc-2d96fa399c19
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /pyip=Telegram🇨🇳+@WangCai2
+    headers:
+      Host: plain-darkness-90ea.259.workers.dev
+- type: vless
+  name: 🇭🇰 香港56 | hongkongclash | vless
+  server: 104.171.136.112
+  port: 2200
+  uuid: bee21918-0933-430c-904b-c941b92256ba
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /v1
+- type: vless
+  name: 🇭🇰 香港57 | hongkongclash | vless
+  server: 47.82.120.47
+  port: 43630
+  uuid: 01a95af3-a2f6-453e-9f88-b2fc011627cc
+  udp: true
+  tls: false
+  skip-cert-verify: false
+- type: vless
+  name: 🇭🇰 香港58 | hongkongclash | vless
+  server: 91.193.58.243
+  port: 80
+  uuid: 26beb784-a664-4c3e-becf-0f0c12568b62
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /pyip=Telegram-WangCai2🇨🇳
+    headers:
+      Host: twilight-poetry-2bfe.218-699.workers.dev
+- type: vless
+  name: 🇭🇰 香港59 | hongkongclash | vless
+  server: 91.193.58.246
+  port: 80
+  uuid: 26beb784-a664-4c3e-becf-0f0c12568b62
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /pyip=Telegram-WangCai2🇨🇳
+    headers:
+      Host: twilight-poetry-2bfe.218-699.workers.dev
+- type: vless
+  name: 🇭🇰 香港60 | hongkongclash | vless
+  server: 91.193.58.92
+  port: 80
+  uuid: f2d55510-fa3c-4e3b-adfc-2d96fa399c19
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /pyip=Telegram🇨🇳+@WangCai2
+    headers:
+      Host: plain-darkness-90ea.259.workers.dev
+- type: vless
+  name: 🇭🇰 香港61 | hongkongclash | vless
+  server: 27.44.143.169
+  port: 14343
+  uuid: 1b60cff4-49ce-4bf3-9027-e4f9c47d6158
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: thuk.huaweiyouxuan.com
+  sni: thuk.huaweiyouxuan.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- type: trojan
+  name: 🇭🇰 香港62 | hongkongclash | trojan
+  server: sclass-00.catcat321.com
+  port: 20103
+  password: d9064589-74af-432a-9390-5d8a9da281bf
+  udp: true
+  tls: true
+  servername: hk.catxstar.com
+  sni: hk.catxstar.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港63 | clashnodefree | ss
+  type: ss
+  server: 103.149.183.80
+  port: 8388
+  cipher: chacha20-ietf
+  password: asd1234567
+- name: 🇭🇰 香港64 | clashnodefree | vmess
+  type: vmess
+  server: 8.218.3.12
+  port: 2082
+  uuid: 36fa45db-2d4a-4295-a1fe-223836989878
+  alterId: 0
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /pineapple
+    headers:
+      Host: PineApple.CLOUDFLARE.QUEST
+- name: 🇭🇰 香港65 | clashnodefree | trojan
+  type: trojan
+  server: 152.175.12.244
+  port: 55619
+  password: ca51d8ac-3ad4-4266-b038-bfc478c068d5
+  sni: www.biliimg.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港66 | clashnodefree | vmess
+  type: vmess
+  server: 20.239.145.115
+  port: 443
+  uuid: 4893ed3e-8a5f-48dc-aa1e-bbc2e67a065b
+  alterId: 0
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇭🇰 香港67 | clashnodefree | vmess
+  type: vmess
+  server: 165.154.244.100
+  port: 443
+  uuid: 2cc10f9c-fb02-3e45-b619-c3b98cde912a
+  alterId: 2
+  cipher: auto
+  tls: true
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇭🇰 香港68 | clashnodefree | trojan
+  type: trojan
+  server: 104.253.175.16
+  port: 443
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  sni: hhcm.hhxaf.cc.cd
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇭🇰 香港69 | clashnodefree | trojan
+  type: trojan
+  server: 104.253.175.99
+  port: 443
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  sni: tjsp.hhxaf.cc.cd
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇭🇰 香港70 | clashnodefree | vmess
+  type: vmess
+  server: yh1.dtku41.xyz
+  port: 8080
+  uuid: 34c0bb5e-c120-432d-9c58-bd7d82c7397b
+  alterId: 0
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: 34c0bb5e-c120-432d-9c58-bd7d82c7397b-vm
+    headers:
+      Host: uh-lawyers-instruments-kernel.trycloudflare.com
+- name: 🇭🇰 香港71 | clashnodefree | vmess
+  type: vmess
+  server: yh2.dtku41.xyz
+  port: 8080
+  uuid: 9258153a-dc97-4e39-9037-009abfc4fed0
+  alterId: 0
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: 9258153a-dc97-4e39-9037-009abfc4fed0-vm
+    headers:
+      Host: per-essex-patterns-bowling.trycloudflare.com
+- name: 🇭🇰 香港72 | clashnodefree | trojan
+  type: trojan
+  server: 54.46.30.217
+  port: 53012
+  password: 230012981ba34c12fec11deca0379005
+  sni: www.nintendogames.net
+  skip-cert-verify: false
+- name: 🇭🇰 香港73 | clashnodefree | trojan
+  type: trojan
+  server: 54.46.109.132
+  port: 20744
+  password: BxceQaOe
+  sni: t.me/ripaojiedian
+  skip-cert-verify: false
+- name: 🇭🇰 香港74 | clashnodefree | trojan
+  type: trojan
+  server: 54.46.30.217
+  port: 48738
+  password: 230012981ba34c12fec11deca0379005
+  sni: www.nintendogames.net
+  skip-cert-verify: false
+- name: 🇭🇰 香港75 | clashnodefree | trojan
+  type: trojan
+  server: d1.catcat321.com
+  port: 50888
+  password: 7e70223b-f331-41d5-9313-02b8d2df2885
+  sni: d.usj1.cat.bilibili.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港76 | clashnodefree | trojan
+  type: trojan
+  server: d1.catcat321.com
+  port: 58868
+  password: 7e70223b-f331-41d5-9313-02b8d2df2885
+  sni: d.usj1.cat.bilibili.com
+  skip-cert-verify: false
+- name: 🇭🇰 香港77 | clashnodefree | trojan
+  type: trojan
+  server: 54.46.30.217
+  port: 3743
+  password: 230012981ba34c12fec11deca0379005
+  sni: www.nintendogames.net
+  skip-cert-verify: false
+- name: 🇭🇰 香港78 | clashnodefree | trojan
+  type: trojan
+  server: 8.210.29.68
+  port: 443
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  sni: tjsp.hhxaf.cc.cd
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇭🇰 香港79 | clashnodefree | trojan
+  type: trojan
+  server: 216.236.38.234
+  port: 443
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  sni: hhcm.hhxaf.cc.cd
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇭🇰 香港80 | clashnodefree | trojan
+  type: trojan
+  server: 23.156.153.57
+  port: 443
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  sni: hhcm.hhxaf.cc.cd
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
 proxy-groups:
 - name: 🇭🇰 香港节点
   type: select
@@ -594,6 +913,36 @@ proxy-groups:
   - 🇭🇰 香港48 | hongkongclash | vless
   - 🇭🇰 香港49 | hongkongclash | vless
   - 🇭🇰 香港50 | hongkongclash | vless
+  - 🇭🇰 香港51 | hongkongclash | vless
+  - 🇭🇰 香港52 | hongkongclash | vless
+  - 🇭🇰 香港53 | hongkongclash | vless
+  - 🇭🇰 香港54 | hongkongclash | vless
+  - 🇭🇰 香港55 | hongkongclash | vless
+  - 🇭🇰 香港56 | hongkongclash | vless
+  - 🇭🇰 香港57 | hongkongclash | vless
+  - 🇭🇰 香港58 | hongkongclash | vless
+  - 🇭🇰 香港59 | hongkongclash | vless
+  - 🇭🇰 香港60 | hongkongclash | vless
+  - 🇭🇰 香港61 | hongkongclash | vless
+  - 🇭🇰 香港62 | hongkongclash | trojan
+  - 🇭🇰 香港63 | clashnodefree | ss
+  - 🇭🇰 香港64 | clashnodefree | vmess
+  - 🇭🇰 香港65 | clashnodefree | trojan
+  - 🇭🇰 香港66 | clashnodefree | vmess
+  - 🇭🇰 香港67 | clashnodefree | vmess
+  - 🇭🇰 香港68 | clashnodefree | trojan
+  - 🇭🇰 香港69 | clashnodefree | trojan
+  - 🇭🇰 香港70 | clashnodefree | vmess
+  - 🇭🇰 香港71 | clashnodefree | vmess
+  - 🇭🇰 香港72 | clashnodefree | trojan
+  - 🇭🇰 香港73 | clashnodefree | trojan
+  - 🇭🇰 香港74 | clashnodefree | trojan
+  - 🇭🇰 香港75 | clashnodefree | trojan
+  - 🇭🇰 香港76 | clashnodefree | trojan
+  - 🇭🇰 香港77 | clashnodefree | trojan
+  - 🇭🇰 香港78 | clashnodefree | trojan
+  - 🇭🇰 香港79 | clashnodefree | trojan
+  - 🇭🇰 香港80 | clashnodefree | trojan
 - name: ♻️ 自动选择
   type: url-test
   proxies:
@@ -647,6 +996,36 @@ proxy-groups:
   - 🇭🇰 香港48 | hongkongclash | vless
   - 🇭🇰 香港49 | hongkongclash | vless
   - 🇭🇰 香港50 | hongkongclash | vless
+  - 🇭🇰 香港51 | hongkongclash | vless
+  - 🇭🇰 香港52 | hongkongclash | vless
+  - 🇭🇰 香港53 | hongkongclash | vless
+  - 🇭🇰 香港54 | hongkongclash | vless
+  - 🇭🇰 香港55 | hongkongclash | vless
+  - 🇭🇰 香港56 | hongkongclash | vless
+  - 🇭🇰 香港57 | hongkongclash | vless
+  - 🇭🇰 香港58 | hongkongclash | vless
+  - 🇭🇰 香港59 | hongkongclash | vless
+  - 🇭🇰 香港60 | hongkongclash | vless
+  - 🇭🇰 香港61 | hongkongclash | vless
+  - 🇭🇰 香港62 | hongkongclash | trojan
+  - 🇭🇰 香港63 | clashnodefree | ss
+  - 🇭🇰 香港64 | clashnodefree | vmess
+  - 🇭🇰 香港65 | clashnodefree | trojan
+  - 🇭🇰 香港66 | clashnodefree | vmess
+  - 🇭🇰 香港67 | clashnodefree | vmess
+  - 🇭🇰 香港68 | clashnodefree | trojan
+  - 🇭🇰 香港69 | clashnodefree | trojan
+  - 🇭🇰 香港70 | clashnodefree | vmess
+  - 🇭🇰 香港71 | clashnodefree | vmess
+  - 🇭🇰 香港72 | clashnodefree | trojan
+  - 🇭🇰 香港73 | clashnodefree | trojan
+  - 🇭🇰 香港74 | clashnodefree | trojan
+  - 🇭🇰 香港75 | clashnodefree | trojan
+  - 🇭🇰 香港76 | clashnodefree | trojan
+  - 🇭🇰 香港77 | clashnodefree | trojan
+  - 🇭🇰 香港78 | clashnodefree | trojan
+  - 🇭🇰 香港79 | clashnodefree | trojan
+  - 🇭🇰 香港80 | clashnodefree | trojan
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
