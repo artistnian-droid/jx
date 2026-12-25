@@ -1,0 +1,51 @@
+name: 香港订阅自动刷新
+
+on:
+  schedule:
+    - cron: '30 22 * * *'  # 每天 06:30 北京时间
+  workflow_dispatch:  # 手动触发：Actions 页面点 Run workflow
+  # 不要加 push 触发，避免和运行自身的提交抢跑（同 daily-refresh.yml 的教训）
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hk-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装依赖
+        run: pip install pyyaml
+
+      # 抓不到 120 条时脚本非零退出且不改 hk.yaml，旧订阅保留
+      - name: 抓取香港节点并生成 hk.yaml
+        run: python3 scripts/hk_refresh.py hk.yaml
+
+      - name: 提交更新
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add hk.yaml
+          if git diff --cached --quiet; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            git commit -m "香港订阅自动刷新：$(date -u +%Y-%m-%d) 120 条"
+            git pull --rebase origin main
+            git push
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 清理 jsDelivr 缓存
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          curl -s "https://purge.jsdelivr.net/gh/artistnian-droid/jx@main/hk.yaml"
