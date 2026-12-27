@@ -83,16 +83,16 @@
       "status": "HTTP 200, 15131 bytes / 解码 json/single",
       "cached": false
     },
-    "moyu_y456y": {
-      "label": "摸鱼（备用）",
-      "url": "http://www.y456y.com",
-      "status": "HTTP 200, 34071 bytes / 解码 json/single",
-      "cached": false
-    },
     "aowu": {
       "label": "嗷呜",
       "url": "http://www.2525666.xyz/tv",
       "status": "HTTP 200, 21496 bytes / 解码 image-tail-b64/single",
+      "cached": false
+    },
+    "moyu_y456y": {
+      "label": "摸鱼（备用）",
+      "url": "http://www.y456y.com",
+      "status": "HTTP 200, 34071 bytes / 解码 json/single",
       "cached": false
     }
   }
