@@ -24,9 +24,9 @@ jobs:
           python-version: '3.12'
 
       - name: 安装依赖
-        run: pip install pyyaml
+        run: pip install pyyaml requests cryptography
 
-      # 抓不到 120 条时脚本非零退出且不改 hk.yaml，旧订阅保留
+      # 严格筛选：测活+纯净分>=60真香港为精选组，45分以上为备用组；在质不在量，0条通过时不改 hk.yaml
       - name: 抓取香港节点并生成 hk.yaml
         run: python3 scripts/hk_refresh.py hk.yaml
 
@@ -35,11 +35,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add hk.yaml
+          git add hk.yaml hk_pool.json
           if git diff --cached --quiet; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
-            git commit -m "香港订阅自动刷新：$(date -u +%Y-%m-%d) 120 条"
+            git commit -m "香港订阅严格刷新：$(date -u +%Y-%m-%d) 精选+备用双组"
             git pull --rebase origin main
             git push
             echo "changed=true" >> $GITHUB_OUTPUT
