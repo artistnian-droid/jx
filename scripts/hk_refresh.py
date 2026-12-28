@@ -60,6 +60,8 @@ SOURCES = [
     ("shifeiquan520", "https://raw.githubusercontent.com/shifeiquan520/shifeiquan3/main/output/clash.yaml"),
     ("snakem982", "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"),
     ("looomix-fast", "https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml"),
+    ("such757-HK", "https://raw.githubusercontent.com/such757/freeip/main/output/by-country/clash-HK.yaml"),
+    ("dongchengjie", "https://raw.githubusercontent.com/dongchengjie/airport/refs/heads/main/subs/merged/tested_within.yaml"),
 ]
 
 HK_RE = re.compile(r"香港|hong\s*kong|🇭🇰|\bHK\b|\bHKG\b|-HK|_HK|HK-|HK_", re.I)
