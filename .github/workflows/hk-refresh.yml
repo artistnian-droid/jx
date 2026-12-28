@@ -24,7 +24,7 @@ jobs:
           python-version: '3.12'
 
       - name: 安装依赖
-        run: pip install pyyaml requests cryptography
+        run: pip install pyyaml requests cryptography pysocks
 
       - name: 下载 mihomo 内核（真连接实测）
         run: |
