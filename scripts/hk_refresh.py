@@ -193,6 +193,101 @@ def purity_for_ip(ip):
         return ip, None
 
 
+# --- mihomo real proxy test: delay test + exit IP via controller API ---
+import subprocess
+import tempfile
+import urllib.parse
+
+
+def mihomo_test(items):
+    """items: alive candidates. Sets item['delay_ms'] and item['exit_ip'].
+    Returns items that passed a real proxied request. If mihomo binary is
+    unavailable, returns items unchanged (TCP-only fallback)."""
+    binary = os.environ.get("MIHOMO_BIN", "./mihomo")
+    if not os.path.exists(binary):
+        print("mihomo binary not found, TCP-only fallback")
+        for i in items:
+            i["delay_ms"] = i.get("latency_ms")
+            i["exit_ip"] = i.get("ip")
+        return items
+    proxies, name_map = [], {}
+    for n, i in enumerate(items):
+        q = dict(i["proxy"])
+        q["name"] = f"node{n}"
+        proxies.append(q)
+        name_map[q["name"]] = i
+    cfg = {
+        "mixed-port": 17890, "allow-lan": False, "mode": "global",
+        "log-level": "error", "ipv6": False,
+        "external-controller": "127.0.0.1:19090",
+        "proxies": proxies,
+        "proxy-groups": [{"name": "GLOBAL", "type": "select",
+                          "proxies": [q["name"] for q in proxies]}],
+        "rules": ["MATCH,GLOBAL"],
+    }
+    tmp = tempfile.mkdtemp()
+    cfg_path = os.path.join(tmp, "config.yaml")
+    with open(cfg_path, "w", encoding="utf-8") as f:
+        yaml.safe_dump(cfg, f, allow_unicode=True, sort_keys=False, width=1000)
+    proc = subprocess.Popen([binary, "-d", tmp, "-f", cfg_path],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    api = "http://127.0.0.1:19090"
+    try:
+        for _ in range(50):
+            try:
+                requests.get(api + "/version", timeout=2)
+                break
+            except Exception:
+                time.sleep(0.2)
+
+        def delay(name):
+            try:
+                r = requests.get(
+                    f"{api}/proxies/{name}/delay",
+                    params={"url": "http://www.gstatic.com/generate_204",
+                            "timeout": 6000}, timeout=10)
+                if r.status_code == 200:
+                    return name, r.json().get("delay")
+            except Exception:
+                pass
+            return name, None
+
+        passed = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=30) as ex:
+            for name, d in ex.map(delay, list(name_map)):
+                if d is not None:
+                    item = name_map[name]
+                    item["delay_ms"] = d
+                    passed.append(item)
+        print(f"MIHOMO delay passed {len(passed)}/{len(items)}")
+
+        # exit IP per passed node: switch GLOBAL, fetch via socks5
+        real = []
+        for item in passed:
+            name = [k for k, v in name_map.items() if v is item][0]
+            try:
+                requests.put(f"{api}/proxies/GLOBAL",
+                             json={"name": name}, timeout=5)
+                r = requests.get(
+                    "https://api.ipify.org?format=json", timeout=12,
+                    proxies={"http": "socks5h://127.0.0.1:17890",
+                             "https": "socks5h://127.0.0.1:17890"})
+                exit_ip = r.json().get("ip")
+                if exit_ip:
+                    item["exit_ip"] = exit_ip
+                    real.append(item)
+            except Exception:
+                continue
+        print(f"MIHOMO exit-ip ok {len(real)}/{len(passed)}")
+        return real
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except Exception:
+            proc.kill()
+
+
 POOL_FILE = "hk_pool.json"
 BACKUP_MIN_SCORE = 45
 BACKUP_MAX = 60
@@ -231,6 +326,10 @@ def main():
     print(f"ALIVE {len(alive)}/{len(items)}",
           collections.Counter(i["src"] for i in alive))
 
+    alive = mihomo_test(alive)
+    for i in alive:
+        i["ip"] = i.get("exit_ip") or i["ip"]
+        i["latency_ms"] = i.get("delay_ms", i.get("latency_ms"))
     ips = sorted({i["ip"] for i in alive})
     print(f"purity check {len(ips)} unique IPs")
     purity = {}
