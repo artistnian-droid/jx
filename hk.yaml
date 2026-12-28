@@ -1,5 +1,5 @@
 # Hong Kong nodes (strict: premium = alive + ipfinal purity>=60 + geo HK; backup = purity>=45)
-# Updated: 2026-12-28 17:26 Asia/Shanghai | premium 0 backup 2 | candidates 208 alive 31
+# Updated: 2026-12-28 17:30 Asia/Shanghai | premium 0 backup 1 | candidates 192 alive 36
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -13,12 +13,6 @@ proxies:
   skip-cert-verify: true
   sni: vpn-hk-004.fastervpn.world
   type: hysteria2
-- name: 🇭🇰 香港备用02 | clashnodefree | ss | 纯净47
-  type: ss
-  server: 38.207.142.92
-  port: 3443
-  cipher: chacha20-ietf-poly1305
-  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
 proxy-groups:
 - name: 🇭🇰 香港节点
   type: select
@@ -27,12 +21,10 @@ proxy-groups:
   - ⭐ 精选组
   - 🧰 备用组
   - 🇭🇰 香港备用01 | Au1rxx-HK | hysteria2 | 纯净47
-  - 🇭🇰 香港备用02 | clashnodefree | ss | 纯净47
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
   - 🇭🇰 香港备用01 | Au1rxx-HK | hysteria2 | 纯净47
-  - 🇭🇰 香港备用02 | clashnodefree | ss | 纯净47
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
