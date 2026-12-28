@@ -64,6 +64,10 @@ SOURCES = [
     ("dongchengjie", "https://raw.githubusercontent.com/dongchengjie/airport/refs/heads/main/subs/merged/tested_within.yaml"),
     ("chenbaomei0532", "https://raw.githubusercontent.com/chenbaomei0532/freesub/main/output/clash.yaml"),
     ("yy1588133", "https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml"),
+    ("zhulinghuanyu", "https://raw.githubusercontent.com/zhulinghuanyu/Subscribe/main/clash.yaml"),
+    ("vpn-sub-links", "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml"),
+    ("ermaozi", "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"),
+    ("mahdibland", "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.yml"),
 ]
 
 HK_RE = re.compile(r"香港|hong\s*kong|🇭🇰|\bHK\b|\bHKG\b|-HK|_HK|HK-|HK_", re.I)
