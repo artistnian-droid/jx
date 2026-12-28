@@ -248,16 +248,26 @@ def main():
                 0 if str(i["proxy"].get("type", "")).lower() == "anytls" else 1,
                 i["latency_ms"] if i["latency_ms"] is not None else 9999)
 
+    # ipfinal geo often labels HK ISPs as CN; org name is the better HK signal.
+    # CDN-fronted / reserved server IPs hide the real exit: never premium.
+    HK_ORG_RE = re.compile(
+        r"hong kong|\bHKT\b|pccw|hkbn|hgc|smartone|cmhk|china mobile hong|"
+        r"hkix|\bHK\b", re.I)
     premium, backup = [], []
     for i in alive:
         info = purity.get(i["ip"])
         if not info or info["score"] is None:
             continue
         i.update(info)
-        if info["score"] >= MIN_SCORE and info["country"] == "HK":
+        org = str(info.get("org") or "")
+        hk_exit = info["country"] == "HK" or bool(HK_ORG_RE.search(org))
+        hidden_exit = (info.get("ip_type") == "rsv"
+                       or "cloudflare" in org.lower())
+        i["hk_exit"] = hk_exit and not hidden_exit
+        if info["score"] >= MIN_SCORE and i["hk_exit"]:
             premium.append(i)
         elif info["score"] >= BACKUP_MIN_SCORE and (
-                info["country"] == "HK" or info["score"] >= MIN_SCORE):
+                hk_exit or info["score"] >= MIN_SCORE):
             backup.append(i)
     premium.sort(key=sort_key)
     backup.sort(key=sort_key)
