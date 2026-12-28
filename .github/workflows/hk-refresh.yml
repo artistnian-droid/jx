@@ -26,6 +26,11 @@ jobs:
       - name: 安装依赖
         run: pip install pyyaml requests cryptography
 
+      - name: 下载 mihomo 内核（真连接实测）
+        run: |
+          curl -fsSL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible-v1.19.36.gz
+          gunzip -f mihomo.gz && chmod +x mihomo && ./mihomo -v
+
       # 严格筛选：测活+纯净分>=60真香港为精选组，45分以上为备用组；在质不在量，0条通过时不改 hk.yaml
       - name: 抓取香港节点并生成 hk.yaml
         run: python3 scripts/hk_refresh.py hk.yaml
