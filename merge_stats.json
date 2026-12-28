@@ -1,7 +1,7 @@
 {
   "stats": {
     "inputs": 6,
-    "sites_in": 375,
+    "sites_in": 374,
     "sites_out": 132,
     "sites_deduped": 37,
     "dup_configs": 2,
@@ -25,9 +25,9 @@
       },
       "moyu": {
         "label": "摸鱼",
-        "sites_in": 101,
+        "sites_in": 100,
         "sites_kept": 51,
-        "spider": "https://qiniu.gongxueyun.com/upload/7297901/2026-12-15/avatar/703573052_5_179731"
+        "spider": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397"
       },
       "tianshen": {
         "label": "天神",
@@ -42,7 +42,7 @@
     ],
     "unique_configs": 4,
     "excluded": {
-      "用户点名": 103,
+      "用户点名": 102,
       "直播": 5,
       "体育": 12,
       "音乐": 11,
@@ -55,7 +55,7 @@
     "parses": 0,
     "rules": 9,
     "flags": 33,
-    "output_bytes": 71956,
+    "output_bytes": 72196,
     "output_file": "/home/runner/work/jx/jx/JX.json"
   },
   "fetch_report": {
@@ -71,28 +71,28 @@
       "status": "HTTP 200, 95892 bytes / 解码 image-tail-b64/single",
       "cached": false
     },
-    "moyu": {
-      "label": "摸鱼",
-      "url": "https://6800.kstore.vip/fish.json",
-      "status": "HTTP 200, 34071 bytes / 解码 json/single",
-      "cached": false
-    },
     "aowu_mirror": {
       "label": "嗷呜（镜像）",
       "url": "https://9763.kstore.vip/aowu.json",
       "status": "HTTP 200, 15131 bytes / 解码 json/single",
       "cached": false
     },
-    "aowu": {
-      "label": "嗷呜",
-      "url": "http://www.2525666.xyz/tv",
-      "status": "HTTP 200, 21496 bytes / 解码 image-tail-b64/single",
+    "moyu": {
+      "label": "摸鱼",
+      "url": "https://6800.kstore.vip/fish.json",
+      "status": "HTTP 200, 33984 bytes / 解码 json/single",
       "cached": false
     },
     "moyu_y456y": {
       "label": "摸鱼（备用）",
       "url": "http://www.y456y.com",
-      "status": "HTTP 200, 34071 bytes / 解码 json/single",
+      "status": "HTTP 200, 33890 bytes / 解码 json/single",
+      "cached": false
+    },
+    "aowu": {
+      "label": "嗷呜",
+      "url": "http://www.2525666.xyz/tv",
+      "status": "HTTP 200, 21496 bytes / 解码 image-tail-b64/single",
       "cached": false
     }
   }
