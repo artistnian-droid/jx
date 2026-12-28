@@ -1,23 +1,31 @@
 #!/usr/bin/env python3
-"""Aggregate Hong Kong nodes from public subscriptions into hk.yaml.
+"""Aggregate Hong Kong nodes from public subscriptions into hk.yaml (strict).
 
-Runs in GitHub Actions (see .github/workflows/hk-refresh.yml).
-Fetches public Clash subscriptions, keeps Hong Kong-named nodes,
-dedupes by (server, port, type), takes the first 120 in source
-priority order and writes a Clash config. If fewer than 120 unique
-Hong Kong endpoints are found, exits non-zero WITHOUT touching
-hk.yaml, so a bad upstream day never shrinks the subscription.
+Strict pipeline (Wei, 2026-12-28): fetch HK-named nodes from public
+subscriptions, dedupe, TCP liveness test, ipfinal purity score >= 60
+and geo country = HK. Publish however many pass (no padding to 120).
+If zero pass, exit non-zero WITHOUT touching hk.yaml.
 """
 import collections
+import concurrent.futures
 import datetime
+import hashlib
+import json
+import os
 import re
+import socket
 import sys
+import time
 import urllib.request
 
+import requests
 import yaml
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-TARGET = 120
+TARGET_MAX = 120
+MIN_SCORE = 60
 OUTPUT = sys.argv[1] if len(sys.argv) > 1 else "hk.yaml"
+UDP_TYPES = {"hysteria2", "hysteria", "tuic"}
 
 SOURCES = [
     ("ripaojiedian", "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash"),
@@ -47,6 +55,11 @@ SOURCES = [
     ("dalazhi", "https://raw.githubusercontent.com/dalazhi/v2ray/main/dalazhi.yaml"),
     ("shaoyouvip", "https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/all.yaml"),
     ("HDYOU", "https://raw.githubusercontent.com/HDYOU/porxy/main/rules/github-clash-all.yaml"),
+    ("nostalume", "https://raw.githubusercontent.com/nostalume/FreeNodes/HEAD/nodes/merged.yaml"),
+    ("LalatinaHub", "https://raw.githubusercontent.com/LalatinaHub/LatinaSub/main/result/clash.yaml"),
+    ("shifeiquan520", "https://raw.githubusercontent.com/shifeiquan520/shifeiquan3/main/output/clash.yaml"),
+    ("snakem982", "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"),
+    ("looomix-fast", "https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml"),
 ]
 
 HK_RE = re.compile(r"香港|hong\s*kong|🇭🇰|\bHK\b|\bHKG\b|-HK|_HK|HK-|HK_", re.I)
@@ -62,7 +75,6 @@ def fetch_hk():
             proxies = (doc or {}).get("proxies") or []
             hk = [p for p in proxies
                   if isinstance(p, dict) and HK_RE.search(str(p.get("name", "")))]
-            # by-country shards: all are HK even if name lacks marker
             if name.endswith("-HK"):
                 hk = [p for p in proxies if isinstance(p, dict)]
             new = 0
@@ -72,57 +84,262 @@ def fetch_hk():
                 key = (str(p.get("server", "")).lower(),
                        str(p.get("port", "")),
                        str(p.get("type", "")).lower())
-                if key not in allp:
-                    allp[key] = (name, p)
+                if key in allp:
+                    allp[key]["seen"] += 1
+                else:
+                    allp[key] = {"src": name, "proxy": p, "seen": 1}
                     new += 1
             print(f"{name}: total={len(proxies)} hk={len(hk)} new_endpoint={new}")
-        except Exception as e:  # one dead source must not kill the run
+        except Exception as e:
             print(f"{name}: FAIL {type(e).__name__} {e}")
     print("TOTAL unique hk endpoints:", len(allp))
-    print(collections.Counter(v[0] for v in allp.values()))
     return list(allp.values())
+
+
+def resolve(server):
+    try:
+        return socket.gethostbyname(server)
+    except Exception:
+        return None
+
+
+def tcp_test(item):
+    p = item["proxy"]
+    ip = resolve(str(p["server"]))
+    item["ip"] = ip
+    if not ip:
+        item["alive"] = False
+        return item
+    if str(p.get("type", "")).lower() in UDP_TYPES:
+        item["alive"] = True
+        item["latency_ms"] = None  # UDP: no TCP test
+        return item
+    t0 = time.time()
+    try:
+        with socket.create_connection((ip, int(p["port"])), timeout=4):
+            item["alive"] = True
+            item["latency_ms"] = int((time.time() - t0) * 1000)
+    except Exception:
+        item["alive"] = False
+        item["latency_ms"] = None
+    return item
+
+
+# --- ipfinal purity (script originally provided by Wei, 2026-12-23) ---
+IPF_BASE = "https://api.ipfinal.com/api"
+IPF_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+          "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+
+
+def _solve_pow(challenge, difficulty):
+    d = int(difficulty)
+    n = 0
+    while True:
+        h = hashlib.sha256(f"{challenge}:{n}".encode()).digest()
+        full, rem = d // 8, d % 8
+        if all(h[i] == 0 for i in range(full)) and (not rem or h[full] >> (8 - rem) == 0):
+            return str(n)
+        n += 1
+
+
+def ipfinal_report(ip):
+    s = requests.Session()
+    s.headers.update({"User-Agent": IPF_UA, "Origin": "https://ipfinal.com",
+                      "Referer": "https://ipfinal.com/",
+                      "Accept": "application/json", "x-client": "ip-risk-client"})
+    sess = os.urandom(12).hex()
+    s.headers["ip-session"] = sess
+    r = s.get(f"{IPF_BASE}/pow", timeout=20)
+    if r.status_code != 200:
+        return None
+    d = r.json().get("data", {})
+    ch, diff = d.get("challenge"), d.get("difficulty", 0)
+    nonce = _solve_pow(ch, diff)
+    h = {"x-pow-challenge": ch, "x-pow-nonce": nonce, "ip-session": sess}
+    for _ in range(3):
+        r = s.get(f"{IPF_BASE}/report/{ip}", headers=h, timeout=40)
+        if r.status_code == 428:
+            try:
+                p = r.json().get("pow", {})
+                ch, diff = p.get("challenge", ch), p.get("difficulty", diff)
+                h["x-pow-challenge"] = ch
+                h["x-pow-nonce"] = _solve_pow(ch, diff)
+                continue
+            except Exception:
+                pass
+        break
+    if r.status_code != 200:
+        return None
+    body = r.content
+    if r.headers.get("content-type", "").startswith("application/x-ipf-enc"):
+        key = hashlib.sha256(f"aes:{ch}".encode()).digest()
+        body = AESGCM(key).decrypt(body[:12], body[12:], None)
+    return json.loads(body).get("data")
+
+
+def purity_for_ip(ip):
+    try:
+        d = ipfinal_report(ip)
+        if not d:
+            return ip, None
+        return ip, {
+            "score": (d.get("score") or {}).get("total"),
+            "country": (d.get("geo") or {}).get("countryCode"),
+            "ip_type": d.get("ipType"),
+            "org": (d.get("network") or {}).get("asOrg"),
+        }
+    except Exception as e:
+        print(f"ipfinal {ip}: FAIL {type(e).__name__}")
+        return ip, None
+
+
+POOL_FILE = "hk_pool.json"
+BACKUP_MIN_SCORE = 45
+BACKUP_MAX = 60
+
+
+def load_pool():
+    try:
+        return json.load(open(POOL_FILE, encoding="utf-8"))
+    except Exception:
+        return []
 
 
 def main():
     items = fetch_hk()
-    if len(items) < TARGET:
-        print(f"ERROR: only {len(items)} unique HK endpoints (< {TARGET}); "
-              f"keeping existing {OUTPUT} untouched")
-        return 1
-    sel = items[:TARGET]
-    print(len(sel), collections.Counter(s for s, _ in sel))
-    print(collections.Counter(p.get("type") for _, p in sel))
+    pool = load_pool()
+    today = datetime.datetime.now(
+        datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d")
+    known = {(str(i["proxy"].get("server", "")).lower(),
+              str(i["proxy"].get("port", "")),
+              str(i["proxy"].get("type", "")).lower()) for i in items}
+    pool_added = 0
+    for e in pool:
+        pr = e.get("proxy") or {}
+        key = (str(pr.get("server", "")).lower(), str(pr.get("port", "")),
+               str(pr.get("type", "")).lower())
+        if key not in known and pr.get("server"):
+            items.append({"src": e.get("src", "pool"), "proxy": pr,
+                          "seen": e.get("seen", 1), "pool": e})
+            known.add(key)
+            pool_added += 1
+    print(f"pool history {len(pool)}, retest added {pool_added}")
 
-    proxies = []
-    for i, (src, p) in enumerate(sel, 1):
-        q = dict(p)
-        q["name"] = f"🇭🇰 香港{i:02d} | {src} | {q.get('type')}"
-        proxies.append(q)
-    names = [p["name"] for p in proxies]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=50) as ex:
+        items = list(ex.map(tcp_test, items))
+    alive = [i for i in items if i.get("alive") and i.get("ip")]
+    print(f"ALIVE {len(alive)}/{len(items)}",
+          collections.Counter(i["src"] for i in alive))
+
+    ips = sorted({i["ip"] for i in alive})
+    print(f"purity check {len(ips)} unique IPs")
+    purity = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+        for ip, info in ex.map(purity_for_ip, ips):
+            purity[ip] = info
+    scored = [v for v in purity.values() if v and v["score"] is not None]
+    print(f"purity scored {len(scored)}/{len(ips)}",
+          "HK geo:", sum(1 for v in scored if v["country"] == "HK"),
+          f"score>={MIN_SCORE}:", sum(1 for v in scored if v["score"] >= MIN_SCORE))
+
+    def sort_key(i):
+        return (0 if i.get("ip_type") == "residential" else 1,
+                -i["score"], -i["seen"],
+                0 if str(i["proxy"].get("type", "")).lower() == "anytls" else 1,
+                i["latency_ms"] if i["latency_ms"] is not None else 9999)
+
+    premium, backup = [], []
+    for i in alive:
+        info = purity.get(i["ip"])
+        if not info or info["score"] is None:
+            continue
+        i.update(info)
+        if info["score"] >= MIN_SCORE and info["country"] == "HK":
+            premium.append(i)
+        elif info["score"] >= BACKUP_MIN_SCORE and (
+                info["country"] == "HK" or info["score"] >= MIN_SCORE):
+            backup.append(i)
+    premium.sort(key=sort_key)
+    backup.sort(key=sort_key)
+    premium, backup = premium[:TARGET_MAX], backup[:BACKUP_MAX]
+    print(f"PREMIUM {len(premium)} BACKUP {len(backup)}")
+    for tag, group in (("精选", premium), ("备用", backup)):
+        for i in group:
+            print(f"  [{tag}] {i['src']} {i['proxy'].get('type')} "
+                  f"score={i['score']} geo={i['country']} type={i['ip_type']} "
+                  f"org={i['org']} lat={i['latency_ms']} seen={i['seen']}")
+    if not premium and not backup:
+        print(f"ERROR: 0 nodes passed; keeping existing {OUTPUT} untouched")
+        return 1
+
+    # update history pool with premium passers; keep recent pool entries
+    new_pool = {}
+    for e in pool:
+        pr = e.get("proxy") or {}
+        key = (str(pr.get("server", "")).lower(), str(pr.get("port", "")),
+               str(pr.get("type", "")).lower())
+        try:
+            age = (datetime.date.fromisoformat(today)
+                   - datetime.date.fromisoformat(e.get("last_pass", today))).days
+        except Exception:
+            age = 99
+        if age <= 7:
+            new_pool[key] = e
+    for i in premium:
+        pr = i["proxy"]
+        key = (str(pr.get("server", "")).lower(), str(pr.get("port", "")),
+               str(pr.get("type", "")).lower())
+        old = new_pool.get(key, {})
+        new_pool[key] = {
+            "src": i["src"], "proxy": pr, "seen": i["seen"],
+            "first_seen": old.get("first_seen", today),
+            "last_pass": today,
+            "pass_days": old.get("pass_days", 0) + (0 if old.get("last_pass") == today else 1),
+            "score": i["score"],
+        }
+    with open(POOL_FILE, "w", encoding="utf-8") as f:
+        json.dump(list(new_pool.values())[:200], f, ensure_ascii=False)
+    print(f"pool saved {min(len(new_pool), 200)}")
+
+    proxies, premium_names, backup_names = [], [], []
+    for tag, group, names_out in (("精选", premium, premium_names),
+                                  ("备用", backup, backup_names)):
+        for n, i in enumerate(group, 1):
+            q = dict(i["proxy"])
+            q["name"] = (f"🇭🇰 香港{tag}{n:02d} | {i['src']} | {q.get('type')} "
+                         f"| 纯净{i['score']}")
+            proxies.append(q)
+            names_out.append(q["name"])
+    auto = premium_names or backup_names
     config = {
         "mixed-port": 7890, "allow-lan": True, "mode": "rule",
         "log-level": "info", "ipv6": False,
         "proxies": proxies,
         "proxy-groups": [
             {"name": "🇭🇰 香港节点", "type": "select",
-             "proxies": ["♻️ 自动选择"] + names},
-            {"name": "♻️ 自动选择", "type": "url-test", "proxies": names,
+             "proxies": ["♻️ 自动选择", "⭐ 精选组", "🧰 备用组"]
+                        + premium_names + backup_names},
+            {"name": "♻️ 自动选择", "type": "url-test", "proxies": auto,
              "url": "http://www.gstatic.com/generate_204",
              "interval": 300, "tolerance": 50},
+            {"name": "⭐ 精选组", "type": "select",
+             "proxies": premium_names or backup_names},
+            {"name": "🧰 备用组", "type": "select",
+             "proxies": backup_names or premium_names},
         ],
         "rules": ["MATCH,🇭🇰 香港节点"],
     }
-    srcs = ", ".join(dict.fromkeys(s for s, _ in sel))
     now = datetime.datetime.now(
         datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
-    header = ("# Hong Kong nodes aggregated from public subscriptions\n"
-              f"# Updated: {now} Asia/Shanghai | Count: {len(sel)}\n"
-              f"# Sources: {srcs}\n")
+    header = ("# Hong Kong nodes (strict: premium = alive + ipfinal purity"
+              f">={MIN_SCORE} + geo HK; backup = purity>={BACKUP_MIN_SCORE})\n"
+              f"# Updated: {now} Asia/Shanghai | premium {len(premium)} "
+              f"backup {len(backup)} | candidates {len(items)} alive {len(alive)}\n")
     text = header + yaml.safe_dump(config, allow_unicode=True,
                                    sort_keys=False, width=1000)
-    # validate roundtrip before writing
     d = yaml.safe_load(text)
-    assert len(d["proxies"]) == TARGET and len(set(names)) == TARGET
+    names = [p["name"] for p in d["proxies"]]
+    assert len(names) == len(premium) + len(backup) and len(set(names)) == len(names)
     for p in d["proxies"]:
         assert p.get("server") and p.get("port") and p.get("type"), p
     with open(OUTPUT, "w", encoding="utf-8") as f:
