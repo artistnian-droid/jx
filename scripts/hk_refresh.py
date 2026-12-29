@@ -60,6 +60,7 @@ SOURCES = [
     ("shifeiquan520", "https://raw.githubusercontent.com/shifeiquan520/shifeiquan3/main/output/clash.yaml"),
     ("snakem982", "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"),
     ("looomix-fast", "https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml"),
+    ("nodesradar", "https://radarhub.top/clash.yaml"),
     ("such757-HK", "https://raw.githubusercontent.com/such757/freeip/main/output/by-country/clash-HK.yaml"),
     ("dongchengjie", "https://raw.githubusercontent.com/dongchengjie/airport/refs/heads/main/subs/merged/tested_within.yaml"),
     ("chenbaomei0532", "https://raw.githubusercontent.com/chenbaomei0532/freesub/main/output/clash.yaml"),
