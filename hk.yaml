@@ -1,5 +1,3 @@
-# Hong Kong nodes (strict: premium = alive + ipfinal purity>=60 + geo HK; backup = purity>=45)
-# Updated: 2026-12-28 22:48 Asia/Shanghai | premium 0 backup 4 | candidates 221 alive 38
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -56,6 +54,48 @@ proxies:
     headers:
       Host: 202.85.53.7
     path: /?ed=2560
+- name: 🇭🇰 香港2 | ripao | vless | 未实测
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0495
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇭🇰 香港 | ripao | vless | 未实测
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0282
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇭🇰 香港3 | ripao | vless | 未实测
+  server: 191.223.39.187
+  port: 443
+  type: vless
+  uuid: afad8e36-5e33-4bc3-85c9-ae5d56d38fb7
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM
+    short-id: c6b71ca78e0b8edf
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
 proxy-groups:
 - name: 🇭🇰 香港节点
   type: select
@@ -67,9 +107,12 @@ proxy-groups:
   - 🇭🇰 香港备用02 | peasoft | vmess | 纯净79
   - 🇭🇰 香港备用03 | shaoyouvip | vless | 纯净74
   - 🇭🇰 香港备用04 | peasoft | vless | 纯净52
+  - 🇭🇰 香港2 | ripao | vless | 未实测
+  - 🇭🇰 香港 | ripao | vless | 未实测
+  - 🇭🇰 香港3 | ripao | vless | 未实测
 - name: ♻️ 自动选择
   type: url-test
-  proxies: &id001
+  proxies:
   - 🇭🇰 香港备用01 | peasoft | vmess | 纯净79
   - 🇭🇰 香港备用02 | peasoft | vmess | 纯净79
   - 🇭🇰 香港备用03 | shaoyouvip | vless | 纯净74
@@ -79,9 +122,20 @@ proxy-groups:
   tolerance: 50
 - name: ⭐ 精选组
   type: select
-  proxies: *id001
+  proxies:
+  - 🇭🇰 香港备用01 | peasoft | vmess | 纯净79
+  - 🇭🇰 香港备用02 | peasoft | vmess | 纯净79
+  - 🇭🇰 香港备用03 | shaoyouvip | vless | 纯净74
+  - 🇭🇰 香港备用04 | peasoft | vless | 纯净52
 - name: 🧰 备用组
   type: select
-  proxies: *id001
+  proxies:
+  - 🇭🇰 香港备用01 | peasoft | vmess | 纯净79
+  - 🇭🇰 香港备用02 | peasoft | vmess | 纯净79
+  - 🇭🇰 香港备用03 | shaoyouvip | vless | 纯净74
+  - 🇭🇰 香港备用04 | peasoft | vless | 纯净52
+  - 🇭🇰 香港2 | ripao | vless | 未实测
+  - 🇭🇰 香港 | ripao | vless | 未实测
+  - 🇭🇰 香港3 | ripao | vless | 未实测
 rules:
 - MATCH,🇭🇰 香港节点
