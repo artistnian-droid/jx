@@ -299,6 +299,7 @@ def mihomo_test(items):
 POOL_FILE = "hk_pool.json"
 BACKUP_MIN_SCORE = 45
 BACKUP_MAX = 60
+LIFELINE_MAX = 15  # Wei 2026-12-29: lifeline group, alive+HK exit first, purity labelled
 
 
 def load_pool():
@@ -360,7 +361,7 @@ def main():
     HK_ORG_RE = re.compile(
         r"hong kong|\bHKT\b|pccw|hkbn|hgc|smartone|cmhk|china mobile hong|"
         r"hkix|\bHK\b", re.I)
-    premium, backup = [], []
+    premium, backup, lifeline = [], [], []
     for i in alive:
         info = purity.get(i["ip"])
         if not info or info["score"] is None:
@@ -376,16 +377,21 @@ def main():
         elif info["score"] >= BACKUP_MIN_SCORE and (
                 hk_exit or info["score"] >= MIN_SCORE):
             backup.append(i)
+        elif hk_exit:
+            # Lifeline: alive + real HK exit, no purity floor; score in name.
+            lifeline.append(i)
     premium.sort(key=sort_key)
     backup.sort(key=sort_key)
-    premium, backup = premium[:TARGET_MAX], backup[:BACKUP_MAX]
-    print(f"PREMIUM {len(premium)} BACKUP {len(backup)}")
-    for tag, group in (("精选", premium), ("备用", backup)):
+    lifeline.sort(key=sort_key)
+    premium, backup, lifeline = (premium[:TARGET_MAX], backup[:BACKUP_MAX],
+                                 lifeline[:LIFELINE_MAX])
+    print(f"PREMIUM {len(premium)} BACKUP {len(backup)} LIFELINE {len(lifeline)}")
+    for tag, group in (("精选", premium), ("备用", backup), ("保命", lifeline)):
         for i in group:
             print(f"  [{tag}] {i['src']} {i['proxy'].get('type')} "
                   f"score={i['score']} geo={i['country']} type={i['ip_type']} "
                   f"org={i['org']} lat={i['latency_ms']} seen={i['seen']}")
-    if not premium and not backup:
+    if not premium and not backup and not lifeline:
         print(f"ERROR: 0 nodes passed; keeping existing {OUTPUT} untouched")
         return 1
 
@@ -418,9 +424,10 @@ def main():
         json.dump(list(new_pool.values())[:200], f, ensure_ascii=False)
     print(f"pool saved {min(len(new_pool), 200)}")
 
-    proxies, premium_names, backup_names = [], [], []
+    proxies, premium_names, backup_names, lifeline_names = [], [], [], []
     for tag, group, names_out in (("精选", premium, premium_names),
-                                  ("备用", backup, backup_names)):
+                                  ("备用", backup, backup_names),
+                                  ("保命", lifeline, lifeline_names)):
         for n, i in enumerate(group, 1):
             q = dict(i["proxy"])
             q["name"] = (f"🇭🇰 香港{tag}{n:02d} | {i['src']} | {q.get('type')} "
@@ -434,8 +441,8 @@ def main():
         "proxies": proxies,
         "proxy-groups": [
             {"name": "🇭🇰 香港节点", "type": "select",
-             "proxies": ["♻️ 自动选择", "⭐ 精选组", "🧰 备用组"]
-                        + premium_names + backup_names},
+             "proxies": ["♻️ 自动选择", "⭐ 精选组", "🧰 备用组", "🆘 保命组"]
+                        + premium_names + backup_names + lifeline_names},
             {"name": "♻️ 自动选择", "type": "url-test", "proxies": auto,
              "url": "http://www.gstatic.com/generate_204",
              "interval": 300, "tolerance": 50},
@@ -443,6 +450,8 @@ def main():
              "proxies": premium_names or backup_names},
             {"name": "🧰 备用组", "type": "select",
              "proxies": backup_names or premium_names},
+            {"name": "🆘 保命组", "type": "select",
+             "proxies": lifeline_names or backup_names or premium_names},
         ],
         "rules": ["MATCH,🇭🇰 香港节点"],
     }
@@ -451,12 +460,12 @@ def main():
     header = ("# Hong Kong nodes (strict: premium = alive + ipfinal purity"
               f">={MIN_SCORE} + geo HK; backup = purity>={BACKUP_MIN_SCORE})\n"
               f"# Updated: {now} Asia/Shanghai | premium {len(premium)} "
-              f"backup {len(backup)} | candidates {len(items)} alive {len(alive)}\n")
+              f"backup {len(backup)} lifeline {len(lifeline)} | candidates {len(items)} alive {len(alive)}\n")
     text = header + yaml.safe_dump(config, allow_unicode=True,
                                    sort_keys=False, width=1000)
     d = yaml.safe_load(text)
     names = [p["name"] for p in d["proxies"]]
-    assert len(names) == len(premium) + len(backup) and len(set(names)) == len(names)
+    assert len(names) == len(premium) + len(backup) + len(lifeline) and len(set(names)) == len(names)
     for p in d["proxies"]:
         assert p.get("server") and p.get("port") and p.get("type"), p
     with open(OUTPUT, "w", encoding="utf-8") as f:
