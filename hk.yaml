@@ -1,23 +1,13 @@
 # Hong Kong nodes (strict: premium = alive + ipfinal purity>=60 + geo HK; backup = purity>=45)
-# Updated: 2026-12-29 19:18 Asia/Shanghai | premium 0 backup 3 | candidates 225 alive 41
+# Updated: 2026-12-29 19:22 Asia/Shanghai | premium 0 backup 2 lifeline 5 | candidates 225 alive 38
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- fingerprint: ''
-  name: 🇭🇰 香港备用01 | ssrsub | anytls | 纯净71
-  password: ab31aac0-2b6a-449b-bc7c-a243ae4dbde1
-  port: 443
-  server: tw.85s.me
-  skip-cert-verify: true
-  sni: 127.0.0.1
-  type: anytls
-  udp: true
-  username: ab31aac0-2b6a-449b-bc7c-a243ae4dbde1
 - client-fingerprint: chrome
-  name: 🇭🇰 香港备用02 | passionsu-su | vless | 纯净70
+  name: 🇭🇰 香港备用01 | passionsu-su | vless | 纯净70
   network: ws
   port: 48826
   server: 202.85.53.7
@@ -30,7 +20,7 @@ proxies:
     headers:
       Host: 202.85.53.7
     path: /?ed=2560
-- name: 🇭🇰 香港备用03 | ripaojiedian | vless | 纯净50
+- name: 🇭🇰 香港备用02 | ripaojiedian | vless | 纯净50
   server: 191.223.39.187
   port: 443
   type: vless
@@ -46,6 +36,60 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
+- cipher: aes-256-gcm
+  name: 🇭🇰 香港保命01 | peasoft | ss | 纯净13
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.44.9
+  type: ss
+- alterId: 0
+  cipher: auto
+  name: 🇭🇰 香港保命02 | Au1rxx-HK | vmess | 纯净13
+  network: tcp
+  port: 1270
+  server: 151.247.44.8
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇭🇰 香港保命03 | Au1rxx-HK | vmess | 纯净13
+  network: tcp
+  port: 11371
+  server: 151.247.44.6
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: 🇭🇰 香港保命04 | Au1rxx-HK | vless | 纯净13
+  network: tcp
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 151.247.44.7
+  servername: cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- name: 🇭🇰 香港保命05 | cheshi888-HK | hysteria2 | 纯净0
+  server: 152.32.254.68
+  port: 5010
+  udp: true
+  type: hysteria2
+  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
+  sni: 152.32.254.68
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
 proxy-groups:
 - name: 🇭🇰 香港节点
   type: select
@@ -53,15 +97,19 @@ proxy-groups:
   - ♻️ 自动选择
   - ⭐ 精选组
   - 🧰 备用组
-  - 🇭🇰 香港备用01 | ssrsub | anytls | 纯净71
-  - 🇭🇰 香港备用02 | passionsu-su | vless | 纯净70
-  - 🇭🇰 香港备用03 | ripaojiedian | vless | 纯净50
+  - 🆘 保命组
+  - 🇭🇰 香港备用01 | passionsu-su | vless | 纯净70
+  - 🇭🇰 香港备用02 | ripaojiedian | vless | 纯净50
+  - 🇭🇰 香港保命01 | peasoft | ss | 纯净13
+  - 🇭🇰 香港保命02 | Au1rxx-HK | vmess | 纯净13
+  - 🇭🇰 香港保命03 | Au1rxx-HK | vmess | 纯净13
+  - 🇭🇰 香港保命04 | Au1rxx-HK | vless | 纯净13
+  - 🇭🇰 香港保命05 | cheshi888-HK | hysteria2 | 纯净0
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🇭🇰 香港备用01 | ssrsub | anytls | 纯净71
-  - 🇭🇰 香港备用02 | passionsu-su | vless | 纯净70
-  - 🇭🇰 香港备用03 | ripaojiedian | vless | 纯净50
+  - 🇭🇰 香港备用01 | passionsu-su | vless | 纯净70
+  - 🇭🇰 香港备用02 | ripaojiedian | vless | 纯净50
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -71,5 +119,13 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies: *id001
+- name: 🆘 保命组
+  type: select
+  proxies:
+  - 🇭🇰 香港保命01 | peasoft | ss | 纯净13
+  - 🇭🇰 香港保命02 | Au1rxx-HK | vmess | 纯净13
+  - 🇭🇰 香港保命03 | Au1rxx-HK | vmess | 纯净13
+  - 🇭🇰 香港保命04 | Au1rxx-HK | vless | 纯净13
+  - 🇭🇰 香港保命05 | cheshi888-HK | hysteria2 | 纯净0
 rules:
 - MATCH,🇭🇰 香港节点
