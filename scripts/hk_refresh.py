@@ -298,6 +298,8 @@ def mihomo_test(items):
 
 
 POOL_FILE = "hk_pool.json"
+RETAINED_FILE = "hk_retained.json"  # Wei 2026-12-30: keep prev premium/backup one extra round
+RETAINED_MAX = 20
 BACKUP_MIN_SCORE = 45
 BACKUP_MAX = 60
 LIFELINE_MAX = 15  # Wei 2026-12-29: lifeline group, alive+HK exit first, purity labelled
@@ -308,6 +310,61 @@ def load_pool():
         return json.load(open(POOL_FILE, encoding="utf-8"))
     except Exception:
         return []
+
+
+def _endpoint_key(pr):
+    return (str(pr.get("server", "")).lower(), str(pr.get("port", "")),
+            str(pr.get("type", "")).lower())
+
+
+def load_retained_state():
+    """State: {"prev": [entry...], "force": [entry...]}; entry={proxy,src,score}.
+    Fallback: derive prev premium/backup from existing OUTPUT hk.yaml."""
+    try:
+        st = json.load(open(RETAINED_FILE, encoding="utf-8"))
+        if isinstance(st, dict):
+            return st.get("prev") or [], st.get("force") or []
+    except Exception:
+        pass
+    prev = []
+    try:
+        doc = yaml.safe_load(open(OUTPUT, encoding="utf-8")) or {}
+        for pr in doc.get("proxies") or []:
+            name = str(pr.get("name", ""))
+            if ("香港精选" in name or "香港备用" in name) and "保留待测" not in name:
+                parts = [x.strip() for x in name.split("|")]
+                score = None
+                m = re.search(r"纯净(\d+)", name)
+                if m:
+                    score = int(m.group(1))
+                prev.append({"proxy": pr, "src": parts[1] if len(parts) > 1 else "prev",
+                             "score": score})
+    except Exception:
+        pass
+    return prev, []
+
+
+def compute_retained(prev, force, current_groups):
+    """Return (retained_entries, passed_keys).
+    force entries are always retained once (rescue seed) and removed from
+    current groups by caller; prev entries retained only if dropped out of
+    every current group. Already-retained nodes are never retained again."""
+    passed_keys = {_endpoint_key(i["proxy"]) for g in current_groups for i in g}
+    retained, seen = [], set()
+    for e in force:
+        pr = e.get("proxy") or {}
+        k = _endpoint_key(pr)
+        if pr.get("server") and k not in seen:
+            retained.append(e); seen.add(k)
+    for e in prev:
+        pr = e.get("proxy") or {}
+        k = _endpoint_key(pr)
+        if not pr.get("server") or k in seen or k in passed_keys:
+            continue
+        if "保留待测" in str(pr.get("name", "")):
+            continue
+        retained.append(e); seen.add(k)
+    return retained[:RETAINED_MAX], passed_keys
 
 
 def main():
@@ -392,6 +449,22 @@ def main():
             print(f"  [{tag}] {i['src']} {i['proxy'].get('type')} "
                   f"score={i['score']} geo={i['country']} type={i['ip_type']} "
                   f"org={i['org']} lat={i['latency_ms']} seen={i['seen']}")
+    # Retained-pending-test (Wei 2026-12-30): prev premium/backup that
+    # dropped out this round stay one more round, labelled 保留待测, in
+    # their own select group only -- never in auto-select. Strict lines
+    # unchanged. Next round they are gone (state prev is rewritten below).
+    prev_entries, force_entries = load_retained_state()
+    retained, passed_keys = compute_retained(
+        prev_entries, force_entries, (premium, backup, lifeline))
+    force_keys = {_endpoint_key(e["proxy"]) for e in force_entries
+                  if (e.get("proxy") or {}).get("server")}
+    if force_keys:
+        premium = [i for i in premium if _endpoint_key(i["proxy"]) not in force_keys]
+        backup = [i for i in backup if _endpoint_key(i["proxy"]) not in force_keys]
+        lifeline = [i for i in lifeline if _endpoint_key(i["proxy"]) not in force_keys]
+    print(f"RETAINED {len(retained)} (prev {len(prev_entries)} force {len(force_entries)})")
+    for e in retained:
+        print(f"  [保留待测] {e.get('src')} {(e.get('proxy') or {}).get('type')} score={e.get('score')}")
     if not premium and not backup and not lifeline:
         print(f"ERROR: 0 nodes passed; keeping existing {OUTPUT} untouched")
         return 1
@@ -424,6 +497,22 @@ def main():
     with open(POOL_FILE, "w", encoding="utf-8") as f:
         json.dump(list(new_pool.values())[:200], f, ensure_ascii=False)
     print(f"pool saved {min(len(new_pool), 200)}")
+    # Next round's prev = this round's premium/backup (incl. a force node
+    # that actually passed, so a later drop still gets its retained round).
+    next_prev, _seen = [], set()
+    for i in premium + backup:
+        k = _endpoint_key(i["proxy"])
+        if k not in _seen:
+            next_prev.append({"proxy": i["proxy"], "src": i["src"], "score": i["score"]})
+            _seen.add(k)
+    for e in force_entries:
+        pr = e.get("proxy") or {}
+        k = _endpoint_key(pr)
+        if k in passed_keys and k not in _seen:
+            next_prev.append(e); _seen.add(k)
+    with open(RETAINED_FILE, "w", encoding="utf-8") as f:
+        json.dump({"prev": next_prev, "force": []}, f, ensure_ascii=False)
+    print(f"retained state saved prev={len(next_prev)}")
 
     proxies, premium_names, backup_names, lifeline_names = [], [], [], []
     for tag, group, names_out in (("精选", premium, premium_names),
@@ -435,6 +524,13 @@ def main():
                          f"| 纯净{i['score']}")
             proxies.append(q)
             names_out.append(q["name"])
+    retained_names = []
+    for n, e in enumerate(retained, 1):
+        q = dict(e["proxy"])
+        q["name"] = (f"🇭🇰 香港保留待测{n:02d} | {e.get('src', 'prev')} | "
+                     f"{q.get('type')} | 纯净{e.get('score')}")
+        proxies.append(q)
+        retained_names.append(q["name"])
     auto = premium_names or backup_names
     config = {
         "mixed-port": 7890, "allow-lan": True, "mode": "rule",
@@ -443,7 +539,8 @@ def main():
         "proxy-groups": [
             {"name": "🇭🇰 香港节点", "type": "select",
              "proxies": ["♻️ 自动选择", "⭐ 精选组", "🧰 备用组", "🆘 保命组"]
-                        + premium_names + backup_names + lifeline_names},
+                        + (["🕐 保留待测组"] if retained_names else [])
+                        + premium_names + backup_names + lifeline_names + retained_names},
             {"name": "♻️ 自动选择", "type": "url-test", "proxies": auto,
              "url": "http://www.gstatic.com/generate_204",
              "interval": 300, "tolerance": 50},
@@ -453,7 +550,8 @@ def main():
              "proxies": backup_names or premium_names},
             {"name": "🆘 保命组", "type": "select",
              "proxies": lifeline_names or backup_names or premium_names},
-        ],
+        ] + ([{"name": "🕐 保留待测组", "type": "select",
+               "proxies": retained_names}] if retained_names else []),
         "rules": ["MATCH,🇭🇰 香港节点"],
     }
     now = datetime.datetime.now(
@@ -461,14 +559,16 @@ def main():
     header = ("# Hong Kong nodes (strict: premium = alive + ipfinal purity"
               f">={MIN_SCORE} + geo HK; backup = purity>={BACKUP_MIN_SCORE})\n"
               f"# Updated: {now} Asia/Shanghai | premium {len(premium)} "
-              f"backup {len(backup)} lifeline {len(lifeline)} | candidates {len(items)} alive {len(alive)}\n")
+              f"backup {len(backup)} lifeline {len(lifeline)} retained {len(retained)} | candidates {len(items)} alive {len(alive)}\n")
     text = header + yaml.safe_dump(config, allow_unicode=True,
                                    sort_keys=False, width=1000)
     d = yaml.safe_load(text)
     names = [p["name"] for p in d["proxies"]]
-    assert len(names) == len(premium) + len(backup) + len(lifeline) and len(set(names)) == len(names)
+    assert len(names) == len(premium) + len(backup) + len(lifeline) + len(retained) and len(set(names)) == len(names)
     for p in d["proxies"]:
         assert p.get("server") and p.get("port") and p.get("type"), p
+    _auto = next(g for g in d["proxy-groups"] if g["name"] == "♻️ 自动选择")
+    assert not (set(_auto["proxies"]) & set(retained_names)), "retained in auto-select"
     with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write(text)
     print("OK", OUTPUT, "bytes", len(text.encode("utf-8")))
