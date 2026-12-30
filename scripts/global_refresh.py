@@ -597,6 +597,11 @@ def main():
     for e in retained:
         print(f"  [保留待测] {e.get('src')} {(e.get('proxy') or {}).get('type')} score={e.get('score')}")
     if not premium and not backup and not lifeline:
+        try:
+            _cache={k:v for k,v in _PURITY_CACHE.items() if v and v.get("score") is not None}
+            with open("purity_cache.json","w",encoding="utf-8") as f: json.dump(_cache,f,ensure_ascii=False)
+            print(f"purity cache saved {len(_cache)} (zero-pass round)")
+        except Exception: pass
         print(f"ERROR: 0 nodes passed; keeping existing {OUTPUT} untouched")
         return 1
 
