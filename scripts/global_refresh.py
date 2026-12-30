@@ -112,6 +112,9 @@ SOURCES = [
     ("vakhov-http", "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/http.txt"),
     ("proxifly-http", "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt"),
     ("yitong2333", "https://raw.githubusercontent.com/yitong2333/proxy-minging/refs/heads/main/v2ray.txt"),
+    ("jetkai-https", "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-https.txt"),
+    ("ALIILAPRO-http", "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/http.txt"),
+    ("roosterkid-https", "https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt"),
 ]
 
 HK_RE = re.compile(r"香港|hong\s*kong|🇭🇰|\bHK\b|\bHKG\b|-HK|_HK|HK-|HK_", re.I)
