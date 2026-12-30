@@ -1,12 +1,12 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 02:42 Asia/Shanghai | premium 1 backup 2 lifeline 0 retained 0 | candidates 22457 alive 1713
+# Updated: 2026-12-31 03:41 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 2 | candidates 22279 alive 1700
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球精选01 | ssrsub | http | US | 纯净93
+- name: 🌍 全球备用01 | ssrsub | http | US | 纯净81
   port: 443
   server: 12.202.180.10
   skip-cert-verify: true
@@ -14,12 +14,12 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+- name: 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净85
   port: 7173
   server: 06h5j1dp1r0fut5csato7vtsfa1i21qvepb58bbuomp1pb8thdkdpmkjuo.by-us-fmt-5-edge-4.bringyour.com
   tls: true
   type: http
-- name: 🌍 全球备用02 | ssrsub | http | US | 纯净85
+- name: 🌍 全球保留待测02 | ssrsub | http | 纯净85
   password: None
   port: 443
   server: 12.202.180.118
@@ -37,13 +37,14 @@ proxy-groups:
   - ⭐ 精选组
   - 🧰 备用组
   - 🆘 保命组
-  - 🌍 全球精选01 | ssrsub | http | US | 纯净93
-  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
-  - 🌍 全球备用02 | ssrsub | http | US | 纯净85
+  - 🕐 保留待测组
+  - 🌍 全球备用01 | ssrsub | http | US | 纯净81
+  - 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净85
+  - 🌍 全球保留待测02 | ssrsub | http | 纯净85
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球精选01 | ssrsub | http | US | 纯净93
+  - 🌍 全球备用01 | ssrsub | http | US | 纯净81
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -52,11 +53,14 @@ proxy-groups:
   proxies: *id001
 - name: 🧰 备用组
   type: select
-  proxies: &id002
-  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
-  - 🌍 全球备用02 | ssrsub | http | US | 纯净85
+  proxies: *id001
 - name: 🆘 保命组
   type: select
-  proxies: *id002
+  proxies: *id001
+- name: 🕐 保留待测组
+  type: select
+  proxies:
+  - 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净85
+  - 🌍 全球保留待测02 | ssrsub | http | 纯净85
 rules:
 - MATCH,🌍 全球高纯净
