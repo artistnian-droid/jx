@@ -1,0 +1,1 @@
+[{"src": "ssrsub", "proxy": {"name": "🇺🇸 机场推荐:dafei.de 美国 09", "port": 443, "server": "12.202.180.10", "skip-cert-verify": true, "sub_tag": "R002-260618", "tls": true, "type": "http", "udp": true}, "seen": 1, "first_seen": "2026-12-31", "last_pass": "2026-12-31", "pass_days": 1, "score": 93}]
