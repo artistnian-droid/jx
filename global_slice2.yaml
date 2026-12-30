@@ -1,17 +1,12 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 06:32 Asia/Shanghai | premium 3 backup 0 lifeline 0 retained 0 | candidates 22353 alive 1897
+# Updated: 2026-12-31 06:59 Asia/Shanghai | premium 1 backup 0 lifeline 0 retained 2 | candidates 22097 alive 1901
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球精选01 | Ruk1ng001 | http | MK | 纯净97
-  port: 7149
-  server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
-  tls: true
-  type: http
-- name: 🌍 全球精选02 | meroseem-residential | trojan | TW | 纯净96
+- name: 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
   server: iikk.j7qe.47mb.a.rros.cc
   port: 9444
   udp: true
@@ -19,7 +14,12 @@ proxies:
   password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
-- name: 🌍 全球精选03 | peasoft | http | TW | 纯净94
+- name: 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净97
+  port: 7149
+  server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
+  tls: true
+  type: http
+- name: 🌍 全球保留待测02 | peasoft | http | 纯净94
   password: exaxgqkKkd0TAMrCxeonWg==
   port: 1443
   server: twmoon1-cdn-route.couldflare-cdn.com
@@ -34,15 +34,14 @@ proxy-groups:
   - ⭐ 精选组
   - 🧰 备用组
   - 🆘 保命组
-  - 🌍 全球精选01 | Ruk1ng001 | http | MK | 纯净97
-  - 🌍 全球精选02 | meroseem-residential | trojan | TW | 纯净96
-  - 🌍 全球精选03 | peasoft | http | TW | 纯净94
+  - 🕐 保留待测组
+  - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
+  - 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净97
+  - 🌍 全球保留待测02 | peasoft | http | 纯净94
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球精选01 | Ruk1ng001 | http | MK | 纯净97
-  - 🌍 全球精选02 | meroseem-residential | trojan | TW | 纯净96
-  - 🌍 全球精选03 | peasoft | http | TW | 纯净94
+  - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -55,5 +54,10 @@ proxy-groups:
 - name: 🆘 保命组
   type: select
   proxies: *id001
+- name: 🕐 保留待测组
+  type: select
+  proxies:
+  - 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净97
+  - 🌍 全球保留待测02 | peasoft | http | 纯净94
 rules:
 - MATCH,🌍 全球高纯净
