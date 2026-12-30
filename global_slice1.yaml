@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 06:58 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 0 | candidates 22096 alive 1978
+# Updated: 2026-12-31 07:26 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 0 | candidates 22093 alive 1991
 mixed-port: 7890
 allow-lan: true
 mode: rule
