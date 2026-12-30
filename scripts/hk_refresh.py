@@ -318,12 +318,13 @@ def _endpoint_key(pr):
 
 
 def load_retained_state():
-    """State: {"prev": [entry...], "force": [entry...]}; entry={proxy,src,score}.
+    """State: {"prev": [...], "force": [...], "longterm": [...]}; entry={proxy,src,score}.
+    longterm = Wei phone-verified alive, kept every round until Wei removes.
     Fallback: derive prev premium/backup from existing OUTPUT hk.yaml."""
     try:
         st = json.load(open(RETAINED_FILE, encoding="utf-8"))
         if isinstance(st, dict):
-            return st.get("prev") or [], st.get("force") or []
+            return st.get("prev") or [], st.get("force") or [], st.get("longterm") or []
     except Exception:
         pass
     prev = []
@@ -341,16 +342,21 @@ def load_retained_state():
                              "score": score})
     except Exception:
         pass
-    return prev, []
+    return prev, [], []
 
 
-def compute_retained(prev, force, current_groups):
+def compute_retained(prev, force, current_groups, longterm=()):
     """Return (retained_entries, passed_keys).
     force entries are always retained once (rescue seed) and removed from
     current groups by caller; prev entries retained only if dropped out of
     every current group. Already-retained nodes are never retained again."""
     passed_keys = {_endpoint_key(i["proxy"]) for g in current_groups for i in g}
     retained, seen = [], set()
+    for e in longterm:  # phone-verified: always kept, flagged longterm
+        pr = e.get("proxy") or {}
+        k = _endpoint_key(pr)
+        if pr.get("server") and k not in seen:
+            retained.append({**e, "longterm": True}); seen.add(k)
     for e in force:
         pr = e.get("proxy") or {}
         k = _endpoint_key(pr)
@@ -453,16 +459,16 @@ def main():
     # dropped out this round stay one more round, labelled 保留待测, in
     # their own select group only -- never in auto-select. Strict lines
     # unchanged. Next round they are gone (state prev is rewritten below).
-    prev_entries, force_entries = load_retained_state()
+    prev_entries, force_entries, longterm_entries = load_retained_state()
     retained, passed_keys = compute_retained(
-        prev_entries, force_entries, (premium, backup, lifeline))
-    force_keys = {_endpoint_key(e["proxy"]) for e in force_entries
+        prev_entries, force_entries, (premium, backup, lifeline), longterm_entries)
+    force_keys = {_endpoint_key(e["proxy"]) for e in force_entries + longterm_entries
                   if (e.get("proxy") or {}).get("server")}
     if force_keys:
         premium = [i for i in premium if _endpoint_key(i["proxy"]) not in force_keys]
         backup = [i for i in backup if _endpoint_key(i["proxy"]) not in force_keys]
         lifeline = [i for i in lifeline if _endpoint_key(i["proxy"]) not in force_keys]
-    print(f"RETAINED {len(retained)} (prev {len(prev_entries)} force {len(force_entries)})")
+    print(f"RETAINED {len(retained)} (prev {len(prev_entries)} force {len(force_entries)} longterm {len(longterm_entries)})")
     for e in retained:
         print(f"  [保留待测] {e.get('src')} {(e.get('proxy') or {}).get('type')} score={e.get('score')}")
     if not premium and not backup and not lifeline:
@@ -511,7 +517,7 @@ def main():
         if k in passed_keys and k not in _seen:
             next_prev.append(e); _seen.add(k)
     with open(RETAINED_FILE, "w", encoding="utf-8") as f:
-        json.dump({"prev": next_prev, "force": []}, f, ensure_ascii=False)
+        json.dump({"prev": next_prev, "force": [], "longterm": longterm_entries}, f, ensure_ascii=False)
     print(f"retained state saved prev={len(next_prev)}")
 
     proxies, premium_names, backup_names, lifeline_names = [], [], [], []
@@ -527,8 +533,12 @@ def main():
     retained_names = []
     for n, e in enumerate(retained, 1):
         q = dict(e["proxy"])
-        q["name"] = (f"🇭🇰 香港保留待测{n:02d} | {e.get('src', 'prev')} | "
-                     f"{q.get('type')} | 纯净{e.get('score')}")
+        if e.get("longterm"):
+            q["name"] = (f"🇭🇰 香港长期保留{n:02d} | {e.get('src', 'prev')} | "
+                         f"{q.get('type')} | 纯净{e.get('score')} | 手机实测活·敏感账号别走")
+        else:
+            q["name"] = (f"🇭🇰 香港保留待测{n:02d} | {e.get('src', 'prev')} | "
+                         f"{q.get('type')} | 纯净{e.get('score')}")
         proxies.append(q)
         retained_names.append(q["name"])
     auto = premium_names or backup_names
