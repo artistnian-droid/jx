@@ -261,17 +261,21 @@ def ipfinal_report(ip):
     return json.loads(body).get("data")
 
 
+_PURITY_CACHE={}
 def purity_for_ip(ip):
+    if ip in _PURITY_CACHE: return ip,_PURITY_CACHE[ip]
     try:
         d = ipfinal_report(ip)
         if not d:
             return ip, None
-        return ip, {
+        info={
             "score": (d.get("score") or {}).get("total"),
             "country": (d.get("geo") or {}).get("countryCode"),
             "ip_type": d.get("ipType"),
             "org": (d.get("network") or {}).get("asOrg"),
         }
+        _PURITY_CACHE[ip]=info
+        return ip, info
     except Exception as e:
         print(f"ipfinal {ip}: FAIL {type(e).__name__}")
         return ip, None
@@ -480,19 +484,31 @@ def main():
     print(f"ALIVE {len(alive)}/{len(items)}",
           collections.Counter(i["src"] for i in alive))
 
+    # Purity-first ordering (deep dig): score server IPs, test highest first.
+    # Selection still requires real-connect + exit IP + exit purity>=90.
+    _ips=sorted({i["ip"] for i in alive})
+    print(f"server purity pre-check {len(_ips)} unique IPs",flush=True)
+    _pre={}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+        for ip,info in ex.map(purity_for_ip,_ips): _pre[ip]=info
+    _scored=[v for v in _pre.values() if v and v["score"] is not None]
+    print(f"server purity scored {len(_scored)}/{len(_ips)} >=90:{sum(1 for v in _scored if v['score']>=90)} >=80:{sum(1 for v in _scored if v['score']>=80)}",flush=True)
+    _prev,_force,_lt=load_retained_state()
+    _prev_keys={_endpoint_key(e["proxy"]) for e in _prev+_force if (e.get("proxy") or {}).get("server")}
     def _prio(i):
+        info=_pre.get(i["ip"]) or {}
+        sc=info.get("score") or -1
         nm=str(i["proxy"].get("name",""))
-        res = 0 if ("residential" in i["src"] or "家宽" in nm) else 1
-        return (res, -i.get("seen",1), i.get("latency_ms") is None, i.get("latency_ms") or 9999)
+        res=0 if ("residential" in i["src"] or "家宽" in nm) else 1
+        prev=0 if _endpoint_key(i["proxy"]) in _prev_keys or i.get("pool") else 1
+        return (prev,res,-sc,-i.get("seen",1),i.get("latency_ms") or 9999)
     alive.sort(key=_prio)
-    # diversity: max 2 endpoints per resolved IP to maximise unique exits
-    _perip={}
-    _div=[]
+    _perip={}; _div=[]
     for i in alive:
         n=_perip.get(i["ip"],0)
         if n<2: _div.append(i); _perip[i["ip"]]=n+1
-    alive=_div[:9000]
-    print(f"mihomo cap {len(alive)}")
+    alive=_div[:3500]
+    print(f"mihomo cap {len(alive)} top server scores {[(_pre.get(i['ip']) or {}).get('score') for i in alive[:20]]}",flush=True)
     alive = mihomo_test(alive)
     for i in alive:
         i["ip"] = i.get("exit_ip") or i["ip"]
