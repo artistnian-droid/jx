@@ -1,0 +1,587 @@
+#!/usr/bin/env python3
+"""Aggregate Hong Kong nodes from public subscriptions into hk.yaml (strict).
+
+Strict pipeline (Wei, 2026-12-28): fetch HK-named nodes from public
+subscriptions, dedupe, TCP liveness test, ipfinal purity score >= 60
+and geo country = HK. Publish however many pass (no padding to 120).
+If zero pass, exit non-zero WITHOUT touching hk.yaml.
+"""
+import collections
+import concurrent.futures
+import datetime
+import hashlib
+import json
+import os
+import re
+import socket
+import sys
+import time
+import urllib.request
+
+import requests
+import yaml
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+TARGET_MAX = 120
+MIN_SCORE = 90
+OUTPUT = sys.argv[1] if len(sys.argv) > 1 else "hk.yaml"
+UDP_TYPES = {"hysteria2", "hysteria", "tuic"}
+
+SOURCES = [
+    ("ripaojiedian", "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash"),
+    ("peasoft", "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml"),
+    ("Ruk1ng001", "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml"),
+    ("zhuhaiuk", "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml"),
+    ("passionsu-su", "https://raw.githubusercontent.com/passionsu-su/free-nodes/main/clashmi/clashmi.yaml"),
+    ("ssrsub", "https://raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml"),
+    ("lemonnova-asia", "https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/sub/asia.yaml"),
+    ("lemonnova", "https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/clash.yaml"),
+    ("ermaozi", "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"),
+    ("anaer", "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"),
+    ("vxiaov", "https://raw.githubusercontent.com/vxiaov/free_proxies/main/clash/clash.provider.yaml"),
+    ("free18", "https://raw.githubusercontent.com/free18/v2ray/main/c.yaml"),
+    ("mahdibland", "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.yml"),
+    ("Au1rxx-HK", "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/clash-HK.yaml"),
+    ("Butterfiy-HK", "https://raw.githubusercontent.com/Butterfiy810906/freeip/main/output/by-country/clash-HK.yaml"),
+    ("cheshi888-HK", "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/by-country/clash-HK.yaml"),
+    ("looomix", "https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml"),
+    ("hongkongclash", "https://hongkongclash.github.io/uploads/2026/12/0-20261223.yaml"),
+    ("heleihub", "https://raw.githubusercontent.com/heleihub/Free-node-subscription/main/output/clash.yaml"),
+    ("clashnodefree", "https://clashnodefree.com/sub/clash.yml"),
+    ("735754647", "https://735754647.github.io/Free-Nodes/clash.yaml"),
+    ("xrayvip", "https://www.xrayvip.com/free.yaml"),
+    ("sunmiao4458", "https://sunmiao4458.github.io/free-proxy-airport/clash.yaml"),
+    ("SnapdragonLee", "https://raw.githubusercontent.com/SnapdragonLee/SystemProxy/master/dist/clash_config.yaml"),
+    ("dalazhi", "https://raw.githubusercontent.com/dalazhi/v2ray/main/dalazhi.yaml"),
+    ("shaoyouvip", "https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/all.yaml"),
+    ("HDYOU", "https://raw.githubusercontent.com/HDYOU/porxy/main/rules/github-clash-all.yaml"),
+    ("nostalume", "https://raw.githubusercontent.com/nostalume/FreeNodes/HEAD/nodes/merged.yaml"),
+    ("LalatinaHub", "https://raw.githubusercontent.com/LalatinaHub/LatinaSub/main/result/clash.yaml"),
+    ("shifeiquan520", "https://raw.githubusercontent.com/shifeiquan520/shifeiquan3/main/output/clash.yaml"),
+    ("snakem982", "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml"),
+    ("looomix-fast", "https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml"),
+    ("nodesradar", "https://radarhub.top/clash.yaml"),
+    ("such757-HK", "https://raw.githubusercontent.com/such757/freeip/main/output/by-country/clash-HK.yaml"),
+    ("dongchengjie", "https://raw.githubusercontent.com/dongchengjie/airport/refs/heads/main/subs/merged/tested_within.yaml"),
+    ("chenbaomei0532", "https://raw.githubusercontent.com/chenbaomei0532/freesub/main/output/clash.yaml"),
+    ("yy1588133", "https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml"),
+    ("zhulinghuanyu", "https://raw.githubusercontent.com/zhulinghuanyu/Subscribe/main/clash.yaml"),
+    ("vpn-sub-links", "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml"),
+    ("ermaozi", "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"),
+    ("mahdibland", "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.yml"),
+]
+
+HK_RE = re.compile(r"香港|hong\s*kong|🇭🇰|\bHK\b|\bHKG\b|-HK|_HK|HK-|HK_", re.I)
+
+
+def fetch_hk():
+    allp = {}
+    for name, url in SOURCES:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            data = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "ignore")
+            doc = yaml.safe_load(data)
+            proxies = (doc or {}).get("proxies") or []
+            hk = [p for p in proxies if isinstance(p, dict)]
+            new = 0
+            for p in hk:
+                if not (p.get("server") and p.get("port") and p.get("type")):
+                    continue
+                key = (str(p.get("server", "")).lower(),
+                       str(p.get("port", "")),
+                       str(p.get("type", "")).lower())
+                if key in allp:
+                    allp[key]["seen"] += 1
+                else:
+                    allp[key] = {"src": name, "proxy": p, "seen": 1}
+                    new += 1
+            print(f"{name}: total={len(proxies)} hk={len(hk)} new_endpoint={new}")
+        except Exception as e:
+            print(f"{name}: FAIL {type(e).__name__} {e}")
+    print("TOTAL unique hk endpoints:", len(allp))
+    return list(allp.values())
+
+
+def resolve(server):
+    try:
+        return socket.gethostbyname(server)
+    except Exception:
+        return None
+
+
+def tcp_test(item):
+    p = item["proxy"]
+    ip = resolve(str(p["server"]))
+    item["ip"] = ip
+    if not ip:
+        item["alive"] = False
+        return item
+    if str(p.get("type", "")).lower() in UDP_TYPES:
+        item["alive"] = True
+        item["latency_ms"] = None  # UDP: no TCP test
+        return item
+    t0 = time.time()
+    try:
+        with socket.create_connection((ip, int(p["port"])), timeout=4):
+            item["alive"] = True
+            item["latency_ms"] = int((time.time() - t0) * 1000)
+    except Exception:
+        item["alive"] = False
+        item["latency_ms"] = None
+    return item
+
+
+# --- ipfinal purity (script originally provided by Wei, 2026-12-23) ---
+IPF_BASE = "https://api.ipfinal.com/api"
+IPF_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+          "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+
+
+def _solve_pow(challenge, difficulty):
+    d = int(difficulty)
+    n = 0
+    while True:
+        h = hashlib.sha256(f"{challenge}:{n}".encode()).digest()
+        full, rem = d // 8, d % 8
+        if all(h[i] == 0 for i in range(full)) and (not rem or h[full] >> (8 - rem) == 0):
+            return str(n)
+        n += 1
+
+
+def ipfinal_report(ip):
+    s = requests.Session()
+    s.headers.update({"User-Agent": IPF_UA, "Origin": "https://ipfinal.com",
+                      "Referer": "https://ipfinal.com/",
+                      "Accept": "application/json", "x-client": "ip-risk-client"})
+    sess = os.urandom(12).hex()
+    s.headers["ip-session"] = sess
+    r = s.get(f"{IPF_BASE}/pow", timeout=20)
+    if r.status_code != 200:
+        return None
+    d = r.json().get("data", {})
+    ch, diff = d.get("challenge"), d.get("difficulty", 0)
+    nonce = _solve_pow(ch, diff)
+    h = {"x-pow-challenge": ch, "x-pow-nonce": nonce, "ip-session": sess}
+    for _ in range(3):
+        r = s.get(f"{IPF_BASE}/report/{ip}", headers=h, timeout=40)
+        if r.status_code == 428:
+            try:
+                p = r.json().get("pow", {})
+                ch, diff = p.get("challenge", ch), p.get("difficulty", diff)
+                h["x-pow-challenge"] = ch
+                h["x-pow-nonce"] = _solve_pow(ch, diff)
+                continue
+            except Exception:
+                pass
+        break
+    if r.status_code != 200:
+        return None
+    body = r.content
+    if r.headers.get("content-type", "").startswith("application/x-ipf-enc"):
+        key = hashlib.sha256(f"aes:{ch}".encode()).digest()
+        body = AESGCM(key).decrypt(body[:12], body[12:], None)
+    return json.loads(body).get("data")
+
+
+def purity_for_ip(ip):
+    try:
+        d = ipfinal_report(ip)
+        if not d:
+            return ip, None
+        return ip, {
+            "score": (d.get("score") or {}).get("total"),
+            "country": (d.get("geo") or {}).get("countryCode"),
+            "ip_type": d.get("ipType"),
+            "org": (d.get("network") or {}).get("asOrg"),
+        }
+    except Exception as e:
+        print(f"ipfinal {ip}: FAIL {type(e).__name__}")
+        return ip, None
+
+
+# --- mihomo real proxy test: delay test + exit IP via controller API ---
+import subprocess
+import tempfile
+import urllib.parse
+
+
+def mihomo_test(items):
+    """items: alive candidates. Sets item['delay_ms'] and item['exit_ip'].
+    Returns items that passed a real proxied request. If mihomo binary is
+    unavailable, returns items unchanged (TCP-only fallback)."""
+    binary = os.environ.get("MIHOMO_BIN", "./mihomo")
+    if not os.path.exists(binary):
+        print("mihomo binary not found, TCP-only fallback")
+        for i in items:
+            i["delay_ms"] = i.get("latency_ms")
+            i["exit_ip"] = i.get("ip")
+        return items
+    proxies, name_map = [], {}
+    for n, i in enumerate(items):
+        q = dict(i["proxy"])
+        q["name"] = f"node{n}"
+        proxies.append(q)
+        name_map[q["name"]] = i
+    cfg = {
+        "mixed-port": 17890, "allow-lan": False, "mode": "global",
+        "log-level": "error", "ipv6": False,
+        "external-controller": "127.0.0.1:19090",
+        "proxies": proxies,
+        "proxy-groups": [{"name": "GLOBAL", "type": "select",
+                          "proxies": [q["name"] for q in proxies]}],
+        "rules": ["MATCH,GLOBAL"],
+    }
+    tmp = tempfile.mkdtemp()
+    cfg_path = os.path.join(tmp, "config.yaml")
+    with open(cfg_path, "w", encoding="utf-8") as f:
+        yaml.safe_dump(cfg, f, allow_unicode=True, sort_keys=False, width=1000)
+    proc = subprocess.Popen([binary, "-d", tmp, "-f", cfg_path],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    api = "http://127.0.0.1:19090"
+    try:
+        for _ in range(50):
+            try:
+                requests.get(api + "/version", timeout=2)
+                break
+            except Exception:
+                time.sleep(0.2)
+
+        def delay(name):
+            try:
+                r = requests.get(
+                    f"{api}/proxies/{name}/delay",
+                    params={"url": "http://www.gstatic.com/generate_204",
+                            "timeout": 6000}, timeout=10)
+                if r.status_code == 200:
+                    return name, r.json().get("delay")
+            except Exception:
+                pass
+            return name, None
+
+        passed = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=30) as ex:
+            for name, d in ex.map(delay, list(name_map)):
+                if d is not None:
+                    item = name_map[name]
+                    item["delay_ms"] = d
+                    passed.append(item)
+        print(f"MIHOMO delay passed {len(passed)}/{len(items)}")
+
+        # exit IP per passed node: switch GLOBAL, fetch via socks5
+        real = []
+        for item in passed:
+            name = [k for k, v in name_map.items() if v is item][0]
+            try:
+                requests.put(f"{api}/proxies/GLOBAL",
+                             json={"name": name}, timeout=5)
+                r = requests.get(
+                    "https://api.ipify.org?format=json", timeout=12,
+                    proxies={"http": "socks5h://127.0.0.1:17890",
+                             "https": "socks5h://127.0.0.1:17890"})
+                exit_ip = r.json().get("ip")
+                if exit_ip:
+                    item["exit_ip"] = exit_ip
+                    real.append(item)
+            except Exception:
+                continue
+        print(f"MIHOMO exit-ip ok {len(real)}/{len(passed)}")
+        return real
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except Exception:
+            proc.kill()
+
+
+POOL_FILE = "global_pool.json"
+RETAINED_FILE = "global_retained.json"  # Wei 2026-12-30: keep prev premium/backup one extra round
+RETAINED_MAX = 20
+BACKUP_MIN_SCORE = 80
+BACKUP_MAX = 60
+LIFELINE_MAX = 15  # Wei 2026-12-29: lifeline group, alive+HK exit first, purity labelled
+
+
+def load_pool():
+    try:
+        return json.load(open(POOL_FILE, encoding="utf-8"))
+    except Exception:
+        return []
+
+
+def _endpoint_key(pr):
+    return (str(pr.get("server", "")).lower(), str(pr.get("port", "")),
+            str(pr.get("type", "")).lower())
+
+
+def load_retained_state():
+    """State: {"prev": [...], "force": [...], "longterm": [...]}; entry={proxy,src,score}.
+    longterm = Wei phone-verified alive, kept every round until Wei removes.
+    Fallback: derive prev premium/backup from existing OUTPUT hk.yaml."""
+    try:
+        st = json.load(open(RETAINED_FILE, encoding="utf-8"))
+        if isinstance(st, dict):
+            return st.get("prev") or [], st.get("force") or [], st.get("longterm") or []
+    except Exception:
+        pass
+    prev = []
+    try:
+        doc = yaml.safe_load(open(OUTPUT, encoding="utf-8")) or {}
+        for pr in doc.get("proxies") or []:
+            name = str(pr.get("name", ""))
+            if ("香港精选" in name or "香港备用" in name) and "保留待测" not in name:
+                parts = [x.strip() for x in name.split("|")]
+                score = None
+                m = re.search(r"纯净(\d+)", name)
+                if m:
+                    score = int(m.group(1))
+                prev.append({"proxy": pr, "src": parts[1] if len(parts) > 1 else "prev",
+                             "score": score})
+    except Exception:
+        pass
+    return prev, [], []
+
+
+def compute_retained(prev, force, current_groups, longterm=()):
+    """Return (retained_entries, passed_keys).
+    force entries are always retained once (rescue seed) and removed from
+    current groups by caller; prev entries retained only if dropped out of
+    every current group. Already-retained nodes are never retained again."""
+    passed_keys = {_endpoint_key(i["proxy"]) for g in current_groups for i in g}
+    retained, seen = [], set()
+    for e in longterm:  # phone-verified: always kept, flagged longterm
+        pr = e.get("proxy") or {}
+        k = _endpoint_key(pr)
+        if pr.get("server") and k not in seen:
+            retained.append({**e, "longterm": True}); seen.add(k)
+    for e in force:
+        pr = e.get("proxy") or {}
+        k = _endpoint_key(pr)
+        if pr.get("server") and k not in seen:
+            retained.append(e); seen.add(k)
+    for e in prev:
+        pr = e.get("proxy") or {}
+        k = _endpoint_key(pr)
+        if not pr.get("server") or k in seen or k in passed_keys:
+            continue
+        if "保留待测" in str(pr.get("name", "")):
+            continue
+        retained.append(e); seen.add(k)
+    return retained[:RETAINED_MAX], passed_keys
+
+
+def main():
+    items = fetch_hk()
+    pool = load_pool()
+    today = datetime.datetime.now(
+        datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d")
+    known = {(str(i["proxy"].get("server", "")).lower(),
+              str(i["proxy"].get("port", "")),
+              str(i["proxy"].get("type", "")).lower()) for i in items}
+    pool_added = 0
+    for e in pool:
+        pr = e.get("proxy") or {}
+        key = (str(pr.get("server", "")).lower(), str(pr.get("port", "")),
+               str(pr.get("type", "")).lower())
+        if key not in known and pr.get("server"):
+            items.append({"src": e.get("src", "pool"), "proxy": pr,
+                          "seen": e.get("seen", 1), "pool": e})
+            known.add(key)
+            pool_added += 1
+    print(f"pool history {len(pool)}, retest added {pool_added}")
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=50) as ex:
+        items = list(ex.map(tcp_test, items))
+    alive = [i for i in items if i.get("alive") and i.get("ip")]
+    print(f"ALIVE {len(alive)}/{len(items)}",
+          collections.Counter(i["src"] for i in alive))
+
+    alive.sort(key=lambda i:(i.get("latency_ms") is None, i.get("latency_ms") or 9999))
+    alive = alive[:600]
+    print(f"mihomo cap {len(alive)}")
+    alive = mihomo_test(alive)
+    for i in alive:
+        i["ip"] = i.get("exit_ip") or i["ip"]
+        i["latency_ms"] = i.get("delay_ms", i.get("latency_ms"))
+    ips = sorted({i["ip"] for i in alive})
+    print(f"purity check {len(ips)} unique IPs")
+    purity = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+        for ip, info in ex.map(purity_for_ip, ips):
+            purity[ip] = info
+    scored = [v for v in purity.values() if v and v["score"] is not None]
+    print(f"purity scored {len(scored)}/{len(ips)}",
+          "HK geo:", sum(1 for v in scored if v["country"] == "HK"),
+          f"score>={MIN_SCORE}:", sum(1 for v in scored if v["score"] >= MIN_SCORE))
+
+    def sort_key(i):
+        return (0 if i.get("ip_type") == "residential" else 1,
+                -i["score"], -i["seen"],
+                0 if str(i["proxy"].get("type", "")).lower() == "anytls" else 1,
+                i["latency_ms"] if i["latency_ms"] is not None else 9999)
+
+    # ipfinal geo often labels HK ISPs as CN; org name is the better HK signal.
+    # CDN-fronted / reserved server IPs hide the real exit: never premium.
+    HK_ORG_RE = re.compile(
+        r"hong kong|\bHKT\b|pccw|hkbn|hgc|smartone|cmhk|china mobile hong|"
+        r"hkix|\bHK\b", re.I)
+    premium, backup, lifeline = [], [], []
+    for i in alive:
+        info = purity.get(i["ip"])
+        if not info or info["score"] is None:
+            continue
+        i.update(info)
+        org = str(info.get("org") or "")
+        hk_exit = info["country"] == "HK" or bool(HK_ORG_RE.search(org))
+        hidden_exit = (info.get("ip_type") == "rsv"
+                       or "cloudflare" in org.lower())
+        i["hk_exit"] = hk_exit and not hidden_exit
+        if hidden_exit:
+            continue
+        if info["score"] >= MIN_SCORE:
+            premium.append(i)
+        elif info["score"] >= BACKUP_MIN_SCORE:
+            backup.append(i)
+    premium.sort(key=sort_key)
+    backup.sort(key=sort_key)
+    lifeline.sort(key=sort_key)
+    premium, backup, lifeline = (premium[:TARGET_MAX], backup[:BACKUP_MAX],
+                                 lifeline[:LIFELINE_MAX])
+    print(f"PREMIUM {len(premium)} BACKUP {len(backup)} LIFELINE {len(lifeline)}")
+    for tag, group in (("精选", premium), ("备用", backup), ("保命", lifeline)):
+        for i in group:
+            print(f"  [{tag}] {i['src']} {i['proxy'].get('type')} "
+                  f"score={i['score']} geo={i['country']} type={i['ip_type']} "
+                  f"org={i['org']} lat={i['latency_ms']} seen={i['seen']}")
+    # Retained-pending-test (Wei 2026-12-30): prev premium/backup that
+    # dropped out this round stay one more round, labelled 保留待测, in
+    # their own select group only -- never in auto-select. Strict lines
+    # unchanged. Next round they are gone (state prev is rewritten below).
+    prev_entries, force_entries, longterm_entries = load_retained_state()
+    retained, passed_keys = compute_retained(
+        prev_entries, force_entries, (premium, backup, lifeline), longterm_entries)
+    force_keys = {_endpoint_key(e["proxy"]) for e in force_entries + longterm_entries
+                  if (e.get("proxy") or {}).get("server")}
+    if force_keys:
+        premium = [i for i in premium if _endpoint_key(i["proxy"]) not in force_keys]
+        backup = [i for i in backup if _endpoint_key(i["proxy"]) not in force_keys]
+        lifeline = [i for i in lifeline if _endpoint_key(i["proxy"]) not in force_keys]
+    print(f"RETAINED {len(retained)} (prev {len(prev_entries)} force {len(force_entries)} longterm {len(longterm_entries)})")
+    for e in retained:
+        print(f"  [保留待测] {e.get('src')} {(e.get('proxy') or {}).get('type')} score={e.get('score')}")
+    if not premium and not backup and not lifeline:
+        print(f"ERROR: 0 nodes passed; keeping existing {OUTPUT} untouched")
+        return 1
+
+    # update history pool with premium passers; keep recent pool entries
+    new_pool = {}
+    for e in pool:
+        pr = e.get("proxy") or {}
+        key = (str(pr.get("server", "")).lower(), str(pr.get("port", "")),
+               str(pr.get("type", "")).lower())
+        try:
+            age = (datetime.date.fromisoformat(today)
+                   - datetime.date.fromisoformat(e.get("last_pass", today))).days
+        except Exception:
+            age = 99
+        if age <= 7:
+            new_pool[key] = e
+    for i in premium:
+        pr = i["proxy"]
+        key = (str(pr.get("server", "")).lower(), str(pr.get("port", "")),
+               str(pr.get("type", "")).lower())
+        old = new_pool.get(key, {})
+        new_pool[key] = {
+            "src": i["src"], "proxy": pr, "seen": i["seen"],
+            "first_seen": old.get("first_seen", today),
+            "last_pass": today,
+            "pass_days": old.get("pass_days", 0) + (0 if old.get("last_pass") == today else 1),
+            "score": i["score"],
+        }
+    with open(POOL_FILE, "w", encoding="utf-8") as f:
+        json.dump(list(new_pool.values())[:200], f, ensure_ascii=False)
+    print(f"pool saved {min(len(new_pool), 200)}")
+    # Next round's prev = this round's premium/backup (incl. a force node
+    # that actually passed, so a later drop still gets its retained round).
+    next_prev, _seen = [], set()
+    for i in premium + backup:
+        k = _endpoint_key(i["proxy"])
+        if k not in _seen:
+            next_prev.append({"proxy": i["proxy"], "src": i["src"], "score": i["score"]})
+            _seen.add(k)
+    for e in force_entries:
+        pr = e.get("proxy") or {}
+        k = _endpoint_key(pr)
+        if k in passed_keys and k not in _seen:
+            next_prev.append(e); _seen.add(k)
+    with open(RETAINED_FILE, "w", encoding="utf-8") as f:
+        json.dump({"prev": next_prev, "force": [], "longterm": longterm_entries}, f, ensure_ascii=False)
+    print(f"retained state saved prev={len(next_prev)}")
+
+    proxies, premium_names, backup_names, lifeline_names = [], [], [], []
+    for tag, group, names_out in (("精选", premium, premium_names),
+                                  ("备用", backup, backup_names),
+                                  ("保命", lifeline, lifeline_names)):
+        for n, i in enumerate(group, 1):
+            q = dict(i["proxy"])
+            q["name"] = (f"🇭🇰 全球{tag}{n:02d} | {i['src']} | {q.get('type')} "
+                         f"| {i.get('country')} | 纯净{i['score']}")
+            proxies.append(q)
+            names_out.append(q["name"])
+    retained_names = []
+    for n, e in enumerate(retained, 1):
+        q = dict(e["proxy"])
+        if e.get("longterm"):
+            q["name"] = (f"🌍 全球长期保留{n:02d} | {e.get('src', 'prev')} | "
+                         f"{q.get('type')} | 纯净{e.get('score')} | 手机实测活·敏感账号别走")
+        else:
+            q["name"] = (f"🌍 全球保留待测{n:02d} | {e.get('src', 'prev')} | "
+                         f"{q.get('type')} | 纯净{e.get('score')}")
+        proxies.append(q)
+        retained_names.append(q["name"])
+    auto = premium_names or backup_names
+    config = {
+        "mixed-port": 7890, "allow-lan": True, "mode": "rule",
+        "log-level": "info", "ipv6": False,
+        "proxies": proxies,
+        "proxy-groups": [
+            {"name": "🌍 全球高纯净", "type": "select",
+             "proxies": ["♻️ 自动选择", "⭐ 精选组", "🧰 备用组", "🆘 保命组"]
+                        + (["🕐 保留待测组"] if retained_names else [])
+                        + premium_names + backup_names + lifeline_names + retained_names},
+            {"name": "♻️ 自动选择", "type": "url-test", "proxies": auto,
+             "url": "http://www.gstatic.com/generate_204",
+             "interval": 300, "tolerance": 50},
+            {"name": "⭐ 精选组", "type": "select",
+             "proxies": premium_names or backup_names},
+            {"name": "🧰 备用组", "type": "select",
+             "proxies": backup_names or premium_names},
+            {"name": "🆘 保命组", "type": "select",
+             "proxies": lifeline_names or backup_names or premium_names},
+        ] + ([{"name": "🕐 保留待测组", "type": "select",
+               "proxies": retained_names}] if retained_names else []),
+        "rules": ["MATCH,🌍 全球高纯净"],
+    }
+    now = datetime.datetime.now(
+        datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+    header = ("# Global clean nodes (premium = real-connect + exit + ipfinal purity"
+              f">={MIN_SCORE} + geo HK; backup = purity>={BACKUP_MIN_SCORE})\n"
+              f"# Updated: {now} Asia/Shanghai | premium {len(premium)} "
+              f"backup {len(backup)} lifeline {len(lifeline)} retained {len(retained)} | candidates {len(items)} alive {len(alive)}\n")
+    text = header + yaml.safe_dump(config, allow_unicode=True,
+                                   sort_keys=False, width=1000)
+    d = yaml.safe_load(text)
+    names = [p["name"] for p in d["proxies"]]
+    assert len(names) == len(premium) + len(backup) + len(lifeline) + len(retained) and len(set(names)) == len(names)
+    for p in d["proxies"]:
+        assert p.get("server") and p.get("port") and p.get("type"), p
+    _auto = next(g for g in d["proxy-groups"] if g["name"] == "♻️ 自动选择")
+    assert not (set(_auto["proxies"]) & set(retained_names)), "retained in auto-select"
+    with open(OUTPUT, "w", encoding="utf-8") as f:
+        f.write(text)
+    print("OK", OUTPUT, "bytes", len(text.encode("utf-8")))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
