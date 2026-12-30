@@ -116,6 +116,12 @@ SOURCES = [
     ("ALIILAPRO-http", "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/http.txt"),
     ("roosterkid-https", "https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt"),
     ("MustafaBaqer", "https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/subscriptions/mix-base64.txt"),
+    ("haiwanai", "https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml"),
+    ("nodepulse-fast", "https://raw.githubusercontent.com/badhope/nodepulse/main/site/clash-fast.yaml"),
+    ("nodepulse-asia", "https://raw.githubusercontent.com/badhope/nodepulse/main/site/clash-asia.yaml"),
+    ("nodepulse-ai", "https://raw.githubusercontent.com/badhope/nodepulse/main/site/clash-ai.yaml"),
+    ("FreeHarbor", "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml"),
+    ("qiulinw6-residential", "https://raw.githubusercontent.com/qiulinw6-cpu/freesub-residential/main/clash.yaml"),
 ]
 
 HK_RE = re.compile(r"香港|hong\s*kong|🇭🇰|\bHK\b|\bHKG\b|-HK|_HK|HK-|HK_", re.I)
