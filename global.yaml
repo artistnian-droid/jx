@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 03:43 Asia/Shanghai | premium 3 backup 3 lifeline 0 retained 0 | cumulative merged slices
+# Updated: 2026-12-31 04:13 Asia/Shanghai | premium 4 backup 4 lifeline 0 retained 0 | cumulative merged slices
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -14,14 +14,29 @@ proxies:
   password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
-- name: 🌍 全球精选02 | Ruk1ng001 | http | TW | 纯净94
+- name: 🌍 全球精选02 | 0xRadikal-verified | vless | TW | 纯净96
+  server: 154.9.247.40
+  port: 443
+  type: vless
+  uuid: 3963f2bd-4aea-4461-b8e5-d485c76de9ce
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: 5m097eI1NG5Dp1moupuIcsLaBKUJt9EQfk_nW0Qn51I
+    short-id: 67e88077ab331caa
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+- name: 🌍 全球精选03 | Ruk1ng001 | http | TW | 纯净94
   password: exaxgqkKkd0TAMrCxeonWg==
   port: 1443
   server: twmoon1-cdn-route.couldflare-cdn.com
   tls: true
   type: http
   username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: 🌍 全球精选03 | ssrsub | http | US | 纯净93
+- name: 🌍 全球精选04 | ssrsub | http | US | 纯净93
   port: 443
   server: 12.202.180.10
   skip-cert-verify: true
@@ -50,6 +65,11 @@ proxies:
   type: http
   udp: true
   username: ''
+- name: 🌍 全球备用04 | Ruk1ng001 | http | MK | 纯净85
+  port: 7149
+  server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
+  tls: true
+  type: http
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -58,17 +78,20 @@ proxy-groups:
   - ⭐ 精选组
   - 🧰 备用组
   - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
-  - 🌍 全球精选02 | Ruk1ng001 | http | TW | 纯净94
-  - 🌍 全球精选03 | ssrsub | http | US | 纯净93
+  - 🌍 全球精选02 | 0xRadikal-verified | vless | TW | 纯净96
+  - 🌍 全球精选03 | Ruk1ng001 | http | TW | 纯净94
+  - 🌍 全球精选04 | ssrsub | http | US | 纯净93
   - 🌍 全球备用01 | passionsu-su | http | CA | 纯净86
   - 🌍 全球备用02 | Ruk1ng001 | http | MK | 纯净85
   - 🌍 全球备用03 | ssrsub | http | US | 纯净85
+  - 🌍 全球备用04 | Ruk1ng001 | http | MK | 纯净85
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
   - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
-  - 🌍 全球精选02 | Ruk1ng001 | http | TW | 纯净94
-  - 🌍 全球精选03 | ssrsub | http | US | 纯净93
+  - 🌍 全球精选02 | 0xRadikal-verified | vless | TW | 纯净96
+  - 🌍 全球精选03 | Ruk1ng001 | http | TW | 纯净94
+  - 🌍 全球精选04 | ssrsub | http | US | 纯净93
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -81,5 +104,6 @@ proxy-groups:
   - 🌍 全球备用01 | passionsu-su | http | CA | 纯净86
   - 🌍 全球备用02 | Ruk1ng001 | http | MK | 纯净85
   - 🌍 全球备用03 | ssrsub | http | US | 纯净85
+  - 🌍 全球备用04 | Ruk1ng001 | http | MK | 纯净85
 rules:
 - MATCH,🌍 全球高纯净
