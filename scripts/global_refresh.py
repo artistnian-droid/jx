@@ -28,6 +28,13 @@ OUTPUT = sys.argv[1] if len(sys.argv) > 1 else "hk.yaml"
 UDP_TYPES = {"hysteria2", "hysteria", "tuic"}
 
 SOURCES = [
+    ("cheshi888-residential", "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/residential-clash.yaml"),
+    ("hezhanleiok-residential", "https://raw.githubusercontent.com/hezhanleiok/freesub/main/output/residential-clash.yaml"),
+    ("meroseem-residential", "https://raw.githubusercontent.com/meroseem/acaesub/main/output/residential-clash.yaml"),
+    ("cheshi888-all", "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/clash.yaml"),
+    ("Au1rxx-all", "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml"),
+    ("Butterfiy-all", "https://raw.githubusercontent.com/Butterfiy810906/freeip/main/output/clash.yaml"),
+    ("such757-all", "https://raw.githubusercontent.com/such757/freeip/main/output/clash.yaml"),
     ("ripaojiedian", "https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash"),
     ("peasoft", "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml"),
     ("Ruk1ng001", "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml"),
@@ -205,51 +212,38 @@ import tempfile
 import urllib.parse
 
 
-def mihomo_test(items):
-    """items: alive candidates. Sets item['delay_ms'] and item['exit_ip'].
-    Returns items that passed a real proxied request. If mihomo binary is
-    unavailable, returns items unchanged (TCP-only fallback)."""
-    binary = os.environ.get("MIHOMO_BIN", "./mihomo")
-    if not os.path.exists(binary):
-        print("mihomo binary not found, TCP-only fallback")
-        for i in items:
-            i["delay_ms"] = i.get("latency_ms")
-            i["exit_ip"] = i.get("ip")
-        return items
+def _mihomo_shard(args):
+    """One mihomo instance: delay-test its shard, then serial exit-IP
+    within the shard. Shards run in parallel (Wei 2026-12-31 deep dig)."""
+    shard_idx, items, binary = args
+    mixed = 17890 + shard_idx * 2
+    ctrl = 19090 + shard_idx * 2
     proxies, name_map = [], {}
     for n, i in enumerate(items):
-        q = dict(i["proxy"])
-        q["name"] = f"node{n}"
-        proxies.append(q)
-        name_map[q["name"]] = i
-    cfg = {
-        "mixed-port": 17890, "allow-lan": False, "mode": "global",
-        "log-level": "error", "ipv6": False,
-        "external-controller": "127.0.0.1:19090",
-        "proxies": proxies,
-        "proxy-groups": [{"name": "GLOBAL", "type": "select",
-                          "proxies": [q["name"] for q in proxies]}],
-        "rules": ["MATCH,GLOBAL"],
-    }
-    tmp = tempfile.mkdtemp()
-    cfg_path = os.path.join(tmp, "config.yaml")
+        q = dict(i["proxy"]); q["name"] = f"node{n}"
+        proxies.append(q); name_map[q["name"]] = i
+    cfg = {"mixed-port": mixed, "allow-lan": False, "mode": "global",
+           "log-level": "error", "ipv6": False,
+           "external-controller": f"127.0.0.1:{ctrl}",
+           "proxies": proxies,
+           "proxy-groups": [{"name": "GLOBAL", "type": "select",
+                             "proxies": [q["name"] for q in proxies]}],
+           "rules": ["MATCH,GLOBAL"]}
+    tmp = tempfile.mkdtemp(); cfg_path = os.path.join(tmp, "config.yaml")
     with open(cfg_path, "w", encoding="utf-8") as f:
         yaml.safe_dump(cfg, f, allow_unicode=True, sort_keys=False, width=1000)
     proc = subprocess.Popen([binary, "-d", tmp, "-f", cfg_path],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    api = "http://127.0.0.1:19090"
+    api = f"http://127.0.0.1:{ctrl}"
     try:
         for _ in range(50):
             try:
-                requests.get(api + "/version", timeout=2)
-                break
+                requests.get(api + "/version", timeout=2); break
             except Exception:
                 time.sleep(0.2)
-
         def delay(name):
             try:
-                r = requests.get(
-                    f"{api}/proxies/{name}/delay",
+                r = requests.get(f"{api}/proxies/{name}/delay",
                     params={"url": "http://www.gstatic.com/generate_204",
                             "timeout": 6000}, timeout=10)
                 if r.status_code == 200:
@@ -257,42 +251,52 @@ def mihomo_test(items):
             except Exception:
                 pass
             return name, None
-
         passed = []
         with concurrent.futures.ThreadPoolExecutor(max_workers=30) as ex:
             for name, d in ex.map(delay, list(name_map)):
                 if d is not None:
-                    item = name_map[name]
-                    item["delay_ms"] = d
-                    passed.append(item)
-        print(f"MIHOMO delay passed {len(passed)}/{len(items)}")
-
-        # exit IP per passed node: switch GLOBAL, fetch via socks5
+                    item = name_map[name]; item["delay_ms"] = d
+                    item["_mname"] = name; passed.append(item)
         real = []
         for item in passed:
-            name = [k for k, v in name_map.items() if v is item][0]
             try:
                 requests.put(f"{api}/proxies/GLOBAL",
-                             json={"name": name}, timeout=5)
-                r = requests.get(
-                    "https://api.ipify.org?format=json", timeout=12,
-                    proxies={"http": "socks5h://127.0.0.1:17890",
-                             "https": "socks5h://127.0.0.1:17890"})
+                             json={"name": item["_mname"]}, timeout=5)
+                r = requests.get("https://api.ipify.org?format=json", timeout=12,
+                    proxies={"http": f"socks5h://127.0.0.1:{mixed}",
+                             "https": f"socks5h://127.0.0.1:{mixed}"})
                 exit_ip = r.json().get("ip")
                 if exit_ip:
-                    item["exit_ip"] = exit_ip
-                    real.append(item)
+                    item["exit_ip"] = exit_ip; real.append(item)
             except Exception:
                 continue
-        print(f"MIHOMO exit-ip ok {len(real)}/{len(passed)}")
+        print(f"shard{shard_idx}: delay {len(passed)}/{len(items)} exit {len(real)}", flush=True)
         return real
     finally:
         proc.terminate()
-        try:
-            proc.wait(timeout=5)
-        except Exception:
-            proc.kill()
+        try: proc.wait(timeout=5)
+        except Exception: proc.kill()
 
+
+def mihomo_test(items):
+    binary = os.environ.get("MIHOMO_BIN", "./mihomo")
+    if not os.path.exists(binary):
+        print("mihomo binary not found, TCP-only fallback")
+        for i in items:
+            i["delay_ms"] = i.get("latency_ms"); i["exit_ip"] = i.get("ip")
+        return items
+    shards_n = 8
+    shards = [items[k::shards_n] for k in range(shards_n)]
+    shards = [sh for sh in shards if sh]
+    real = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(shards)) as ex:
+        for part in ex.map(_mihomo_shard,
+                           [(k, sh, binary) for k, sh in enumerate(shards)]):
+            real.extend(part)
+    for i in real:
+        i.pop("_mname", None)
+    print(f"MIHOMO parallel exit-ip ok {len(real)}/{len(items)} shards={len(shards)}")
+    return real
 
 POOL_FILE = "global_pool.json"
 RETAINED_FILE = "global_retained.json"  # Wei 2026-12-30: keep prev premium/backup one extra round
@@ -329,7 +333,7 @@ def load_retained_state():
         doc = yaml.safe_load(open(OUTPUT, encoding="utf-8")) or {}
         for pr in doc.get("proxies") or []:
             name = str(pr.get("name", ""))
-            if ("香港精选" in name or "香港备用" in name) and "保留待测" not in name:
+            if ("全球精选" in name or "全球备用" in name) and "保留待测" not in name:
                 parts = [x.strip() for x in name.split("|")]
                 score = None
                 m = re.search(r"纯净(\d+)", name)
@@ -396,8 +400,12 @@ def main():
     print(f"ALIVE {len(alive)}/{len(items)}",
           collections.Counter(i["src"] for i in alive))
 
-    alive.sort(key=lambda i:(-i.get("seen",1), i.get("latency_ms") is None, i.get("latency_ms") or 9999))
-    alive = alive[:1500]
+    def _prio(i):
+        nm=str(i["proxy"].get("name",""))
+        res = 0 if ("residential" in i["src"] or "家宽" in nm) else 1
+        return (res, -i.get("seen",1), i.get("latency_ms") is None, i.get("latency_ms") or 9999)
+    alive.sort(key=_prio)
+    alive = alive[:2500]
     print(f"mihomo cap {len(alive)}")
     alive = mihomo_test(alive)
     for i in alive:
@@ -406,7 +414,7 @@ def main():
     ips = sorted({i["ip"] for i in alive})
     print(f"purity check {len(ips)} unique IPs")
     purity = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         for ip, info in ex.map(purity_for_ip, ips):
             purity[ip] = info
     scored = [v for v in purity.values() if v and v["score"] is not None]
@@ -524,7 +532,7 @@ def main():
                                   ("保命", lifeline, lifeline_names)):
         for n, i in enumerate(group, 1):
             q = dict(i["proxy"])
-            q["name"] = (f"🇭🇰 全球{tag}{n:02d} | {i['src']} | {q.get('type')} "
+            q["name"] = (f"🌍 全球{tag}{n:02d} | {i['src']} | {q.get('type')} "
                          f"| {i.get('country')} | 纯净{i['score']}")
             proxies.append(q)
             names_out.append(q["name"])
@@ -565,7 +573,7 @@ def main():
     now = datetime.datetime.now(
         datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     header = ("# Global clean nodes (premium = real-connect + exit + ipfinal purity"
-              f">={MIN_SCORE} + geo HK; backup = purity>={BACKUP_MIN_SCORE})\n"
+              f">={MIN_SCORE}; backup = purity>={BACKUP_MIN_SCORE})\n"
               f"# Updated: {now} Asia/Shanghai | premium {len(premium)} "
               f"backup {len(backup)} lifeline {len(lifeline)} retained {len(retained)} | candidates {len(items)} alive {len(alive)}\n")
     text = header + yaml.safe_dump(config, allow_unicode=True,
