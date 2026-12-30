@@ -1,0 +1,55 @@
+# Global clean nodes (premium = real-connect + exit + ipfinal purity>=90 + geo HK; backup = purity>=80)
+# Updated: 2026-12-30 23:34 Asia/Shanghai | premium 1 backup 1 lifeline 0 retained 0 | candidates 12514 alive 91
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+ipv6: false
+proxies:
+- name: 🇭🇰 全球精选01 | Ruk1ng001 | http | MK | 纯净97
+  port: 7149
+  server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
+  tls: true
+  type: http
+- name: 🇭🇰 全球备用01 | passionsu-su | vless | KR | 纯净82
+  type: vless
+  server: 104.21.72.148
+  port: 443
+  uuid: f975886f-e0e5-4b19-8c2d-e837be502d1a
+  tls: true
+  servername: app1.xive.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws-d3612bae
+    headers:
+      Host: app1.xive.org
+proxy-groups:
+- name: 🌍 全球高纯净
+  type: select
+  proxies:
+  - ♻️ 自动选择
+  - ⭐ 精选组
+  - 🧰 备用组
+  - 🆘 保命组
+  - 🇭🇰 全球精选01 | Ruk1ng001 | http | MK | 纯净97
+  - 🇭🇰 全球备用01 | passionsu-su | vless | KR | 纯净82
+- name: ♻️ 自动选择
+  type: url-test
+  proxies: &id001
+  - 🇭🇰 全球精选01 | Ruk1ng001 | http | MK | 纯净97
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: ⭐ 精选组
+  type: select
+  proxies: *id001
+- name: 🧰 备用组
+  type: select
+  proxies: &id002
+  - 🇭🇰 全球备用01 | passionsu-su | vless | KR | 纯净82
+- name: 🆘 保命组
+  type: select
+  proxies: *id002
+rules:
+- MATCH,🌍 全球高纯净
