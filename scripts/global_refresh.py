@@ -285,7 +285,7 @@ def mihomo_test(items):
         for i in items:
             i["delay_ms"] = i.get("latency_ms"); i["exit_ip"] = i.get("ip")
         return items
-    shards_n = 8
+    shards_n = 12
     shards = [items[k::shards_n] for k in range(shards_n)]
     shards = [sh for sh in shards if sh]
     real = []
@@ -405,7 +405,7 @@ def main():
         res = 0 if ("residential" in i["src"] or "家宽" in nm) else 1
         return (res, -i.get("seen",1), i.get("latency_ms") is None, i.get("latency_ms") or 9999)
     alive.sort(key=_prio)
-    alive = alive[:2500]
+    alive = alive[:5000]
     print(f"mihomo cap {len(alive)}")
     alive = mihomo_test(alive)
     for i in alive:
