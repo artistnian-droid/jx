@@ -22,6 +22,7 @@ import requests
 import yaml
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
+_SLICE=os.environ.get("GLOBAL_SLICE","")
 TARGET_MAX = 120
 MIN_SCORE = 90
 OUTPUT = sys.argv[1] if len(sys.argv) > 1 else "hk.yaml"
@@ -273,7 +274,7 @@ def ipfinal_report(ip):
 
 _PURITY_CACHE={}
 try:
-    _PURITY_CACHE={k:v for k,v in json.load(open("purity_cache.json",encoding="utf-8")).items() if v and v.get("score") is not None}
+    _PURITY_CACHE={k:v for k,v in json.load(open(f"purity_cache{_SLICE}.json",encoding="utf-8")).items() if v and v.get("score") is not None}
     print(f"purity cache loaded {len(_PURITY_CACHE)}")
 except Exception: pass
 def purity_for_ip(ip):
@@ -399,8 +400,8 @@ def mihomo_test(items):
     print(f"MIHOMO parallel exit-ip ok {len(real)}/{len(items)} shards={len(shards)}")
     return real
 
-POOL_FILE = "global_pool.json"
-RETAINED_FILE = "global_retained.json"  # Wei 2026-12-30: keep prev premium/backup one extra round
+POOL_FILE = f"global_pool{_SLICE}.json"
+RETAINED_FILE = f"global_retained{_SLICE}.json"  # Wei 2026-12-30: keep prev premium/backup one extra round
 RETAINED_MAX = 20
 BACKUP_MIN_SCORE = 80
 BACKUP_MAX = 60
@@ -498,6 +499,11 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=50) as ex:
         items = list(ex.map(tcp_test, items))
     alive = [i for i in items if i.get("alive") and i.get("ip")]
+    _sm=re.fullmatch(r"(\d+)/(\d+)",os.environ.get("GLOBAL_SLICE_MOD",""))
+    if _sm:
+        _si,_sn=int(_sm.group(1)),int(_sm.group(2))
+        alive=[i for i in alive if int(hashlib.md5(i["ip"].encode()).hexdigest(),16)%_sn==_si]
+        print(f"slice {_si}/{_sn} alive {len(alive)}")
     print(f"ALIVE {len(alive)}/{len(items)}",
           collections.Counter(i["src"] for i in alive))
 
@@ -599,7 +605,7 @@ def main():
     if not premium and not backup and not lifeline:
         try:
             _cache={k:v for k,v in _PURITY_CACHE.items() if v and v.get("score") is not None}
-            with open("purity_cache.json","w",encoding="utf-8") as f: json.dump(_cache,f,ensure_ascii=False)
+            with open(f"purity_cache{_SLICE}.json","w",encoding="utf-8") as f: json.dump(_cache,f,ensure_ascii=False)
             print(f"purity cache saved {len(_cache)} (zero-pass round)")
         except Exception: pass
         print(f"ERROR: 0 nodes passed; keeping existing {OUTPUT} untouched")
@@ -651,7 +657,7 @@ def main():
     print(f"retained state saved prev={len(next_prev)}")
     try:
         _cache={k:v for k,v in _PURITY_CACHE.items() if v and v.get("score") is not None}
-        with open("purity_cache.json","w",encoding="utf-8") as f: json.dump(_cache,f,ensure_ascii=False)
+        with open(f"purity_cache{_SLICE}.json","w",encoding="utf-8") as f: json.dump(_cache,f,ensure_ascii=False)
         print(f"purity cache saved {len(_cache)}")
     except Exception as e: print("purity cache save fail",e)
 
