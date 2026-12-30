@@ -510,10 +510,30 @@ def main():
     # Purity-first ordering (deep dig): score server IPs, test highest first.
     # Selection still requires real-connect + exit IP + exit purity>=90.
     _ips=sorted({i["ip"] for i in alive})
-    print(f"server purity pre-check {len(_ips)} unique IPs",flush=True)
-    _pre={}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
-        for ip,info in ex.map(purity_for_ip,_ips): _pre[ip]=info
+    # ip-api hosting prefilter to spend ipfinal quota on isp/residential IPs
+    _host={}
+    try:
+        for _b in range(0,len(_ips),100):
+            _batch=_ips[_b:_b+100]
+            _req=urllib.request.Request("http://ip-api.com/batch?fields=query,status,hosting,proxy,mobile,isp,countryCode",
+                data=json.dumps(_batch).encode(),headers={"Content-Type":"application/json","User-Agent":"Mozilla/5.0"})
+            _res=json.loads(urllib.request.urlopen(_req,timeout=30).read())
+            for _r in _res:
+                if _r.get("status")=="success": _host[_r["query"]]=_r
+            time.sleep(4.2)
+        print(f"ip-api hosting info {len(_host)}/{len(_ips)} non-hosting {sum(1 for v in _host.values() if not v.get('hosting'))}",flush=True)
+    except Exception as e:
+        print(f"ip-api prefilter fail {type(e).__name__} {e}",flush=True)
+    _ips_sorted=sorted(_ips,key=lambda ip:(0 if (_host.get(ip) and not _host[ip].get("hosting")) else 1,
+                                           -((_PURITY_CACHE.get(ip) or {}).get("score") or -1)))
+    _to_score=[ip for ip in _ips_sorted if ip not in _PURITY_CACHE][:2500]
+    print(f"server purity pre-check {len(_to_score)} new IPs (cache {len(_PURITY_CACHE)})",flush=True)
+    _pre={ip:_PURITY_CACHE.get(ip) for ip in _ips}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        for ip,info in ex.map(purity_for_ip,_to_score): _pre[ip]=info
+    for i in alive:
+        h=_host.get(i["ip"]) or {}
+        i["_nonhost"]=0 if (h and not h.get("hosting")) else 1
     _scored=[v for v in _pre.values() if v and v["score"] is not None]
     print(f"server purity scored {len(_scored)}/{len(_ips)} >=90:{sum(1 for v in _scored if v['score']>=90)} >=80:{sum(1 for v in _scored if v['score']>=80)}",flush=True)
     _prev,_force,_lt=load_retained_state()
@@ -524,7 +544,7 @@ def main():
         nm=str(i["proxy"].get("name",""))
         res=0 if ("residential" in i["src"] or "家宽" in nm) else 1
         prev=0 if _endpoint_key(i["proxy"]) in _prev_keys or i.get("pool") else 1
-        return (prev,-sc,res,-i.get("seen",1),i.get("latency_ms") or 9999)
+        return (prev,-sc,i.get("_nonhost",1),res,-i.get("seen",1),i.get("latency_ms") or 9999)
     alive.sort(key=_prio)
     _perip={}; _div=[]
     for i in alive:
