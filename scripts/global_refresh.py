@@ -104,6 +104,13 @@ SOURCES = [
     ("Alirewa-sub1", "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/sub1.txt"),
     ("chengaopan", "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml"),
     ("barry-far", "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub1.txt"),
+    ("TheSpeedX-http", "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt"),
+    ("monosans-http", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt"),
+    ("jetkai-http", "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-http.txt"),
+    ("clarketm-http", "https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list-raw.txt"),
+    ("vakhov-http", "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/http.txt"),
+    ("proxifly-http", "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt"),
+    ("yitong2333", "https://raw.githubusercontent.com/yitong2333/proxy-minging/refs/heads/main/v2ray.txt"),
 ]
 
 HK_RE = re.compile(r"香港|hong\s*kong|🇭🇰|\bHK\b|\bHKG\b|-HK|_HK|HK-|HK_", re.I)
@@ -117,6 +124,9 @@ def parse_links(data):
         except Exception: return []
     out=[]
     for line in text.splitlines():
+        m=re.fullmatch(r"(?:https?://)?(\d{1,3}(?:\.\d{1,3}){3}):(\d{2,5})",line.strip())
+        if m:
+            out.append({"name":"http-proxy","type":"http","server":m.group(1),"port":int(m.group(2))}); continue
         line=line.strip()
         try:
             if line.startswith("vmess://"):
