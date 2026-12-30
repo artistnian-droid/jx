@@ -76,9 +76,59 @@ SOURCES = [
     ("vpn-sub-links", "https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml"),
     ("ermaozi", "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"),
     ("mahdibland", "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.yml"),
+    ("0xRadikal-verified", "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/clash.yaml"),
+    ("0xRadikal-fast", "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/fast/clash.yaml"),
+    ("0xRadikal-secure", "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/secure/clash.yaml"),
+    ("awesome-vpn", "https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml"),
+    ("F0rc3Run", "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/refs/heads/main/Best-Results/clash.yaml"),
+    ("thordata", "https://thordata.github.io/awesome-free-proxy-list/data/clash/all.yaml"),
+    ("anaer-curated", "https://anaer.github.io/Sub/proxies.yaml"),
+    ("looomix-light", "https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml"),
+    ("looomix-proxies", "https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml"),
+    ("cheshi888-residential-HK", "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/residential-by-country/clash-HK.yaml"),
+    ("cheshi888-residential-JP", "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/residential-by-country/clash-JP.yaml"),
+    ("cheshi888-residential-SG", "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/residential-by-country/clash-SG.yaml"),
+    ("cheshi888-residential-US", "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/residential-by-country/clash-US.yaml"),
+    ("cheshi888-residential-TW", "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/residential-by-country/clash-TW.yaml"),
+    ("Pawdroid", "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"),
 ]
 
 HK_RE = re.compile(r"香港|hong\s*kong|🇭🇰|\bHK\b|\bHKG\b|-HK|_HK|HK-|HK_", re.I)
+
+
+import base64 as _b64
+def parse_links(data):
+    text=data.strip()
+    if "://" not in text:
+        try: text=_b64.b64decode(text+"="*(-len(text)%4)).decode("utf-8","ignore")
+        except Exception: return []
+    out=[]
+    for line in text.splitlines():
+        line=line.strip()
+        try:
+            if line.startswith("vmess://"):
+                j=json.loads(_b64.b64decode(line[8:]+"="*(-len(line[8:])%4)))
+                out.append({"name":j.get("ps","vmess"),"type":"vmess","server":j.get("add"),"port":int(j.get("port",443)),"uuid":j.get("id"),"alterId":int(j.get("aid",0)),"cipher":j.get("scy","auto"),"tls":j.get("tls")=="tls","servername":j.get("sni") or j.get("host"),"network":j.get("net","tcp"),"ws-opts":{"path":j.get("path","/"),"headers":{"Host":j.get("host","")}} if j.get("net")=="ws" else None})
+            elif "://" in line:
+                u=urllib.parse.urlparse(line); scheme=u.scheme.lower()
+                if scheme not in ("vless","trojan","ss","hysteria2","hy2","tuic"): continue
+                q=dict(urllib.parse.parse_qsl(u.query))
+                typ={"hy2":"hysteria2"}.get(scheme,scheme)
+                pr={"name":urllib.parse.unquote(u.fragment or typ),"type":typ,"server":u.hostname,"port":u.port or 443}
+                if typ=="vless": pr.update(uuid=urllib.parse.unquote(u.username or ""),tls=q.get("security") in ("tls","reality"),servername=q.get("sni"),network=q.get("type","tcp"),flow=q.get("flow"))
+                elif typ in ("trojan","hysteria2"): pr.update(password=urllib.parse.unquote(u.username or ""),sni=q.get("sni"))
+                elif typ=="tuic": pr.update(uuid=urllib.parse.unquote(u.username or ""),password=urllib.parse.unquote(u.password or ""),sni=q.get("sni"))
+                elif typ=="ss":
+                    cred=urllib.parse.unquote(u.username or "")
+                    if u.password: pr.update(cipher=cred,password=urllib.parse.unquote(u.password))
+                    else:
+                        dec=_b64.urlsafe_b64decode(cred+"="*(-len(cred)%4)).decode(); pr["cipher"],pr["password"]=dec.split(":",1)
+                if q.get("security")=="reality": pr["reality-opts"]={"public-key":q.get("pbk"),"short-id":q.get("sid")}
+                if q.get("type")=="ws": pr["ws-opts"]={"path":q.get("path","/"),"headers":{"Host":q.get("host","")}}
+                if q.get("type")=="grpc": pr["grpc-opts"]={"grpc-service-name":q.get("serviceName","")}
+                out.append({k:v for k,v in pr.items() if v not in (None,"")})
+        except Exception: continue
+    return out
 
 
 def fetch_hk():
@@ -88,7 +138,9 @@ def fetch_hk():
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             data = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "ignore")
             doc = yaml.safe_load(data)
-            proxies = (doc or {}).get("proxies") or []
+            proxies = (doc or {}).get("proxies") or [] if isinstance(doc, dict) else []
+            if not proxies:
+                proxies = parse_links(data)
             hk = [p for p in proxies if isinstance(p, dict)]
             new = 0
             for p in hk:
@@ -285,7 +337,7 @@ def mihomo_test(items):
         for i in items:
             i["delay_ms"] = i.get("latency_ms"); i["exit_ip"] = i.get("ip")
         return items
-    shards_n = 12
+    shards_n = 16
     shards = [items[k::shards_n] for k in range(shards_n)]
     shards = [sh for sh in shards if sh]
     real = []
@@ -405,7 +457,13 @@ def main():
         res = 0 if ("residential" in i["src"] or "家宽" in nm) else 1
         return (res, -i.get("seen",1), i.get("latency_ms") is None, i.get("latency_ms") or 9999)
     alive.sort(key=_prio)
-    alive = alive[:5000]
+    # diversity: max 2 endpoints per resolved IP to maximise unique exits
+    _perip={}
+    _div=[]
+    for i in alive:
+        n=_perip.get(i["ip"],0)
+        if n<2: _div.append(i); _perip[i["ip"]]=n+1
+    alive=_div[:9000]
     print(f"mihomo cap {len(alive)}")
     alive = mihomo_test(alive)
     for i in alive:
@@ -414,7 +472,7 @@ def main():
     ips = sorted({i["ip"] for i in alive})
     print(f"purity check {len(ips)} unique IPs")
     purity = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         for ip, info in ex.map(purity_for_ip, ips):
             purity[ip] = info
     scored = [v for v in purity.values() if v and v["score"] is not None]
