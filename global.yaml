@@ -1,25 +1,38 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 00:30 Asia/Shanghai | premium 2 backup 1 lifeline 0 retained 0 | candidates 13423 alive 3962
+# Updated: 2026-12-31 01:00 Asia/Shanghai | premium 0 backup 2 lifeline 0 retained 3 | candidates 16174 alive 5133
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球精选01 | passionsu-su | http | CA | 纯净94
+- name: 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+  port: 7149
+  server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
+  tls: true
+  type: http
+- name: 🌍 全球备用02 | ssrsub | http | US | 纯净81
+  port: 443
+  server: 12.202.180.10
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🌍 全球保留待测01 | passionsu-su | http | 纯净94
   port: 443
   server: 206.223.183.16
   skip-cert-verify: true
   tls: true
   type: http
-- name: 🌍 全球精选02 | Ruk1ng001 | http | TW | 纯净94
+- name: 🌍 全球保留待测02 | Ruk1ng001 | http | 纯净94
   password: exaxgqkKkd0TAMrCxeonWg==
   port: 1443
   server: twmoon1-cdn-route.couldflare-cdn.com
   tls: true
   type: http
   username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: 🌍 全球备用01 | passionsu-su | vless | KR | 纯净82
+- name: 🌍 全球保留待测03 | passionsu-su | vless | 纯净82
   type: vless
   server: 104.21.72.148
   port: 443
@@ -40,14 +53,17 @@ proxy-groups:
   - ⭐ 精选组
   - 🧰 备用组
   - 🆘 保命组
-  - 🌍 全球精选01 | passionsu-su | http | CA | 纯净94
-  - 🌍 全球精选02 | Ruk1ng001 | http | TW | 纯净94
-  - 🌍 全球备用01 | passionsu-su | vless | KR | 纯净82
+  - 🕐 保留待测组
+  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+  - 🌍 全球备用02 | ssrsub | http | US | 纯净81
+  - 🌍 全球保留待测01 | passionsu-su | http | 纯净94
+  - 🌍 全球保留待测02 | Ruk1ng001 | http | 纯净94
+  - 🌍 全球保留待测03 | passionsu-su | vless | 纯净82
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球精选01 | passionsu-su | http | CA | 纯净94
-  - 🌍 全球精选02 | Ruk1ng001 | http | TW | 纯净94
+  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+  - 🌍 全球备用02 | ssrsub | http | US | 纯净81
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -56,10 +72,15 @@ proxy-groups:
   proxies: *id001
 - name: 🧰 备用组
   type: select
-  proxies: &id002
-  - 🌍 全球备用01 | passionsu-su | vless | KR | 纯净82
+  proxies: *id001
 - name: 🆘 保命组
   type: select
-  proxies: *id002
+  proxies: *id001
+- name: 🕐 保留待测组
+  type: select
+  proxies:
+  - 🌍 全球保留待测01 | passionsu-su | http | 纯净94
+  - 🌍 全球保留待测02 | Ruk1ng001 | http | 纯净94
+  - 🌍 全球保留待测03 | passionsu-su | vless | 纯净82
 rules:
 - MATCH,🌍 全球高纯净
