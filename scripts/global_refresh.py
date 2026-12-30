@@ -396,8 +396,8 @@ def main():
     print(f"ALIVE {len(alive)}/{len(items)}",
           collections.Counter(i["src"] for i in alive))
 
-    alive.sort(key=lambda i:(i.get("latency_ms") is None, i.get("latency_ms") or 9999))
-    alive = alive[:600]
+    alive.sort(key=lambda i:(-i.get("seen",1), i.get("latency_ms") is None, i.get("latency_ms") or 9999))
+    alive = alive[:1500]
     print(f"mihomo cap {len(alive)}")
     alive = mihomo_test(alive)
     for i in alive:
