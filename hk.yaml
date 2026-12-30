@@ -1,5 +1,5 @@
 # Hong Kong nodes (strict: premium = alive + ipfinal purity>=60 + geo HK; backup = purity>=45)
-# Updated: 2026-12-30 06:19 Asia/Shanghai | premium 0 backup 0 lifeline 6 | candidates 223 alive 35
+# Updated: 2026-12-30 10:54 Asia/Shanghai | premium 0 backup 0 lifeline 6 | candidates 226 alive 36
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -64,7 +64,7 @@ proxies:
   udp: true
   type: hysteria2
   password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
-  sni: 127.0.0.1
+  sni: 152.32.254.68
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
