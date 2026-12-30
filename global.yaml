@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 04:41 Asia/Shanghai | premium 4 backup 4 lifeline 0 retained 0 | cumulative merged slices
+# Updated: 2026-12-31 05:10 Asia/Shanghai | premium 5 backup 4 lifeline 0 retained 0 | cumulative merged slices
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -29,14 +29,20 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
-- name: 🌍 全球精选03 | Ruk1ng001 | http | TW | 纯净94
+- name: 🌍 全球精选03 | passionsu-su | http | CA | 纯净96
+  port: 443
+  server: 206.223.183.16
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: 🌍 全球精选04 | Ruk1ng001 | http | TW | 纯净94
   password: exaxgqkKkd0TAMrCxeonWg==
   port: 1443
   server: twmoon1-cdn-route.couldflare-cdn.com
   tls: true
   type: http
   username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: 🌍 全球精选04 | ssrsub | http | US | 纯净93
+- name: 🌍 全球精选05 | ssrsub | http | US | 纯净93
   port: 443
   server: 12.202.180.10
   skip-cert-verify: true
@@ -44,18 +50,7 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🌍 全球备用01 | passionsu-su | http | CA | 纯净86
-  port: 443
-  server: 206.223.183.16
-  skip-cert-verify: true
-  tls: true
-  type: http
-- name: 🌍 全球备用02 | Ruk1ng001 | http | MK | 纯净85
-  port: 7173
-  server: 06h5j1dp1r0fut5csato7vtsfa1i21qvepb58bbuomp1pb8thdkdpmkjuo.by-us-fmt-5-edge-4.bringyour.com
-  tls: true
-  type: http
-- name: 🌍 全球备用03 | ssrsub | http | US | 纯净85
+- name: 🌍 全球备用01 | ssrsub | http | US | 纯净89
   password: None
   port: 443
   server: 12.202.180.118
@@ -65,6 +60,17 @@ proxies:
   type: http
   udp: true
   username: ''
+- name: 🌍 全球备用02 | passionsu-su | http | US | 纯净88
+  port: 9443
+  server: 23.161.192.97
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: 🌍 全球备用03 | Ruk1ng001 | http | MK | 纯净85
+  port: 7173
+  server: 06h5j1dp1r0fut5csato7vtsfa1i21qvepb58bbuomp1pb8thdkdpmkjuo.by-us-fmt-5-edge-4.bringyour.com
+  tls: true
+  type: http
 - name: 🌍 全球备用04 | Ruk1ng001 | http | MK | 纯净85
   port: 7149
   server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
@@ -79,19 +85,21 @@ proxy-groups:
   - 🧰 备用组
   - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
   - 🌍 全球精选02 | 0xRadikal-verified | vless | TW | 纯净96
-  - 🌍 全球精选03 | Ruk1ng001 | http | TW | 纯净94
-  - 🌍 全球精选04 | ssrsub | http | US | 纯净93
-  - 🌍 全球备用01 | passionsu-su | http | CA | 纯净86
-  - 🌍 全球备用02 | Ruk1ng001 | http | MK | 纯净85
-  - 🌍 全球备用03 | ssrsub | http | US | 纯净85
+  - 🌍 全球精选03 | passionsu-su | http | CA | 纯净96
+  - 🌍 全球精选04 | Ruk1ng001 | http | TW | 纯净94
+  - 🌍 全球精选05 | ssrsub | http | US | 纯净93
+  - 🌍 全球备用01 | ssrsub | http | US | 纯净89
+  - 🌍 全球备用02 | passionsu-su | http | US | 纯净88
+  - 🌍 全球备用03 | Ruk1ng001 | http | MK | 纯净85
   - 🌍 全球备用04 | Ruk1ng001 | http | MK | 纯净85
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
   - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
   - 🌍 全球精选02 | 0xRadikal-verified | vless | TW | 纯净96
-  - 🌍 全球精选03 | Ruk1ng001 | http | TW | 纯净94
-  - 🌍 全球精选04 | ssrsub | http | US | 纯净93
+  - 🌍 全球精选03 | passionsu-su | http | CA | 纯净96
+  - 🌍 全球精选04 | Ruk1ng001 | http | TW | 纯净94
+  - 🌍 全球精选05 | ssrsub | http | US | 纯净93
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -101,9 +109,9 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies:
-  - 🌍 全球备用01 | passionsu-su | http | CA | 纯净86
-  - 🌍 全球备用02 | Ruk1ng001 | http | MK | 纯净85
-  - 🌍 全球备用03 | ssrsub | http | US | 纯净85
+  - 🌍 全球备用01 | ssrsub | http | US | 纯净89
+  - 🌍 全球备用02 | passionsu-su | http | US | 纯净88
+  - 🌍 全球备用03 | Ruk1ng001 | http | MK | 纯净85
   - 🌍 全球备用04 | Ruk1ng001 | http | MK | 纯净85
 rules:
 - MATCH,🌍 全球高纯净
