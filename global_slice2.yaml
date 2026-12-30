@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 05:08 Asia/Shanghai | premium 2 backup 1 lifeline 0 retained 0 | candidates 23208 alive 1863
+# Updated: 2026-12-31 05:36 Asia/Shanghai | premium 2 backup 1 lifeline 0 retained 0 | candidates 23207 alive 1887
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -14,7 +14,7 @@ proxies:
   password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
-- name: 🌍 全球精选02 | Ruk1ng001 | http | TW | 纯净94
+- name: 🌍 全球精选02 | peasoft | http | TW | 纯净94
   password: exaxgqkKkd0TAMrCxeonWg==
   port: 1443
   server: twmoon1-cdn-route.couldflare-cdn.com
@@ -35,13 +35,13 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
-  - 🌍 全球精选02 | Ruk1ng001 | http | TW | 纯净94
+  - 🌍 全球精选02 | peasoft | http | TW | 纯净94
   - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
   - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
-  - 🌍 全球精选02 | Ruk1ng001 | http | TW | 纯净94
+  - 🌍 全球精选02 | peasoft | http | TW | 纯净94
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
