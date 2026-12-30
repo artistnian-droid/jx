@@ -262,10 +262,17 @@ def ipfinal_report(ip):
 
 
 _PURITY_CACHE={}
+try:
+    _PURITY_CACHE={k:v for k,v in json.load(open("purity_cache.json",encoding="utf-8")).items() if v and v.get("score") is not None}
+    print(f"purity cache loaded {len(_PURITY_CACHE)}")
+except Exception: pass
 def purity_for_ip(ip):
     if ip in _PURITY_CACHE: return ip,_PURITY_CACHE[ip]
     try:
         d = ipfinal_report(ip)
+        if not d:
+            time.sleep(1)
+            d = ipfinal_report(ip)
         if not d:
             return ip, None
         info={
@@ -501,7 +508,7 @@ def main():
         nm=str(i["proxy"].get("name",""))
         res=0 if ("residential" in i["src"] or "家宽" in nm) else 1
         prev=0 if _endpoint_key(i["proxy"]) in _prev_keys or i.get("pool") else 1
-        return (prev,res,-sc,-i.get("seen",1),i.get("latency_ms") or 9999)
+        return (prev,-sc,res,-i.get("seen",1),i.get("latency_ms") or 9999)
     alive.sort(key=_prio)
     _perip={}; _div=[]
     for i in alive:
@@ -627,6 +634,11 @@ def main():
     with open(RETAINED_FILE, "w", encoding="utf-8") as f:
         json.dump({"prev": next_prev, "force": [], "longterm": longterm_entries}, f, ensure_ascii=False)
     print(f"retained state saved prev={len(next_prev)}")
+    try:
+        _cache={k:v for k,v in _PURITY_CACHE.items() if v and v.get("score") is not None}
+        with open("purity_cache.json","w",encoding="utf-8") as f: json.dump(_cache,f,ensure_ascii=False)
+        print(f"purity cache saved {len(_cache)}")
+    except Exception as e: print("purity cache save fail",e)
 
     proxies, premium_names, backup_names, lifeline_names = [], [], [], []
     for tag, group, names_out in (("精选", premium, premium_names),
