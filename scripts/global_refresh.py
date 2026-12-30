@@ -122,6 +122,7 @@ SOURCES = [
     ("nodepulse-ai", "https://raw.githubusercontent.com/badhope/nodepulse/main/site/clash-ai.yaml"),
     ("FreeHarbor", "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/clients/clash.yaml"),
     ("qiulinw6-residential", "https://raw.githubusercontent.com/qiulinw6-cpu/freesub-residential/main/clash.yaml"),
+    ("jiedianshouce", "https://jiedianshouce.com/free-nodes/latest.yaml"),
 ]
 
 HK_RE = re.compile(r"香港|hong\s*kong|🇭🇰|\bHK\b|\bHKG\b|-HK|_HK|HK-|HK_", re.I)
@@ -188,7 +189,8 @@ def fetch_hk():
                 if str(p.get("type")).lower()=="ss" and str(p.get("cipher","")).lower() not in ("aes-128-gcm","aes-256-gcm","chacha20-ietf-poly1305","2022-blake3-aes-128-gcm","2022-blake3-aes-256-gcm","2022-blake3-chacha20-poly1305","aes-128-cfb","aes-256-cfb","chacha20-ietf","xchacha20-ietf-poly1305","rc4-md5","none"): continue
                 key = (str(p.get("server", "")).lower(),
                        str(p.get("port", "")),
-                       str(p.get("type", "")).lower())
+                       str(p.get("type", "")).lower(),
+                       hashlib.md5(str(p.get("uuid") or p.get("password") or "").encode()).hexdigest()[:8])
                 if key in allp:
                     allp[key]["seen"] += 1
                 else:
@@ -559,8 +561,8 @@ def main():
     _perip={}; _div=[]
     for i in alive:
         n=_perip.get(i["ip"],0)
-        if n<2: _div.append(i); _perip[i["ip"]]=n+1
-    alive=_div[:3500]
+        if n<4: _div.append(i); _perip[i["ip"]]=n+1
+    alive=_div[:4500]
     print(f"mihomo cap {len(alive)} top server scores {[(_pre.get(i['ip']) or {}).get('score') for i in alive[:20]]}",flush=True)
     alive = mihomo_test(alive)
     for i in alive:
