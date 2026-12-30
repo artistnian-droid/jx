@@ -25,6 +25,7 @@ jobs:
       - name: 抓取全球节点并生成 global.yaml（精选纯净>=90，备用>=80）
         run: python3 scripts/global_refresh.py global.yaml
       - name: 提交更新
+        if: always()
         id: commit
         run: |
           git config user.name "github-actions[bot]"
