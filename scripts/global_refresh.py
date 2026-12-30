@@ -91,6 +91,19 @@ SOURCES = [
     ("cheshi888-residential-US", "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/residential-by-country/clash-US.yaml"),
     ("cheshi888-residential-TW", "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/residential-by-country/clash-TW.yaml"),
     ("Pawdroid", "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"),
+    ("lucas8864", "https://raw.githubusercontent.com/lucas8864/freesub/main/output/clash.yaml"),
+    ("lucas8864-residential-TW", "https://raw.githubusercontent.com/lucas8864/freesub/main/output/residential-by-country/clash-TW.yaml"),
+    ("fuyujie57", "https://raw.githubusercontent.com/fuyujie57/freesub/main/output/clash.yaml"),
+    ("LeilaoMi-verified", "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/verified.yaml"),
+    ("LeilaoMi-global", "https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.yaml"),
+    ("ProxyRift-light", "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light-clash.yaml"),
+    ("ProxyRift-all", "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all-clash.yaml"),
+    ("CNT-Cafe", "https://raw.githubusercontent.com/CNT-Cafe/Public-Configs/main/%E2%9C%A7%20Public%20Configs"),
+    ("ALIILAPRO", "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/sub.txt"),
+    ("OpenRay", "https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/v2rayn.txt"),
+    ("Alirewa-sub1", "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/sub1.txt"),
+    ("chengaopan", "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml"),
+    ("barry-far", "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Sub1.txt"),
 ]
 
 HK_RE = re.compile(r"香港|hong\s*kong|🇭🇰|\bHK\b|\bHKG\b|-HK|_HK|HK-|HK_", re.I)
@@ -146,6 +159,12 @@ def fetch_hk():
             for p in hk:
                 if not (p.get("server") and p.get("port") and p.get("type")):
                     continue
+                if str(p.get("type")).lower() not in ("ss","vmess","vless","trojan","hysteria2","hysteria","tuic","http","socks5","anytls","snell","mieru","shadowtls","wireguard"):
+                    continue
+                try: p["port"]=int(p["port"])
+                except Exception: continue
+                if p.get("uuid") and not re.fullmatch(r"[0-9a-fA-F-]{36}", str(p["uuid"])): continue
+                if str(p.get("type")).lower()=="ss" and str(p.get("cipher","")).lower() not in ("aes-128-gcm","aes-256-gcm","chacha20-ietf-poly1305","2022-blake3-aes-128-gcm","2022-blake3-aes-256-gcm","2022-blake3-chacha20-poly1305","aes-128-cfb","aes-256-cfb","chacha20-ietf","xchacha20-ietf-poly1305","rc4-md5","none"): continue
                 key = (str(p.get("server", "")).lower(),
                        str(p.get("port", "")),
                        str(p.get("type", "")).lower())
@@ -288,11 +307,20 @@ def _mihomo_shard(args):
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     api = f"http://127.0.0.1:{ctrl}"
     try:
+        started=False
         for _ in range(50):
+            if proc.poll() is not None: break
             try:
-                requests.get(api + "/version", timeout=2); break
+                requests.get(api + "/version", timeout=2); started=True; break
             except Exception:
                 time.sleep(0.2)
+        if not started:
+            proc.terminate()
+            if len(items)>1:
+                mid=len(items)//2
+                print(f"shard{shard_idx}: mihomo start fail, bisect {len(items)}",flush=True)
+                return _mihomo_shard((shard_idx,items[:mid],binary))+_mihomo_shard((shard_idx,items[mid:],binary))
+            return []
         def delay(name):
             try:
                 r = requests.get(f"{api}/proxies/{name}/delay",
