@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 14:38 Asia/Shanghai | premium 1 backup 1 lifeline 0 retained 0 | candidates 23882 alive 1952
+# Updated: 2026-12-31 15:04 Asia/Shanghai | premium 1 backup 1 lifeline 0 retained 1 | candidates 23633 alive 1931
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -15,7 +15,11 @@ proxies:
   username: mrwdfNTD8M79LCukCieldrqZWqs=
   udp: true
   sni: twmoon1-cdn-route.couldflare-cdn.com
-- name: 🌍 全球备用01 | nodepulse-fast | vless | JP | 纯净84
+- name: 🌍 全球备用01 | proxifly-http | http | CO | 纯净82
+  type: http
+  server: 45.196.223.124
+  port: 999
+- name: 🌍 全球保留待测01 | nodepulse-fast | vless | 纯净84
   server: 129.153.71.28
   port: 28863
   udp: true
@@ -38,8 +42,10 @@ proxy-groups:
   - ⭐ 精选组
   - 🧰 备用组
   - 🆘 保命组
+  - 🕐 保留待测组
   - 🌍 全球精选01 | ssrsub | http | TW | 纯净94
-  - 🌍 全球备用01 | nodepulse-fast | vless | JP | 纯净84
+  - 🌍 全球备用01 | proxifly-http | http | CO | 纯净82
+  - 🌍 全球保留待测01 | nodepulse-fast | vless | 纯净84
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
@@ -53,9 +59,13 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies: &id002
-  - 🌍 全球备用01 | nodepulse-fast | vless | JP | 纯净84
+  - 🌍 全球备用01 | proxifly-http | http | CO | 纯净82
 - name: 🆘 保命组
   type: select
   proxies: *id002
+- name: 🕐 保留待测组
+  type: select
+  proxies:
+  - 🌍 全球保留待测01 | nodepulse-fast | vless | 纯净84
 rules:
 - MATCH,🌍 全球高纯净
