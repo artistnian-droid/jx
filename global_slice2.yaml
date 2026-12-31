@@ -1,12 +1,26 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 18:14 Asia/Shanghai | premium 1 backup 0 lifeline 0 retained 1 | candidates 23699 alive 1863
+# Updated: 2026-12-31 18:42 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 1 | candidates 23844 alive 1894
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球精选01 | ssrsub | http | TW | 纯净94
+- name: 🌍 全球备用01 | Butterfiy-all | vless | JP | 纯净84
+  type: vless
+  server: 45.77.241.190
+  port: 8441
+  uuid: 3011e40c-228f-4f2e-9dbf-5b256887e071
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev
+- name: 🌍 全球保留待测01 | ssrsub | http | 纯净94
   password: exaxgqkKkd0TAMrCxeonWg==
   port: 1443
   server: twmoon1-cdn-route.couldflare-cdn.com
@@ -15,20 +29,6 @@ proxies:
   username: mrwdfNTD8M79LCukCieldrqZWqs=
   udp: true
   sni: twmoon1-cdn-route.couldflare-cdn.com
-- name: 🌍 全球保留待测01 | Butterfiy-all | vless | 纯净82
-  type: vless
-  server: 37.120.222.70
-  port: 8082
-  uuid: 59c3c1c7-62d0-4707-9d67-5ff9c008591c
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: c6dbx99g6stb418qeo.t3jmlj0r152zji4htdkm9.workers.dev
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: c6dbx99g6stb418qeo.t3jmlj0r152zji4htdkm9.workers.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -38,12 +38,12 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球精选01 | ssrsub | http | TW | 纯净94
-  - 🌍 全球保留待测01 | Butterfiy-all | vless | 纯净82
+  - 🌍 全球备用01 | Butterfiy-all | vless | JP | 纯净84
+  - 🌍 全球保留待测01 | ssrsub | http | 纯净94
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球精选01 | ssrsub | http | TW | 纯净94
+  - 🌍 全球备用01 | Butterfiy-all | vless | JP | 纯净84
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -59,6 +59,6 @@ proxy-groups:
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | Butterfiy-all | vless | 纯净82
+  - 🌍 全球保留待测01 | ssrsub | http | 纯净94
 rules:
 - MATCH,🌍 全球高纯净
