@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 15:06 Asia/Shanghai | premium 8 backup 20 lifeline 0 retained 0 | cumulative merged slices
+# Updated: 2026-12-31 15:34 Asia/Shanghai | premium 8 backup 20 lifeline 0 retained 0 | cumulative merged slices
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -268,7 +268,22 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-- name: 🌍 全球备用18 | looomix | vless | DE | 纯净82
+- name: 🌍 全球备用18 | cheshi888-all | vless | JP | 纯净84
+  server: 89.22.224.146
+  port: 43788
+  udp: true
+  type: vless
+  uuid: 6fbd9bd1-ccd4-4e2f-a918-a0f871965763
+  tls: true
+  servername: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
+- name: 🌍 全球备用19 | looomix | vless | DE | 纯净82
   type: vless
   server: 8.6.112.0
   port: 443
@@ -282,7 +297,7 @@ proxies:
     path: /gkOut3g6sZDs9hSO
     headers:
       Host: worker3.tixid15058.workers.dev
-- name: 🌍 全球备用19 | OpenRay | vless | DE | 纯净82
+- name: 🌍 全球备用20 | OpenRay | vless | DE | 纯净82
   type: vless
   server: fans.liverpool.qzz.io
   port: 2053
@@ -294,22 +309,6 @@ proxies:
     path: /eyJqdW5rIjoiZXlpMnFWRURmWkp5ZCIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=?ed=2560
     headers:
       Host: fans.liverpool.qzz.io
-- name: 🌍 全球备用20 | nodepulse-fast | vless | DE | 纯净82
-  type: vless
-  server: 104.18.79.242
-  port: 443
-  uuid: bb2a729c-6185-4170-8769-6f5b9f64d5b8
-  tls: true
-  servername: cloud-sync-3d1512-gw.maziarkish.workers.dev
-  skip-cert-verify: false
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /11290579a72cdb4e?ed=2560
-    headers:
-      Host: cloud-sync-3d1512-gw.maziarkish.workers.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -342,9 +341,9 @@ proxy-groups:
   - 🌍 全球备用15 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用16 | looomix | vless | JP | 纯净84
   - 🌍 全球备用17 | nodepulse-fast | vless | JP | 纯净84
-  - 🌍 全球备用18 | looomix | vless | DE | 纯净82
-  - 🌍 全球备用19 | OpenRay | vless | DE | 纯净82
-  - 🌍 全球备用20 | nodepulse-fast | vless | DE | 纯净82
+  - 🌍 全球备用18 | cheshi888-all | vless | JP | 纯净84
+  - 🌍 全球备用19 | looomix | vless | DE | 纯净82
+  - 🌍 全球备用20 | OpenRay | vless | DE | 纯净82
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
@@ -382,8 +381,8 @@ proxy-groups:
   - 🌍 全球备用15 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用16 | looomix | vless | JP | 纯净84
   - 🌍 全球备用17 | nodepulse-fast | vless | JP | 纯净84
-  - 🌍 全球备用18 | looomix | vless | DE | 纯净82
-  - 🌍 全球备用19 | OpenRay | vless | DE | 纯净82
-  - 🌍 全球备用20 | nodepulse-fast | vless | DE | 纯净82
+  - 🌍 全球备用18 | cheshi888-all | vless | JP | 纯净84
+  - 🌍 全球备用19 | looomix | vless | DE | 纯净82
+  - 🌍 全球备用20 | OpenRay | vless | DE | 纯净82
 rules:
 - MATCH,🌍 全球高纯净
