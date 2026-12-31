@@ -1,12 +1,12 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 07:53 Asia/Shanghai | premium 1 backup 0 lifeline 0 retained 0 | candidates 22183 alive 1901
+# Updated: 2026-12-31 08:19 Asia/Shanghai | premium 1 backup 1 lifeline 0 retained 0 | candidates 22342 alive 1981
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
+- name: 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
   server: iikk.j7qe.47mb.a.rros.cc
   port: 9444
   udp: true
@@ -14,6 +14,18 @@ proxies:
   password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
+- name: 🌍 全球备用01 | OpenRay | vless | SG | 纯净82
+  type: vless
+  server: 109.120.155.155
+  port: 444
+  uuid: 99ab6748-3d57-4562-9451-843c15960b9b
+  tls: true
+  servername: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -22,11 +34,12 @@ proxy-groups:
   - ⭐ 精选组
   - 🧰 备用组
   - 🆘 保命组
-  - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
+  - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
+  - 🌍 全球备用01 | OpenRay | vless | SG | 纯净82
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
+  - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -35,9 +48,10 @@ proxy-groups:
   proxies: *id001
 - name: 🧰 备用组
   type: select
-  proxies: *id001
+  proxies: &id002
+  - 🌍 全球备用01 | OpenRay | vless | SG | 纯净82
 - name: 🆘 保命组
   type: select
-  proxies: *id001
+  proxies: *id002
 rules:
 - MATCH,🌍 全球高纯净
