@@ -1,20 +1,12 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 19:31 Asia/Shanghai | premium 1 backup 1 lifeline 0 retained 1 | candidates 23847 alive 1921
+# Updated: 2026-12-31 19:59 Asia/Shanghai | premium 1 backup 1 lifeline 0 retained 1 | candidates 23973 alive 1893
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球精选01 | ssrsub | http | US | 纯净93
-  port: 443
-  server: 12.202.180.10
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🌍 全球备用01 | ssrsub | http | US | 纯净86
+- name: 🌍 全球精选01 | ssrsub | http | US | 纯净90
   password: None
   port: 443
   server: 12.202.180.118
@@ -24,19 +16,26 @@ proxies:
   type: http
   udp: true
   username: ''
-- name: 🌍 全球保留待测01 | cheshi888-all | vless | 纯净96
-  server: 154.9.247.40
-  port: 443
-  udp: true
+- name: 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
   type: vless
-  uuid: 3963f2bd-4aea-4461-b8e5-d485c76de9ce
-  flow: xtls-rprx-vision
+  server: 142.91.101.39
+  port: 627
+  uuid: aff1ffd0-594c-44c9-9f79-4096fde005ea
   tls: true
-  reality-opts:
-    public-key: 5m097eI1NG5Dp1moupuIcsLaBKUJt9EQfk_nW0Qn51I
-    short-id: 67e88077ab331caa
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
+  servername: 9qohadlkywguh.hlf9x1796lkopyju2kplt9c9smz1vyuv0u8azzk.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chromefp=firefox
+    headers:
+      Host: 9qohadlkywguh.hlf9x1796lkopyju2kplt9c9smz1vyuv0u8azzk.workers.dev
+- name: 🌍 全球保留待测01 | ssrsub | http | 纯净93
+  port: 443
+  server: 12.202.180.10
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -46,13 +45,13 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球精选01 | ssrsub | http | US | 纯净93
-  - 🌍 全球备用01 | ssrsub | http | US | 纯净86
-  - 🌍 全球保留待测01 | cheshi888-all | vless | 纯净96
+  - 🌍 全球精选01 | ssrsub | http | US | 纯净90
+  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
+  - 🌍 全球保留待测01 | ssrsub | http | 纯净93
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球精选01 | ssrsub | http | US | 纯净93
+  - 🌍 全球精选01 | ssrsub | http | US | 纯净90
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -62,13 +61,13 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies: &id002
-  - 🌍 全球备用01 | ssrsub | http | US | 纯净86
+  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
 - name: 🆘 保命组
   type: select
   proxies: *id002
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | cheshi888-all | vless | 纯净96
+  - 🌍 全球保留待测01 | ssrsub | http | 纯净93
 rules:
 - MATCH,🌍 全球高纯净
