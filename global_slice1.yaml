@@ -1,12 +1,12 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 15:34 Asia/Shanghai | premium 1 backup 2 lifeline 0 retained 2 | candidates 23591 alive 1983
+# Updated: 2026-12-31 16:02 Asia/Shanghai | premium 1 backup 1 lifeline 0 retained 1 | candidates 23777 alive 1980
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球精选01 | ssrsub | http | CA | 纯净92
+- name: 🌍 全球精选01 | ssrsub | http | CA | 纯净91
   port: 443
   server: 206.223.183.16
   skip-cert-verify: true
@@ -14,7 +14,21 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🌍 全球备用01 | 0xRadikal-verified | vless | JP | 纯净84
+- name: 🌍 全球备用01 | looomix | vless | JP | 纯净84
+  type: vless
+  server: 178.105.133.160
+  port: 4443
+  uuid: 82b3631e-18ac-4d41-9737-5fb263228591
+  udp: true
+  tls: true
+  servername: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
+- name: 🌍 全球保留待测01 | 0xRadikal-verified | vless | 纯净84
   server: 107.191.53.86
   port: 4798
   type: vless
@@ -28,48 +42,6 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
-- name: 🌍 全球备用02 | looomix | vless | SG | 纯净84
-  type: vless
-  server: 178.105.133.160
-  port: 4443
-  uuid: 93a35a9c-103d-493b-8445-2fd9760810a3
-  udp: true
-  tls: true
-  servername: mw5qisav.wjwqvie0wb1eqhb8e83clqdoq3m5p9a4on.workers.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: mw5qisav.wjwqvie0wb1eqhb8e83clqdoq3m5p9a4on.workers.dev
-- name: 🌍 全球保留待测01 | Butterfiy-all | vless | 纯净84
-  type: vless
-  server: 203.137.165.164
-  port: 57554
-  uuid: 9c7501fb-4e23-44d8-9a9e-973807ae4f35
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-- name: 🌍 全球保留待测02 | Butterfiy-all | vless | 纯净82
-  type: vless
-  server: 104.21.19.28
-  port: 443
-  uuid: 3e2bbfcd-a54e-469b-8f48-94b56e5a70a6
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: msg-queue-149b8c-gw.monitor-hub-d73f45.workers.dev
-  network: ws
-  ws-opts:
-    path: /01b6fe8d1179dfdf?ed=2560
-    headers:
-      Host: msg-queue-149b8c-gw.monitor-hub-d73f45.workers.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -79,15 +51,13 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球精选01 | ssrsub | http | CA | 纯净92
-  - 🌍 全球备用01 | 0xRadikal-verified | vless | JP | 纯净84
-  - 🌍 全球备用02 | looomix | vless | SG | 纯净84
-  - 🌍 全球保留待测01 | Butterfiy-all | vless | 纯净84
-  - 🌍 全球保留待测02 | Butterfiy-all | vless | 纯净82
+  - 🌍 全球精选01 | ssrsub | http | CA | 纯净91
+  - 🌍 全球备用01 | looomix | vless | JP | 纯净84
+  - 🌍 全球保留待测01 | 0xRadikal-verified | vless | 纯净84
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球精选01 | ssrsub | http | CA | 纯净92
+  - 🌍 全球精选01 | ssrsub | http | CA | 纯净91
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -97,15 +67,13 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies: &id002
-  - 🌍 全球备用01 | 0xRadikal-verified | vless | JP | 纯净84
-  - 🌍 全球备用02 | looomix | vless | SG | 纯净84
+  - 🌍 全球备用01 | looomix | vless | JP | 纯净84
 - name: 🆘 保命组
   type: select
   proxies: *id002
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | Butterfiy-all | vless | 纯净84
-  - 🌍 全球保留待测02 | Butterfiy-all | vless | 纯净82
+  - 🌍 全球保留待测01 | 0xRadikal-verified | vless | 纯净84
 rules:
 - MATCH,🌍 全球高纯净
