@@ -1,12 +1,34 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 16:28 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 2 | candidates 23737 alive 1984
+# Updated: 2026-12-31 17:22 Asia/Shanghai | premium 1 backup 1 lifeline 0 retained 1 | candidates 23690 alive 1973
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球备用01 | 0xRadikal-verified | vless | JP | 纯净84
+- name: 🌍 全球精选01 | ssrsub | http | CA | 纯净96
+  port: 443
+  server: 206.223.183.16
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🌍 全球备用01 | looomix | vless | SG | 纯净84
+  type: vless
+  server: 178.105.133.160
+  port: 4443
+  uuid: 8ca2a846-d47a-4a06-b25a-a2431cede451
+  udp: true
+  tls: true
+  servername: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
+- name: 🌍 全球保留待测01 | 0xRadikal-verified | vless | 纯净84
   server: 154.31.112.237
   port: 26418
   type: vless
@@ -20,28 +42,6 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev
-- name: 🌍 全球保留待测01 | ssrsub | http | 纯净91
-  port: 443
-  server: 206.223.183.16
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🌍 全球保留待测02 | looomix | vless | 纯净84
-  type: vless
-  server: 178.105.133.160
-  port: 4443
-  uuid: 82b3631e-18ac-4d41-9737-5fb263228591
-  udp: true
-  tls: true
-  servername: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -51,13 +51,13 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球备用01 | 0xRadikal-verified | vless | JP | 纯净84
-  - 🌍 全球保留待测01 | ssrsub | http | 纯净91
-  - 🌍 全球保留待测02 | looomix | vless | 纯净84
+  - 🌍 全球精选01 | ssrsub | http | CA | 纯净96
+  - 🌍 全球备用01 | looomix | vless | SG | 纯净84
+  - 🌍 全球保留待测01 | 0xRadikal-verified | vless | 纯净84
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球备用01 | 0xRadikal-verified | vless | JP | 纯净84
+  - 🌍 全球精选01 | ssrsub | http | CA | 纯净96
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -66,14 +66,14 @@ proxy-groups:
   proxies: *id001
 - name: 🧰 备用组
   type: select
-  proxies: *id001
+  proxies: &id002
+  - 🌍 全球备用01 | looomix | vless | SG | 纯净84
 - name: 🆘 保命组
   type: select
-  proxies: *id001
+  proxies: *id002
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | ssrsub | http | 纯净91
-  - 🌍 全球保留待测02 | looomix | vless | 纯净84
+  - 🌍 全球保留待测01 | 0xRadikal-verified | vless | 纯净84
 rules:
 - MATCH,🌍 全球高纯净
