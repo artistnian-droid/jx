@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 12:22 Asia/Shanghai | premium 2 backup 2 lifeline 0 retained 2 | candidates 23023 alive 1960
+# Updated: 2026-12-31 12:48 Asia/Shanghai | premium 1 backup 3 lifeline 0 retained 1 | candidates 22933 alive 1978
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -14,14 +14,7 @@ proxies:
   password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
-- name: 🌍 全球精选02 | peasoft | http | TW | 纯净94
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 1443
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+- name: 🌍 全球备用01 | passionsu-su | http | MK | 纯净85
   port: 7149
   server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
   tls: true
@@ -41,32 +34,28 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
-- name: 🌍 全球保留待测01 | OpenRay | vless | 纯净84
+- name: 🌍 全球备用03 | looomix | vless | DE | 纯净82
   type: vless
-  server: 45.77.241.190
-  port: 8441
-  uuid: 54f89a61-2837-48c7-95ea-24b7c24b4b03
-  tls: true
-  servername: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
-- name: 🌍 全球保留待测02 | 735754647 | vless | 纯净82
-  type: vless
-  server: 104.24.30.89
+  server: 188.114.98.0
   port: 443
-  uuid: aebe5a70-0ca3-46ce-8208-8b5bab1346ce
+  uuid: bb2a729c-6185-4170-8769-6f5b9f64d5b8
   udp: true
   tls: true
-  servername: rAyAn-007.nAsTaRaN.DpDnS.OrG
-  client-fingerprint: chrome
+  servername: cloud-sync-3d1512-gw.maziarkish.workers.dev
+  alpn:
+  - http/1.1
   network: ws
   ws-opts:
-    path: /fp=chrome
+    path: /11290579a72cdb4e?ed=2560
     headers:
-      Host: rAyAn-007.nAsTaRaN.DpDnS.OrG
+      Host: cloud-sync-3d1512-gw.maziarkish.workers.dev
+- name: 🌍 全球保留待测01 | peasoft | http | 纯净94
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -77,16 +66,14 @@ proxy-groups:
   - 🆘 保命组
   - 🕐 保留待测组
   - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
-  - 🌍 全球精选02 | peasoft | http | TW | 纯净94
-  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+  - 🌍 全球备用01 | passionsu-su | http | MK | 纯净85
   - 🌍 全球备用02 | chenbaomei0532 | vless | JP | 纯净84
-  - 🌍 全球保留待测01 | OpenRay | vless | 纯净84
-  - 🌍 全球保留待测02 | 735754647 | vless | 纯净82
+  - 🌍 全球备用03 | looomix | vless | DE | 纯净82
+  - 🌍 全球保留待测01 | peasoft | http | 纯净94
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
   - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
-  - 🌍 全球精选02 | peasoft | http | TW | 纯净94
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -96,15 +83,15 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies: &id002
-  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+  - 🌍 全球备用01 | passionsu-su | http | MK | 纯净85
   - 🌍 全球备用02 | chenbaomei0532 | vless | JP | 纯净84
+  - 🌍 全球备用03 | looomix | vless | DE | 纯净82
 - name: 🆘 保命组
   type: select
   proxies: *id002
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | OpenRay | vless | 纯净84
-  - 🌍 全球保留待测02 | 735754647 | vless | 纯净82
+  - 🌍 全球保留待测01 | peasoft | http | 纯净94
 rules:
 - MATCH,🌍 全球高纯净
