@@ -1,12 +1,30 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 09:38 Asia/Shanghai | premium 0 backup 2 lifeline 0 retained 2 | candidates 22670 alive 2088
+# Updated: 2026-12-31 10:06 Asia/Shanghai | premium 1 backup 1 lifeline 0 retained 2 | candidates 22639 alive 2049
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球备用01 | OpenRay | vless | DE | 纯净84
+- name: 🌍 全球精选01 | proxifly-http | http | PE | 纯净92
+  type: http
+  server: 45.5.57.121
+  port: 3128
+- name: 🌍 全球备用01 | 735754647 | vless | DE | 纯净82
+  type: vless
+  server: 104.17.225.199
+  port: 443
+  uuid: e56059f1-5a1a-4d0a-a2d0-58ecb4eb2f3f
+  udp: true
+  tls: true
+  servername: ezaccess-project-f62c30.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoiZWlPODVjTnhnaSIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0
+    headers:
+      Host: ezaccess-project-f62c30.pages.dev
+- name: 🌍 全球保留待测01 | OpenRay | vless | 纯净84
   type: vless
   server: 172.66.44.124
   port: 8443
@@ -18,7 +36,7 @@ proxies:
     path: /9BozNyvQ8VdRvsYX?ed=2560
     headers:
       Host: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
-- name: 🌍 全球备用02 | nodepulse-fast | vless | DE | 纯净82
+- name: 🌍 全球保留待测02 | nodepulse-fast | vless | 纯净82
   type: vless
   server: 104.18.79.242
   port: 443
@@ -34,28 +52,6 @@ proxies:
     path: /11290579a72cdb4e?ed=2560
     headers:
       Host: cloud-sync-3d1512-gw.maziarkish.workers.dev
-- name: 🌍 全球保留待测01 | passionsu-su | http | 纯净88
-  port: 9443
-  server: 23.161.192.97
-  skip-cert-verify: true
-  tls: true
-  type: http
-- name: 🌍 全球保留待测02 | anaer | vless | 纯净80
-  type: vless
-  network: ws
-  server: 104.24.242.168
-  port: 443
-  uuid: 7cfed3f6-64a9-4047-b361-e8f46a3e0480
-  servername: cf.volvo.de5.net
-  tls: true
-  udp: true
-  client-fingerprint: chrome
-  xudp: true
-  ws-opts:
-    headers:
-      Host: cf.volvo.de5.net
-      User-Agent: Mozilla/5.0 (Linux; Android 7.0; BLL-L22 Build/HUAWEIBLL-L22) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/55.0.2883.91 Mobile Safari/537.36
-    path: /?ed=2048
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -65,15 +61,14 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球备用01 | OpenRay | vless | DE | 纯净84
-  - 🌍 全球备用02 | nodepulse-fast | vless | DE | 纯净82
-  - 🌍 全球保留待测01 | passionsu-su | http | 纯净88
-  - 🌍 全球保留待测02 | anaer | vless | 纯净80
+  - 🌍 全球精选01 | proxifly-http | http | PE | 纯净92
+  - 🌍 全球备用01 | 735754647 | vless | DE | 纯净82
+  - 🌍 全球保留待测01 | OpenRay | vless | 纯净84
+  - 🌍 全球保留待测02 | nodepulse-fast | vless | 纯净82
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球备用01 | OpenRay | vless | DE | 纯净84
-  - 🌍 全球备用02 | nodepulse-fast | vless | DE | 纯净82
+  - 🌍 全球精选01 | proxifly-http | http | PE | 纯净92
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -82,14 +77,15 @@ proxy-groups:
   proxies: *id001
 - name: 🧰 备用组
   type: select
-  proxies: *id001
+  proxies: &id002
+  - 🌍 全球备用01 | 735754647 | vless | DE | 纯净82
 - name: 🆘 保命组
   type: select
-  proxies: *id001
+  proxies: *id002
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | passionsu-su | http | 纯净88
-  - 🌍 全球保留待测02 | anaer | vless | 纯净80
+  - 🌍 全球保留待测01 | OpenRay | vless | 纯净84
+  - 🌍 全球保留待测02 | nodepulse-fast | vless | 纯净82
 rules:
 - MATCH,🌍 全球高纯净
