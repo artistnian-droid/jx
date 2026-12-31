@@ -1,13 +1,19 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 11:54 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 1 | candidates 22703 alive 2015
+# Updated: 2026-12-31 12:20 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 1 | candidates 22705 alive 2008
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
+- name: 🌍 全球备用01 | passionsu-su | http | CA | 纯净86
+  port: 443
+  server: 206.223.183.16
+  skip-cert-verify: true
+  tls: true
+  type: http
 - type: vless
-  name: 🌍 全球备用01 | hongkongclash | vless | US | 纯净80
+  name: 🌍 全球保留待测01 | hongkongclash | vless | 纯净80
   server: 104.21.70.21
   port: 8080
   uuid: a8b1d666-d3ba-4b17-90c4-ba7514c74f78
@@ -21,12 +27,6 @@ proxies:
     path: /xiron
     headers:
       Host: xstack.mahanfixe.workers.dev
-- name: 🌍 全球保留待测01 | passionsu-su | http | 纯净91
-  port: 443
-  server: 206.223.183.16
-  skip-cert-verify: true
-  tls: true
-  type: http
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -36,12 +36,12 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球备用01 | hongkongclash | vless | US | 纯净80
-  - 🌍 全球保留待测01 | passionsu-su | http | 纯净91
+  - 🌍 全球备用01 | passionsu-su | http | CA | 纯净86
+  - 🌍 全球保留待测01 | hongkongclash | vless | 纯净80
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球备用01 | hongkongclash | vless | US | 纯净80
+  - 🌍 全球备用01 | passionsu-su | http | CA | 纯净86
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -57,6 +57,6 @@ proxy-groups:
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | passionsu-su | http | 纯净91
+  - 🌍 全球保留待测01 | hongkongclash | vless | 纯净80
 rules:
 - MATCH,🌍 全球高纯净
