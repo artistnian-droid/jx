@@ -1,12 +1,24 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 11:53 Asia/Shanghai | premium 1 backup 2 lifeline 0 retained 2 | candidates 22703 alive 1996
+# Updated: 2026-12-31 12:21 Asia/Shanghai | premium 0 backup 2 lifeline 0 retained 2 | candidates 22705 alive 1985
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球精选01 | ssrsub | http | US | 纯净94
+- name: 🌍 全球备用01 | OpenRay | vless | JP | 纯净82
+  type: vless
+  server: 185.125.103.62
+  port: 8082
+  uuid: 72af1965-ec91-4376-82b1-75be51885506
+  tls: true
+  servername: mw5qisav.wjwqvie0wb1eqhb8e83clqdoq3m5p9a4on.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: mw5qisav.wjwqvie0wb1eqhb8e83clqdoq3m5p9a4on.workers.dev
+- name: 🌍 全球备用02 | ssrsub | http | US | 纯净81
   port: 443
   server: 12.202.180.10
   skip-cert-verify: true
@@ -14,7 +26,7 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🌍 全球备用01 | ssrsub | http | US | 纯净88
+- name: 🌍 全球保留待测01 | ssrsub | http | 纯净88
   password: None
   port: 443
   server: 12.202.180.118
@@ -24,36 +36,11 @@ proxies:
   type: http
   udp: true
   username: ''
-- name: 🌍 全球备用02 | Ruk1ng001 | http | MK | 纯净85
+- name: 🌍 全球保留待测02 | Ruk1ng001 | http | 纯净85
   port: 7173
   server: 06h5j1dp1r0fut5csato7vtsfa1i21qvepb58bbuomp1pb8thdkdpmkjuo.by-us-fmt-5-edge-4.bringyour.com
   tls: true
   type: http
-- name: 🌍 全球保留待测01 | OpenRay | vless | 纯净82
-  type: vless
-  server: 142.91.101.39
-  port: 627
-  uuid: 8199228b-e84b-42a2-9268-e400391e483a
-  tls: true
-  servername: 9qohadlkywguh.hlf9x1796lkopyju2kplt9c9smz1vyuv0u8azzk.workers.dev
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristifp=chrome
-    headers:
-      Host: 9qohadlkywguh.hlf9x1796lkopyju2kplt9c9smz1vyuv0u8azzk.workers.dev
-- name: 🌍 全球保留待测02 | looomix | vless | 纯净80
-  type: vless
-  server: 89.127.218.61
-  port: 443
-  uuid: f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb
-  udp: true
-  tls: true
-  servername: k0bqq.vgqb.an1.a6.edui.bbroot.com
-  network: ws
-  ws-opts:
-    path: /pg/li8571-f86256e9bb5299f2
-    headers:
-      Host: k0bqq.vgqb.an1.a6.edui.bbroot.com
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -63,15 +50,15 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球精选01 | ssrsub | http | US | 纯净94
-  - 🌍 全球备用01 | ssrsub | http | US | 纯净88
-  - 🌍 全球备用02 | Ruk1ng001 | http | MK | 纯净85
-  - 🌍 全球保留待测01 | OpenRay | vless | 纯净82
-  - 🌍 全球保留待测02 | looomix | vless | 纯净80
+  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净82
+  - 🌍 全球备用02 | ssrsub | http | US | 纯净81
+  - 🌍 全球保留待测01 | ssrsub | http | 纯净88
+  - 🌍 全球保留待测02 | Ruk1ng001 | http | 纯净85
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球精选01 | ssrsub | http | US | 纯净94
+  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净82
+  - 🌍 全球备用02 | ssrsub | http | US | 纯净81
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -80,16 +67,14 @@ proxy-groups:
   proxies: *id001
 - name: 🧰 备用组
   type: select
-  proxies: &id002
-  - 🌍 全球备用01 | ssrsub | http | US | 纯净88
-  - 🌍 全球备用02 | Ruk1ng001 | http | MK | 纯净85
+  proxies: *id001
 - name: 🆘 保命组
   type: select
-  proxies: *id002
+  proxies: *id001
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | OpenRay | vless | 纯净82
-  - 🌍 全球保留待测02 | looomix | vless | 纯净80
+  - 🌍 全球保留待测01 | ssrsub | http | 纯净88
+  - 🌍 全球保留待测02 | Ruk1ng001 | http | 纯净85
 rules:
 - MATCH,🌍 全球高纯净
