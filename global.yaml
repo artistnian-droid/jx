@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 18:17 Asia/Shanghai | premium 8 backup 20 lifeline 0 retained 0 | cumulative merged slices
+# Updated: 2026-12-31 18:44 Asia/Shanghai | premium 9 backup 20 lifeline 0 retained 0 | cumulative merged slices
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -45,14 +45,21 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
-- name: 🌍 全球精选06 | Ruk1ng001 | http | TW | 纯净94
+- name: 🌍 全球精选06 | ProxyRift-light | ss | KR | 纯净95
+  type: ss
+  server: 107.174.178.50
+  port: 10093
+  cipher: aes-128-gcm
+  password: zbks5bFgbYeSpZyEQ6QY0Xiw
+  udp: true
+- name: 🌍 全球精选07 | Ruk1ng001 | http | TW | 纯净94
   password: exaxgqkKkd0TAMrCxeonWg==
   port: 1443
   server: twmoon1-cdn-route.couldflare-cdn.com
   tls: true
   type: http
   username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: 🌍 全球精选07 | ssrsub | http | US | 纯净94
+- name: 🌍 全球精选08 | ssrsub | http | US | 纯净94
   port: 443
   server: 12.202.180.10
   skip-cert-verify: true
@@ -60,7 +67,7 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🌍 全球精选08 | proxifly-http | http | PE | 纯净92
+- name: 🌍 全球精选09 | proxifly-http | http | PE | 纯净92
   type: http
   server: 45.5.57.121
   port: 3128
@@ -321,9 +328,10 @@ proxy-groups:
   - 🌍 全球精选03 | Ruk1ng001 | http | MK | 纯净97
   - 🌍 全球精选04 | meroseem-residential | trojan | TW | 纯净96
   - 🌍 全球精选05 | 0xRadikal-verified | vless | TW | 纯净96
-  - 🌍 全球精选06 | Ruk1ng001 | http | TW | 纯净94
-  - 🌍 全球精选07 | ssrsub | http | US | 纯净94
-  - 🌍 全球精选08 | proxifly-http | http | PE | 纯净92
+  - 🌍 全球精选06 | ProxyRift-light | ss | KR | 纯净95
+  - 🌍 全球精选07 | Ruk1ng001 | http | TW | 纯净94
+  - 🌍 全球精选08 | ssrsub | http | US | 纯净94
+  - 🌍 全球精选09 | proxifly-http | http | PE | 纯净92
   - 🌍 全球备用01 | ssrsub | http | US | 纯净89
   - 🌍 全球备用02 | passionsu-su | http | US | 纯净88
   - 🌍 全球备用03 | OpenRay | vless | JP | 纯净84
@@ -352,9 +360,10 @@ proxy-groups:
   - 🌍 全球精选03 | Ruk1ng001 | http | MK | 纯净97
   - 🌍 全球精选04 | meroseem-residential | trojan | TW | 纯净96
   - 🌍 全球精选05 | 0xRadikal-verified | vless | TW | 纯净96
-  - 🌍 全球精选06 | Ruk1ng001 | http | TW | 纯净94
-  - 🌍 全球精选07 | ssrsub | http | US | 纯净94
-  - 🌍 全球精选08 | proxifly-http | http | PE | 纯净92
+  - 🌍 全球精选06 | ProxyRift-light | ss | KR | 纯净95
+  - 🌍 全球精选07 | Ruk1ng001 | http | TW | 纯净94
+  - 🌍 全球精选08 | ssrsub | http | US | 纯净94
+  - 🌍 全球精选09 | proxifly-http | http | PE | 纯净92
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
