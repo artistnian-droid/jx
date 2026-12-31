@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 10:04 Asia/Shanghai | premium 1 backup 3 lifeline 0 retained 0 | candidates 22639 alive 1985
+# Updated: 2026-12-31 10:34 Asia/Shanghai | premium 1 backup 2 lifeline 0 retained 3 | candidates 22635 alive 1975
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -14,12 +14,40 @@ proxies:
   password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
-- name: 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净84
+- name: 🌍 全球备用01 | 735754647 | vless | DE | 纯净82
+  type: vless
+  server: 172.66.47.56
+  port: 443
+  uuid: 3dc83518-4002-485e-a066-d3bbcaaa2b2e
+  udp: true
+  tls: true
+  servername: k9-85j.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: k9-85j.pages.dev
+- name: 🌍 全球备用02 | 735754647 | vless | US | 纯净80
+  type: vless
+  server: saas.sin.fan
+  port: 443
+  uuid: 649781be-b5c8-431d-ba29-b535542d102c
+  udp: true
+  tls: true
+  servername: 8a4cf836.ys1.ccwu.cc
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 8a4cf836.ys1.ccwu.cc
+- name: 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净84
   port: 7149
   server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
   tls: true
   type: http
-- name: 🌍 全球备用02 | OpenRay | vless | DE | 纯净82
+- name: 🌍 全球保留待测02 | OpenRay | vless | 纯净82
   type: vless
   server: 172.67.235.78
   port: 443
@@ -31,7 +59,7 @@ proxies:
     path: /1e0b190b5bbf9d36
     headers:
       Host: web-flow-263808-gw.poryya22o.workers.dev
-- name: 🌍 全球备用03 | OpenRay | vless | DE | 纯净82
+- name: 🌍 全球保留待测03 | OpenRay | vless | 纯净82
   type: vless
   server: 172.66.157.141
   port: 2083
@@ -51,10 +79,13 @@ proxy-groups:
   - ⭐ 精选组
   - 🧰 备用组
   - 🆘 保命组
+  - 🕐 保留待测组
   - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
-  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净84
-  - 🌍 全球备用02 | OpenRay | vless | DE | 纯净82
-  - 🌍 全球备用03 | OpenRay | vless | DE | 纯净82
+  - 🌍 全球备用01 | 735754647 | vless | DE | 纯净82
+  - 🌍 全球备用02 | 735754647 | vless | US | 纯净80
+  - 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净84
+  - 🌍 全球保留待测02 | OpenRay | vless | 纯净82
+  - 🌍 全球保留待测03 | OpenRay | vless | 纯净82
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
@@ -68,11 +99,16 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies: &id002
-  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净84
-  - 🌍 全球备用02 | OpenRay | vless | DE | 纯净82
-  - 🌍 全球备用03 | OpenRay | vless | DE | 纯净82
+  - 🌍 全球备用01 | 735754647 | vless | DE | 纯净82
+  - 🌍 全球备用02 | 735754647 | vless | US | 纯净80
 - name: 🆘 保命组
   type: select
   proxies: *id002
+- name: 🕐 保留待测组
+  type: select
+  proxies:
+  - 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净84
+  - 🌍 全球保留待测02 | OpenRay | vless | 纯净82
+  - 🌍 全球保留待测03 | OpenRay | vless | 纯净82
 rules:
 - MATCH,🌍 全球高纯净
