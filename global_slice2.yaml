@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 08:19 Asia/Shanghai | premium 1 backup 1 lifeline 0 retained 0 | candidates 22342 alive 1981
+# Updated: 2026-12-31 08:45 Asia/Shanghai | premium 2 backup 1 lifeline 0 retained 1 | candidates 22303 alive 2003
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -14,7 +14,26 @@ proxies:
   password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
-- name: 🌍 全球备用01 | OpenRay | vless | SG | 纯净82
+- name: 🌍 全球精选02 | peasoft | http | TW | 纯净94
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+- name: 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
+  type: vless
+  server: 45.77.241.190
+  port: 8441
+  uuid: 7109bbc9-3145-472f-9a9f-753b5e0b1e86
+  tls: true
+  servername: kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev
+- name: 🌍 全球保留待测01 | OpenRay | vless | 纯净82
   type: vless
   server: 109.120.155.155
   port: 444
@@ -34,12 +53,16 @@ proxy-groups:
   - ⭐ 精选组
   - 🧰 备用组
   - 🆘 保命组
+  - 🕐 保留待测组
   - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
-  - 🌍 全球备用01 | OpenRay | vless | SG | 纯净82
+  - 🌍 全球精选02 | peasoft | http | TW | 纯净94
+  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
+  - 🌍 全球保留待测01 | OpenRay | vless | 纯净82
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
   - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
+  - 🌍 全球精选02 | peasoft | http | TW | 纯净94
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -49,9 +72,13 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies: &id002
-  - 🌍 全球备用01 | OpenRay | vless | SG | 纯净82
+  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
 - name: 🆘 保命组
   type: select
   proxies: *id002
+- name: 🕐 保留待测组
+  type: select
+  proxies:
+  - 🌍 全球保留待测01 | OpenRay | vless | 纯净82
 rules:
 - MATCH,🌍 全球高纯净
