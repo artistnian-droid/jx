@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 08:45 Asia/Shanghai | premium 2 backup 1 lifeline 0 retained 1 | candidates 22303 alive 2003
+# Updated: 2026-12-31 09:12 Asia/Shanghai | premium 2 backup 3 lifeline 0 retained 1 | candidates 22491 alive 2015
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -21,7 +21,36 @@ proxies:
   tls: true
   type: http
   username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+  port: 7149
+  server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
+  tls: true
+  type: http
+- name: 🌍 全球备用02 | OpenRay | vless | JP | 纯净84
+  type: vless
+  server: 79.137.199.52
+  port: 21
+  uuid: 763e2ddd-c830-4f4f-801c-f6f2c3418d4f
+  tls: true
+  servername: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
+- name: 🌍 全球备用03 | OpenRay | vless | US | 纯净80
+  type: vless
+  server: xstack.mahanfixe.workers.dev
+  port: 443
+  uuid: a8b1d666-d3ba-4b17-90c4-ba7514c74f78
+  tls: true
+  servername: xstack.mahanfixe.workers.dev
+  network: ws
+  ws-opts:
+    path: /xiron
+    headers:
+      Host: xstack.mahanfixe.workers.dev
+- name: 🌍 全球保留待测01 | OpenRay | vless | 纯净84
   type: vless
   server: 45.77.241.190
   port: 8441
@@ -33,18 +62,6 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev
-- name: 🌍 全球保留待测01 | OpenRay | vless | 纯净82
-  type: vless
-  server: 109.120.155.155
-  port: 444
-  uuid: 99ab6748-3d57-4562-9451-843c15960b9b
-  tls: true
-  servername: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -56,8 +73,10 @@ proxy-groups:
   - 🕐 保留待测组
   - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
   - 🌍 全球精选02 | peasoft | http | TW | 纯净94
-  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球保留待测01 | OpenRay | vless | 纯净82
+  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+  - 🌍 全球备用02 | OpenRay | vless | JP | 纯净84
+  - 🌍 全球备用03 | OpenRay | vless | US | 纯净80
+  - 🌍 全球保留待测01 | OpenRay | vless | 纯净84
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
@@ -72,13 +91,15 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies: &id002
-  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
+  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+  - 🌍 全球备用02 | OpenRay | vless | JP | 纯净84
+  - 🌍 全球备用03 | OpenRay | vless | US | 纯净80
 - name: 🆘 保命组
   type: select
   proxies: *id002
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | OpenRay | vless | 纯净82
+  - 🌍 全球保留待测01 | OpenRay | vless | 纯净84
 rules:
 - MATCH,🌍 全球高纯净
