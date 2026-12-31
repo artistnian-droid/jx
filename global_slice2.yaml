@@ -1,12 +1,19 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 13:14 Asia/Shanghai | premium 2 backup 0 lifeline 0 retained 3 | candidates 22947 alive 1954
+# Updated: 2026-12-31 13:43 Asia/Shanghai | premium 1 backup 0 lifeline 0 retained 1 | candidates 22947 alive 1971
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
+- name: 🌍 全球精选01 | passionsu-su | http | TW | 纯净94
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+- name: 🌍 全球保留待测01 | cheshi888-residential | trojan | 纯净96
   server: iikk.j7qe.47mb.a.rros.cc
   port: 9444
   udp: true
@@ -14,48 +21,6 @@ proxies:
   password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
-- name: 🌍 全球精选02 | peasoft | http | TW | 纯净94
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 1443
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: 🌍 全球保留待测01 | passionsu-su | http | 纯净85
-  port: 7149
-  server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
-  tls: true
-  type: http
-- name: 🌍 全球保留待测02 | chenbaomei0532 | vless | 纯净84
-  server: 109.120.155.155
-  port: 444
-  udp: true
-  type: vless
-  uuid: 99ab6748-3d57-4562-9451-843c15960b9b
-  tls: true
-  servername: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
-- name: 🌍 全球保留待测03 | looomix | vless | 纯净82
-  type: vless
-  server: 188.114.98.0
-  port: 443
-  uuid: bb2a729c-6185-4170-8769-6f5b9f64d5b8
-  udp: true
-  tls: true
-  servername: cloud-sync-3d1512-gw.maziarkish.workers.dev
-  alpn:
-  - http/1.1
-  network: ws
-  ws-opts:
-    path: /11290579a72cdb4e?ed=2560
-    headers:
-      Host: cloud-sync-3d1512-gw.maziarkish.workers.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -65,16 +30,12 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
-  - 🌍 全球精选02 | peasoft | http | TW | 纯净94
-  - 🌍 全球保留待测01 | passionsu-su | http | 纯净85
-  - 🌍 全球保留待测02 | chenbaomei0532 | vless | 纯净84
-  - 🌍 全球保留待测03 | looomix | vless | 纯净82
+  - 🌍 全球精选01 | passionsu-su | http | TW | 纯净94
+  - 🌍 全球保留待测01 | cheshi888-residential | trojan | 纯净96
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
-  - 🌍 全球精选02 | peasoft | http | TW | 纯净94
+  - 🌍 全球精选01 | passionsu-su | http | TW | 纯净94
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -90,8 +51,6 @@ proxy-groups:
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | passionsu-su | http | 纯净85
-  - 🌍 全球保留待测02 | chenbaomei0532 | vless | 纯净84
-  - 🌍 全球保留待测03 | looomix | vless | 纯净82
+  - 🌍 全球保留待测01 | cheshi888-residential | trojan | 纯净96
 rules:
 - MATCH,🌍 全球高纯净
