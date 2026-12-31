@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 14:39 Asia/Shanghai | premium 0 backup 2 lifeline 0 retained 1 | candidates 23882 alive 1991
+# Updated: 2026-12-31 15:05 Asia/Shanghai | premium 0 backup 3 lifeline 0 retained 1 | candidates 23633 alive 1998
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -20,7 +20,33 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-- name: 🌍 全球备用02 | looomix | vless | JP | 纯净84
+- name: 🌍 全球备用02 | OpenRay | vless | JP | 纯净84
+  type: vless
+  server: 203.137.165.164
+  port: 57554
+  uuid: fb4c1c39-2204-43bb-853c-f8579a77feb4
+  tls: true
+  servername: mw5qisav.wjwqvie0wb1eqhb8e83clqdoq3m5p9a4on.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: mw5qisav.wjwqvie0wb1eqhb8e83clqdoq3m5p9a4on.workers.dev
+- name: 🌍 全球备用03 | Butterfiy-all | vless | DE | 纯净82
+  type: vless
+  server: 104.21.19.28
+  port: 443
+  uuid: 3e2bbfcd-a54e-469b-8f48-94b56e5a70a6
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: msg-queue-149b8c-gw.monitor-hub-d73f45.workers.dev
+  network: ws
+  ws-opts:
+    path: /01b6fe8d1179dfdf?ed=2560
+    headers:
+      Host: msg-queue-149b8c-gw.monitor-hub-d73f45.workers.dev
+- name: 🌍 全球保留待测01 | looomix | vless | 纯净84
   type: vless
   server: 178.105.133.160
   port: 4443
@@ -34,18 +60,6 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: 2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev
-- name: 🌍 全球保留待测01 | OpenRay | vless | 纯净84
-  type: vless
-  server: 154.31.112.237
-  port: 26418
-  uuid: d2535b77-609e-4482-a163-17b915d17150
-  tls: true
-  servername: ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristifp=chrome
-    headers:
-      Host: ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -56,13 +70,15 @@ proxy-groups:
   - 🆘 保命组
   - 🕐 保留待测组
   - 🌍 全球备用01 | Butterfiy-all | vless | JP | 纯净84
-  - 🌍 全球备用02 | looomix | vless | JP | 纯净84
-  - 🌍 全球保留待测01 | OpenRay | vless | 纯净84
+  - 🌍 全球备用02 | OpenRay | vless | JP | 纯净84
+  - 🌍 全球备用03 | Butterfiy-all | vless | DE | 纯净82
+  - 🌍 全球保留待测01 | looomix | vless | 纯净84
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
   - 🌍 全球备用01 | Butterfiy-all | vless | JP | 纯净84
-  - 🌍 全球备用02 | looomix | vless | JP | 纯净84
+  - 🌍 全球备用02 | OpenRay | vless | JP | 纯净84
+  - 🌍 全球备用03 | Butterfiy-all | vless | DE | 纯净82
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -78,6 +94,6 @@ proxy-groups:
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | OpenRay | vless | 纯净84
+  - 🌍 全球保留待测01 | looomix | vless | 纯净84
 rules:
 - MATCH,🌍 全球高纯净
