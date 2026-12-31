@@ -1,43 +1,12 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 18:14 Asia/Shanghai | premium 1 backup 2 lifeline 0 retained 2 | candidates 23699 alive 1906
+# Updated: 2026-12-31 18:43 Asia/Shanghai | premium 1 backup 0 lifeline 0 retained 3 | candidates 23844 alive 1914
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球精选01 | ssrsub | http | US | 纯净93
-  port: 443
-  server: 12.202.180.10
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🌍 全球备用01 | ssrsub | http | US | 纯净89
-  password: None
-  port: 443
-  server: 12.202.180.118
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  type: http
-  udp: true
-  username: ''
-- name: 🌍 全球备用02 | 0xRadikal-verified | vless | SG | 纯净82
-  server: 84.22.150.39
-  port: 7443
-  type: vless
-  uuid: 5cc814de-2bbb-4409-ad8c-ee841ca7bad1
-  udp: true
-  tls: true
-  servername: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
-- name: 🌍 全球保留待测01 | cheshi888-all | vless | 纯净96
+- name: 🌍 全球精选01 | cheshi888-all | vless | TW | 纯净96
   server: 154.9.247.40
   port: 443
   udp: true
@@ -50,18 +19,37 @@ proxies:
     short-id: 67e88077ab331caa
   servername: www.cloudflare.com
   client-fingerprint: firefox
-- name: 🌍 全球保留待测02 | OpenRay | vless | 纯净84
-  type: vless
-  server: 142.91.101.39
-  port: 627
-  uuid: 7ceadcf6-4376-4a2e-8e3b-bf57512bd9f8
+- name: 🌍 全球保留待测01 | ssrsub | http | 纯净93
+  port: 443
+  server: 12.202.180.10
+  skip-cert-verify: true
+  sub_tag: R002-260618
   tls: true
-  servername: jr61rsc8fog5f.l6yr5b4ialxnf2ll2zcsgmlqf3u.workers.dev
+  type: http
+  udp: true
+- name: 🌍 全球保留待测02 | ssrsub | http | 纯净89
+  password: None
+  port: 443
+  server: 12.202.180.118
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- name: 🌍 全球保留待测03 | 0xRadikal-verified | vless | 纯净82
+  server: 84.22.150.39
+  port: 7443
+  type: vless
+  uuid: 5cc814de-2bbb-4409-ad8c-ee841ca7bad1
+  udp: true
+  tls: true
+  servername: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
   network: ws
   ws-opts:
     path: /@Marisa_kristi
     headers:
-      Host: jr61rsc8fog5f.l6yr5b4ialxnf2ll2zcsgmlqf3u.workers.dev
+      Host: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -71,15 +59,14 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球精选01 | ssrsub | http | US | 纯净93
-  - 🌍 全球备用01 | ssrsub | http | US | 纯净89
-  - 🌍 全球备用02 | 0xRadikal-verified | vless | SG | 纯净82
-  - 🌍 全球保留待测01 | cheshi888-all | vless | 纯净96
-  - 🌍 全球保留待测02 | OpenRay | vless | 纯净84
+  - 🌍 全球精选01 | cheshi888-all | vless | TW | 纯净96
+  - 🌍 全球保留待测01 | ssrsub | http | 纯净93
+  - 🌍 全球保留待测02 | ssrsub | http | 纯净89
+  - 🌍 全球保留待测03 | 0xRadikal-verified | vless | 纯净82
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球精选01 | ssrsub | http | US | 纯净93
+  - 🌍 全球精选01 | cheshi888-all | vless | TW | 纯净96
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -88,16 +75,15 @@ proxy-groups:
   proxies: *id001
 - name: 🧰 备用组
   type: select
-  proxies: &id002
-  - 🌍 全球备用01 | ssrsub | http | US | 纯净89
-  - 🌍 全球备用02 | 0xRadikal-verified | vless | SG | 纯净82
+  proxies: *id001
 - name: 🆘 保命组
   type: select
-  proxies: *id002
+  proxies: *id001
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | cheshi888-all | vless | 纯净96
-  - 🌍 全球保留待测02 | OpenRay | vless | 纯净84
+  - 🌍 全球保留待测01 | ssrsub | http | 纯净93
+  - 🌍 全球保留待测02 | ssrsub | http | 纯净89
+  - 🌍 全球保留待测03 | 0xRadikal-verified | vless | 纯净82
 rules:
 - MATCH,🌍 全球高纯净
