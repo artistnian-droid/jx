@@ -1,12 +1,40 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 13:16 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 1 | candidates 22947 alive 2000
+# Updated: 2026-12-31 14:39 Asia/Shanghai | premium 0 backup 2 lifeline 0 retained 1 | candidates 23882 alive 1991
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用01 | Butterfiy-all | vless | JP | 纯净84
+  type: vless
+  server: 203.137.165.164
+  port: 57554
+  uuid: 9c7501fb-4e23-44d8-9a9e-973807ae4f35
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
+- name: 🌍 全球备用02 | looomix | vless | JP | 纯净84
+  type: vless
+  server: 178.105.133.160
+  port: 4443
+  uuid: c780af16-aa21-487b-82c1-fe6cc2e63b3a
+  udp: true
+  tls: true
+  servername: 2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: 2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev
+- name: 🌍 全球保留待测01 | OpenRay | vless | 纯净84
   type: vless
   server: 154.31.112.237
   port: 26418
@@ -18,12 +46,6 @@ proxies:
     path: /@Marisa_kristifp=chrome
     headers:
       Host: ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev
-- name: 🌍 全球保留待测01 | passionsu-su | http | 纯净91
-  port: 443
-  server: 206.223.183.16
-  skip-cert-verify: true
-  tls: true
-  type: http
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -33,12 +55,14 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球保留待测01 | passionsu-su | http | 纯净91
+  - 🌍 全球备用01 | Butterfiy-all | vless | JP | 纯净84
+  - 🌍 全球备用02 | looomix | vless | JP | 纯净84
+  - 🌍 全球保留待测01 | OpenRay | vless | 纯净84
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
+  - 🌍 全球备用01 | Butterfiy-all | vless | JP | 纯净84
+  - 🌍 全球备用02 | looomix | vless | JP | 纯净84
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -54,6 +78,6 @@ proxy-groups:
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | passionsu-su | http | 纯净91
+  - 🌍 全球保留待测01 | OpenRay | vless | 纯净84
 rules:
 - MATCH,🌍 全球高纯净
