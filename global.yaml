@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 19:35 Asia/Shanghai | premium 9 backup 20 lifeline 0 retained 0 | cumulative merged slices
+# Updated: 2026-12-31 20:01 Asia/Shanghai | premium 10 backup 19 lifeline 0 retained 0 | cumulative merged slices
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -71,7 +71,7 @@ proxies:
   type: http
   server: 45.5.57.121
   port: 3128
-- name: 🌍 全球备用01 | ssrsub | http | US | 纯净89
+- name: 🌍 全球精选10 | ssrsub | http | US | 纯净90
   password: None
   port: 443
   server: 12.202.180.118
@@ -81,13 +81,13 @@ proxies:
   type: http
   udp: true
   username: ''
-- name: 🌍 全球备用02 | passionsu-su | http | US | 纯净88
+- name: 🌍 全球备用01 | passionsu-su | http | US | 纯净88
   port: 9443
   server: 23.161.192.97
   skip-cert-verify: true
   tls: true
   type: http
-- name: 🌍 全球备用03 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用02 | OpenRay | vless | JP | 纯净84
   type: vless
   server: 185.125.103.62
   port: 8082
@@ -99,7 +99,7 @@ proxies:
     path: /@Marisa_kristifp=firefox
     headers:
       Host: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-- name: 🌍 全球备用04 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用03 | OpenRay | vless | JP | 纯净84
   type: vless
   server: 142.91.101.39
   port: 627
@@ -111,7 +111,7 @@ proxies:
     path: /@Marisa_kristifp=chrome
     headers:
       Host: 9qohadlkywguh.hlf9x1796lkopyju2kplt9c9smz1vyuv0u8azzk.workers.dev
-- name: 🌍 全球备用05 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用04 | OpenRay | vless | JP | 纯净84
   type: vless
   server: 203.137.165.164
   port: 57554
@@ -123,7 +123,7 @@ proxies:
     path: /@Marisa_kristifp=chrome
     headers:
       Host: kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev
-- name: 🌍 全球备用06 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用05 | OpenRay | vless | JP | 纯净84
   type: vless
   server: 45.77.241.190
   port: 8441
@@ -135,7 +135,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev
-- name: 🌍 全球备用07 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用06 | OpenRay | vless | JP | 纯净84
   type: vless
   server: 79.137.199.52
   port: 21
@@ -147,7 +147,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
-- name: 🌍 全球备用08 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用07 | OpenRay | vless | JP | 纯净84
   type: vless
   server: 5.9.117.252
   port: 4433
@@ -159,7 +159,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: 9-7u3b6e.wzkija0v0du4yhk6jfyfafml3nh22kne.workers.dev
-- name: 🌍 全球备用09 | OpenRay | vless | DE | 纯净84
+- name: 🌍 全球备用08 | OpenRay | vless | DE | 纯净84
   type: vless
   server: 172.66.44.124
   port: 8443
@@ -171,7 +171,7 @@ proxies:
     path: /9BozNyvQ8VdRvsYX?ed=2560
     headers:
       Host: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
-- name: 🌍 全球备用10 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用09 | OpenRay | vless | JP | 纯净84
   type: vless
   server: 188.34.142.174
   port: 444
@@ -183,7 +183,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: 9-7u3b6e.wzkija0v0du4yhk6jfyfafml3nh22kne.workers.dev
-- name: 🌍 全球备用11 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用10 | OpenRay | vless | JP | 纯净84
   type: vless
   server: 107.191.53.86
   port: 4798
@@ -195,7 +195,7 @@ proxies:
     path: /@Marisa_kristifp=chrome
     headers:
       Host: d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev
-- name: 🌍 全球备用12 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用11 | OpenRay | vless | JP | 纯净84
   type: vless
   server: 80.240.18.227
   port: 10051
@@ -207,7 +207,7 @@ proxies:
     path: /@Marisa_kristifp=chrome
     headers:
       Host: o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev
-- name: 🌍 全球备用13 | chenbaomei0532 | vless | JP | 纯净84
+- name: 🌍 全球备用12 | chenbaomei0532 | vless | JP | 纯净84
   server: 109.120.155.155
   port: 444
   udp: true
@@ -222,7 +222,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
-- name: 🌍 全球备用14 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用13 | OpenRay | vless | JP | 纯净84
   type: vless
   server: 154.31.112.237
   port: 26418
@@ -234,7 +234,7 @@ proxies:
     path: /@Marisa_kristifp=chrome
     headers:
       Host: ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev
-- name: 🌍 全球备用15 | OpenRay | vless | JP | 纯净84
+- name: 🌍 全球备用14 | OpenRay | vless | JP | 纯净84
   type: vless
   server: 172.105.241.119
   port: 1916
@@ -246,7 +246,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
-- name: 🌍 全球备用16 | looomix | vless | JP | 纯净84
+- name: 🌍 全球备用15 | looomix | vless | JP | 纯净84
   type: vless
   server: 178.105.133.160
   port: 4443
@@ -260,7 +260,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: 2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev
-- name: 🌍 全球备用17 | nodepulse-fast | vless | JP | 纯净84
+- name: 🌍 全球备用16 | nodepulse-fast | vless | JP | 纯净84
   server: 129.153.71.28
   port: 28863
   udp: true
@@ -275,7 +275,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-- name: 🌍 全球备用18 | cheshi888-all | vless | JP | 纯净84
+- name: 🌍 全球备用17 | cheshi888-all | vless | JP | 纯净84
   server: 89.22.224.146
   port: 43788
   udp: true
@@ -290,7 +290,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
-- name: 🌍 全球备用19 | looomix | vless | DE | 纯净82
+- name: 🌍 全球备用18 | looomix | vless | DE | 纯净82
   type: vless
   server: 8.6.112.0
   port: 443
@@ -304,7 +304,7 @@ proxies:
     path: /gkOut3g6sZDs9hSO
     headers:
       Host: worker3.tixid15058.workers.dev
-- name: 🌍 全球备用20 | OpenRay | vless | DE | 纯净82
+- name: 🌍 全球备用19 | OpenRay | vless | DE | 纯净82
   type: vless
   server: fans.liverpool.qzz.io
   port: 2053
@@ -332,26 +332,26 @@ proxy-groups:
   - 🌍 全球精选07 | Ruk1ng001 | http | TW | 纯净94
   - 🌍 全球精选08 | ssrsub | http | US | 纯净94
   - 🌍 全球精选09 | proxifly-http | http | PE | 纯净92
-  - 🌍 全球备用01 | ssrsub | http | US | 纯净89
-  - 🌍 全球备用02 | passionsu-su | http | US | 纯净88
+  - 🌍 全球精选10 | ssrsub | http | US | 纯净90
+  - 🌍 全球备用01 | passionsu-su | http | US | 纯净88
+  - 🌍 全球备用02 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用03 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用04 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用05 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用06 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用07 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用08 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用09 | OpenRay | vless | DE | 纯净84
+  - 🌍 全球备用08 | OpenRay | vless | DE | 纯净84
+  - 🌍 全球备用09 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用10 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用11 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用12 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用13 | chenbaomei0532 | vless | JP | 纯净84
+  - 🌍 全球备用12 | chenbaomei0532 | vless | JP | 纯净84
+  - 🌍 全球备用13 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用14 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用15 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用16 | looomix | vless | JP | 纯净84
-  - 🌍 全球备用17 | nodepulse-fast | vless | JP | 纯净84
-  - 🌍 全球备用18 | cheshi888-all | vless | JP | 纯净84
-  - 🌍 全球备用19 | looomix | vless | DE | 纯净82
-  - 🌍 全球备用20 | OpenRay | vless | DE | 纯净82
+  - 🌍 全球备用15 | looomix | vless | JP | 纯净84
+  - 🌍 全球备用16 | nodepulse-fast | vless | JP | 纯净84
+  - 🌍 全球备用17 | cheshi888-all | vless | JP | 纯净84
+  - 🌍 全球备用18 | looomix | vless | DE | 纯净82
+  - 🌍 全球备用19 | OpenRay | vless | DE | 纯净82
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
@@ -364,6 +364,7 @@ proxy-groups:
   - 🌍 全球精选07 | Ruk1ng001 | http | TW | 纯净94
   - 🌍 全球精选08 | ssrsub | http | US | 纯净94
   - 🌍 全球精选09 | proxifly-http | http | PE | 纯净92
+  - 🌍 全球精选10 | ssrsub | http | US | 纯净90
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -373,25 +374,24 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies:
-  - 🌍 全球备用01 | ssrsub | http | US | 纯净89
-  - 🌍 全球备用02 | passionsu-su | http | US | 纯净88
+  - 🌍 全球备用01 | passionsu-su | http | US | 纯净88
+  - 🌍 全球备用02 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用03 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用04 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用05 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用06 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用07 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用08 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用09 | OpenRay | vless | DE | 纯净84
+  - 🌍 全球备用08 | OpenRay | vless | DE | 纯净84
+  - 🌍 全球备用09 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用10 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用11 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用12 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用13 | chenbaomei0532 | vless | JP | 纯净84
+  - 🌍 全球备用12 | chenbaomei0532 | vless | JP | 纯净84
+  - 🌍 全球备用13 | OpenRay | vless | JP | 纯净84
   - 🌍 全球备用14 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用15 | OpenRay | vless | JP | 纯净84
-  - 🌍 全球备用16 | looomix | vless | JP | 纯净84
-  - 🌍 全球备用17 | nodepulse-fast | vless | JP | 纯净84
-  - 🌍 全球备用18 | cheshi888-all | vless | JP | 纯净84
-  - 🌍 全球备用19 | looomix | vless | DE | 纯净82
-  - 🌍 全球备用20 | OpenRay | vless | DE | 纯净82
+  - 🌍 全球备用15 | looomix | vless | JP | 纯净84
+  - 🌍 全球备用16 | nodepulse-fast | vless | JP | 纯净84
+  - 🌍 全球备用17 | cheshi888-all | vless | JP | 纯净84
+  - 🌍 全球备用18 | looomix | vless | DE | 纯净82
+  - 🌍 全球备用19 | OpenRay | vless | DE | 纯净82
 rules:
 - MATCH,🌍 全球高纯净
