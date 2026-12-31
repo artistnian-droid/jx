@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 10:34 Asia/Shanghai | premium 1 backup 2 lifeline 0 retained 3 | candidates 22635 alive 1975
+# Updated: 2026-12-31 11:00 Asia/Shanghai | premium 2 backup 3 lifeline 0 retained 2 | candidates 22762 alive 2007
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -14,7 +14,57 @@ proxies:
   password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
-- name: 🌍 全球备用01 | 735754647 | vless | DE | 纯净82
+- name: 🌍 全球精选02 | peasoft | http | TW | 纯净94
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+- name: 🌍 全球备用01 | OpenRay | vless | DE | 纯净82
+  type: vless
+  server: 172.67.235.78
+  port: 443
+  uuid: 775c9d67-2ef3-47e8-8e23-656b68333da8
+  tls: true
+  servername: web-flow-263808-gw.poryya22o.workers.dev
+  network: ws
+  ws-opts:
+    path: /1e0b190b5bbf9d36
+    headers:
+      Host: web-flow-263808-gw.poryya22o.workers.dev
+- name: 🌍 全球备用02 | chenbaomei0532 | vless | SG | 纯净82
+  server: 109.120.155.155
+  port: 444
+  udp: true
+  type: vless
+  uuid: 99ab6748-3d57-4562-9451-843c15960b9b
+  tls: true
+  servername: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
+- name: 🌍 全球备用03 | anaer | vless | US | 纯净80
+  type: vless
+  network: ws
+  server: 172.66.0.172
+  port: 2083
+  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
+  servername: wk1.f1w.de5.net
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  tfo: false
+  client-fingerprint: chrome
+  ws-opts:
+    headers:
+      Host: wk1.f1w.de5.net
+    path: /
+- name: 🌍 全球保留待测01 | 735754647 | vless | 纯净82
   type: vless
   server: 172.66.47.56
   port: 443
@@ -28,7 +78,7 @@ proxies:
     path: /
     headers:
       Host: k9-85j.pages.dev
-- name: 🌍 全球备用02 | 735754647 | vless | US | 纯净80
+- name: 🌍 全球保留待测02 | 735754647 | vless | 纯净80
   type: vless
   server: saas.sin.fan
   port: 443
@@ -42,35 +92,6 @@ proxies:
     path: /
     headers:
       Host: 8a4cf836.ys1.ccwu.cc
-- name: 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净84
-  port: 7149
-  server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
-  tls: true
-  type: http
-- name: 🌍 全球保留待测02 | OpenRay | vless | 纯净82
-  type: vless
-  server: 172.67.235.78
-  port: 443
-  uuid: 775c9d67-2ef3-47e8-8e23-656b68333da8
-  tls: true
-  servername: web-flow-263808-gw.poryya22o.workers.dev
-  network: ws
-  ws-opts:
-    path: /1e0b190b5bbf9d36
-    headers:
-      Host: web-flow-263808-gw.poryya22o.workers.dev
-- name: 🌍 全球保留待测03 | OpenRay | vless | 纯净82
-  type: vless
-  server: 172.66.157.141
-  port: 2083
-  uuid: d21d1bf2-206a-41c6-a40c-49bdd1f6f3be
-  tls: true
-  servername: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev
-  network: ws
-  ws-opts:
-    path: /c216a10ece89acba
-    headers:
-      Host: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -81,15 +102,17 @@ proxy-groups:
   - 🆘 保命组
   - 🕐 保留待测组
   - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
-  - 🌍 全球备用01 | 735754647 | vless | DE | 纯净82
-  - 🌍 全球备用02 | 735754647 | vless | US | 纯净80
-  - 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净84
-  - 🌍 全球保留待测02 | OpenRay | vless | 纯净82
-  - 🌍 全球保留待测03 | OpenRay | vless | 纯净82
+  - 🌍 全球精选02 | peasoft | http | TW | 纯净94
+  - 🌍 全球备用01 | OpenRay | vless | DE | 纯净82
+  - 🌍 全球备用02 | chenbaomei0532 | vless | SG | 纯净82
+  - 🌍 全球备用03 | anaer | vless | US | 纯净80
+  - 🌍 全球保留待测01 | 735754647 | vless | 纯净82
+  - 🌍 全球保留待测02 | 735754647 | vless | 纯净80
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
   - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
+  - 🌍 全球精选02 | peasoft | http | TW | 纯净94
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -99,16 +122,16 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies: &id002
-  - 🌍 全球备用01 | 735754647 | vless | DE | 纯净82
-  - 🌍 全球备用02 | 735754647 | vless | US | 纯净80
+  - 🌍 全球备用01 | OpenRay | vless | DE | 纯净82
+  - 🌍 全球备用02 | chenbaomei0532 | vless | SG | 纯净82
+  - 🌍 全球备用03 | anaer | vless | US | 纯净80
 - name: 🆘 保命组
   type: select
   proxies: *id002
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | Ruk1ng001 | http | 纯净84
-  - 🌍 全球保留待测02 | OpenRay | vless | 纯净82
-  - 🌍 全球保留待测03 | OpenRay | vless | 纯净82
+  - 🌍 全球保留待测01 | 735754647 | vless | 纯净82
+  - 🌍 全球保留待测02 | 735754647 | vless | 纯净80
 rules:
 - MATCH,🌍 全球高纯净
