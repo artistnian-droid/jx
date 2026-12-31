@@ -1,12 +1,24 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 12:48 Asia/Shanghai | premium 1 backup 0 lifeline 0 retained 0 | candidates 22933 alive 2017
+# Updated: 2026-12-31 13:16 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 1 | candidates 22947 alive 2000
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球精选01 | passionsu-su | http | CA | 纯净91
+- name: 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
+  type: vless
+  server: 154.31.112.237
+  port: 26418
+  uuid: d2535b77-609e-4482-a163-17b915d17150
+  tls: true
+  servername: ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chrome
+    headers:
+      Host: ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev
+- name: 🌍 全球保留待测01 | passionsu-su | http | 纯净91
   port: 443
   server: 206.223.183.16
   skip-cert-verify: true
@@ -20,11 +32,13 @@ proxy-groups:
   - ⭐ 精选组
   - 🧰 备用组
   - 🆘 保命组
-  - 🌍 全球精选01 | passionsu-su | http | CA | 纯净91
+  - 🕐 保留待测组
+  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
+  - 🌍 全球保留待测01 | passionsu-su | http | 纯净91
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球精选01 | passionsu-su | http | CA | 纯净91
+  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -37,5 +51,9 @@ proxy-groups:
 - name: 🆘 保命组
   type: select
   proxies: *id001
+- name: 🕐 保留待测组
+  type: select
+  proxies:
+  - 🌍 全球保留待测01 | passionsu-su | http | 纯净91
 rules:
 - MATCH,🌍 全球高纯净
