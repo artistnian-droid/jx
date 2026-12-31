@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 09:38 Asia/Shanghai | premium 1 backup 1 lifeline 0 retained 3 | candidates 22670 alive 2012
+# Updated: 2026-12-31 10:04 Asia/Shanghai | premium 1 backup 3 lifeline 0 retained 0 | candidates 22639 alive 1985
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -14,42 +14,35 @@ proxies:
   password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
-- name: 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+- name: 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净84
   port: 7149
   server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
   tls: true
   type: http
-- name: 🌍 全球保留待测01 | peasoft | http | 纯净94
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 1443
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: 🌍 全球保留待测02 | OpenRay | vless | 纯净84
+- name: 🌍 全球备用02 | OpenRay | vless | DE | 纯净82
   type: vless
-  server: 79.137.199.52
-  port: 21
-  uuid: 763e2ddd-c830-4f4f-801c-f6f2c3418d4f
-  tls: true
-  servername: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
-- name: 🌍 全球保留待测03 | OpenRay | vless | 纯净80
-  type: vless
-  server: xstack.mahanfixe.workers.dev
+  server: 172.67.235.78
   port: 443
-  uuid: a8b1d666-d3ba-4b17-90c4-ba7514c74f78
+  uuid: 775c9d67-2ef3-47e8-8e23-656b68333da8
   tls: true
-  servername: xstack.mahanfixe.workers.dev
+  servername: web-flow-263808-gw.poryya22o.workers.dev
   network: ws
   ws-opts:
-    path: /xiron
+    path: /1e0b190b5bbf9d36
     headers:
-      Host: xstack.mahanfixe.workers.dev
+      Host: web-flow-263808-gw.poryya22o.workers.dev
+- name: 🌍 全球备用03 | OpenRay | vless | DE | 纯净82
+  type: vless
+  server: 172.66.157.141
+  port: 2083
+  uuid: d21d1bf2-206a-41c6-a40c-49bdd1f6f3be
+  tls: true
+  servername: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev
+  network: ws
+  ws-opts:
+    path: /c216a10ece89acba
+    headers:
+      Host: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -58,12 +51,10 @@ proxy-groups:
   - ⭐ 精选组
   - 🧰 备用组
   - 🆘 保命组
-  - 🕐 保留待测组
   - 🌍 全球精选01 | cheshi888-residential | trojan | TW | 纯净96
-  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
-  - 🌍 全球保留待测01 | peasoft | http | 纯净94
-  - 🌍 全球保留待测02 | OpenRay | vless | 纯净84
-  - 🌍 全球保留待测03 | OpenRay | vless | 纯净80
+  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净84
+  - 🌍 全球备用02 | OpenRay | vless | DE | 纯净82
+  - 🌍 全球备用03 | OpenRay | vless | DE | 纯净82
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
@@ -77,15 +68,11 @@ proxy-groups:
 - name: 🧰 备用组
   type: select
   proxies: &id002
-  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净85
+  - 🌍 全球备用01 | Ruk1ng001 | http | MK | 纯净84
+  - 🌍 全球备用02 | OpenRay | vless | DE | 纯净82
+  - 🌍 全球备用03 | OpenRay | vless | DE | 纯净82
 - name: 🆘 保命组
   type: select
   proxies: *id002
-- name: 🕐 保留待测组
-  type: select
-  proxies:
-  - 🌍 全球保留待测01 | peasoft | http | 纯净94
-  - 🌍 全球保留待测02 | OpenRay | vless | 纯净84
-  - 🌍 全球保留待测03 | OpenRay | vless | 纯净80
 rules:
 - MATCH,🌍 全球高纯净
