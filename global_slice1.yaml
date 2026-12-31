@@ -1,35 +1,29 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 10:34 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 2 | candidates 22635 alive 2066
+# Updated: 2026-12-31 11:01 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 1 | candidates 22762 alive 2074
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球备用01 | passionsu-su | http | CA | 纯净83
+- name: 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
+  type: vless
+  server: 107.191.53.86
+  port: 4798
+  uuid: 51dfdf6f-4e83-4502-8cfb-29f4ae60f191
+  tls: true
+  servername: d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chrome
+    headers:
+      Host: d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev
+- name: 🌍 全球保留待测01 | passionsu-su | http | 纯净83
   port: 443
   server: 206.223.183.16
   skip-cert-verify: true
   tls: true
   type: http
-- name: 🌍 全球保留待测01 | proxifly-http | http | 纯净92
-  type: http
-  server: 45.5.57.121
-  port: 3128
-- name: 🌍 全球保留待测02 | 735754647 | vless | 纯净82
-  type: vless
-  server: 104.17.225.199
-  port: 443
-  uuid: e56059f1-5a1a-4d0a-a2d0-58ecb4eb2f3f
-  udp: true
-  tls: true
-  servername: ezaccess-project-f62c30.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /eyJqdW5rIjoiZWlPODVjTnhnaSIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0
-    headers:
-      Host: ezaccess-project-f62c30.pages.dev
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -39,13 +33,12 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球备用01 | passionsu-su | http | CA | 纯净83
-  - 🌍 全球保留待测01 | proxifly-http | http | 纯净92
-  - 🌍 全球保留待测02 | 735754647 | vless | 纯净82
+  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
+  - 🌍 全球保留待测01 | passionsu-su | http | 纯净83
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球备用01 | passionsu-su | http | CA | 纯净83
+  - 🌍 全球备用01 | OpenRay | vless | JP | 纯净84
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -61,7 +54,6 @@ proxy-groups:
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | proxifly-http | http | 纯净92
-  - 🌍 全球保留待测02 | 735754647 | vless | 纯净82
+  - 🌍 全球保留待测01 | passionsu-su | http | 纯净83
 rules:
 - MATCH,🌍 全球高纯净
