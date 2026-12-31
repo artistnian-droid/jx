@@ -1,12 +1,21 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2026-12-31 17:23 Asia/Shanghai | premium 0 backup 1 lifeline 0 retained 1 | candidates 23690 alive 1882
+# Updated: 2026-12-31 18:14 Asia/Shanghai | premium 1 backup 0 lifeline 0 retained 1 | candidates 23699 alive 1863
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌍 全球备用01 | Butterfiy-all | vless | JP | 纯净82
+- name: 🌍 全球精选01 | ssrsub | http | TW | 纯净94
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  udp: true
+  sni: twmoon1-cdn-route.couldflare-cdn.com
+- name: 🌍 全球保留待测01 | Butterfiy-all | vless | 纯净82
   type: vless
   server: 37.120.222.70
   port: 8082
@@ -20,13 +29,6 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: c6dbx99g6stb418qeo.t3jmlj0r152zji4htdkm9.workers.dev
-- name: 🌍 全球保留待测01 | ssrsub | http | 纯净97
-  port: 7149
-  server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
-  tls: true
-  type: http
-  udp: true
-  sni: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -36,12 +38,12 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🌍 全球备用01 | Butterfiy-all | vless | JP | 纯净82
-  - 🌍 全球保留待测01 | ssrsub | http | 纯净97
+  - 🌍 全球精选01 | ssrsub | http | TW | 纯净94
+  - 🌍 全球保留待测01 | Butterfiy-all | vless | 纯净82
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🌍 全球备用01 | Butterfiy-all | vless | JP | 纯净82
+  - 🌍 全球精选01 | ssrsub | http | TW | 纯净94
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -57,6 +59,6 @@ proxy-groups:
 - name: 🕐 保留待测组
   type: select
   proxies:
-  - 🌍 全球保留待测01 | ssrsub | http | 纯净97
+  - 🌍 全球保留待测01 | Butterfiy-all | vless | 纯净82
 rules:
 - MATCH,🌍 全球高纯净
