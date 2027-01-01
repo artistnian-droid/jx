@@ -496,7 +496,7 @@ def load_cumulative_entries():
             if not tier:
                 continue
             parts = [x.strip() for x in name.split("|")]
-            m = re.search(r"纯净(\d+)", name)
+            m = re.search(r"(?:纯净|原分)(\d+)", name)
             out.append({"proxy": pr,
                         "src": parts[1] if len(parts) > 1 else "prev",
                         "score": int(m.group(1)) if m else None,
@@ -681,13 +681,16 @@ def main():
         print(f"cumulative tcp-fail still retested via mihomo: {len(_cum_tcp_fail)}",flush=True)
         alive=_cum_tcp_fail+alive
     print(f"mihomo cap {len(alive)} top server scores {[(_pre.get(i['ip']) or {}).get('score') for i in alive[:20]]}",flush=True)
+    # Dedicated light-load retest for the baseline first (29 entries in
+    # their own mihomo shards, not competing with ~4500 candidates for
+    # delay-test slots); missed entries get a second chance inside the
+    # main test below.
     _cum_input=[i for i in alive if i.get("cumulative")]
-    alive = mihomo_test(alive)
-    _passed_ids={id(i) for i in alive}
-    _cum_missed=[i for i in _cum_input if id(i) not in _passed_ids]
-    if _cum_missed:
-        print(f"cumulative retest retry for {len(_cum_missed)} missed",flush=True)
-        alive = alive + mihomo_test(_cum_missed)
+    _cum_real=mihomo_test(_cum_input) if _cum_input else []
+    _cum_passed_ids={id(i) for i in _cum_real}
+    print(f"cumulative dedicated retest passed {len(_cum_real)}/{len(_cum_input)}",flush=True)
+    _main_input=[i for i in alive if id(i) not in _cum_passed_ids]
+    alive = _cum_real + mihomo_test(_main_input)
     for i in alive:
         i["ip"] = i.get("exit_ip") or i["ip"]
         i["latency_ms"] = i.get("delay_ms", i.get("latency_ms"))
@@ -859,14 +862,24 @@ def main():
                          f"{q.get('type')} | 纯净{e.get('score')}")
         proxies.append(q)
         retained_names.append(q["name"])
-    cumulative_names = []
-    for n, e in enumerate(cumulative_retained, 1):
-        q = dict(e["proxy"])
-        q["name"] = (f"🌍 全球累积保留{n:02d} | {e.get('src', 'cumulative')} | "
-                     f"{q.get('type')} | 原分{e.get('score')} | "
-                     f"累积基线·本轮未过复测·待实测")
-        proxies.append(q)
-        cumulative_names.append(q["name"])
+    # Baseline entries that missed this round's retest keep their
+    # accumulated tier (premium stays in the premium group, backup in the
+    # backup group) with an explicit not-requalified label and their
+    # original score, so one weak cloud round cannot shrink the published
+    # premium count Wei is waiting to device-test. They are excluded from
+    # auto-select below: only this round's requalified nodes auto-route.
+    cumulative_names, cum_premium_names, cum_backup_names = [], [], []
+    for tag, tier, names_out in (("精选", "premium", cum_premium_names),
+                                 ("备用", "backup", cum_backup_names)):
+        group = [e for e in cumulative_retained if e.get("tier") == tier]
+        for n, e in enumerate(group, 1):
+            q = dict(e["proxy"])
+            q["name"] = (f"🌍 全球{tag}累积{n:02d} | {e.get('src', 'cumulative')} | "
+                         f"{q.get('type')} | 原分{e.get('score')} | "
+                         f"累积基线·本轮未过复测·待实测")
+            proxies.append(q)
+            names_out.append(q["name"])
+            cumulative_names.append(q["name"])
     auto = premium_names or backup_names
     config = {
         "mixed-port": 7890, "allow-lan": True, "mode": "rule",
@@ -876,31 +889,33 @@ def main():
             {"name": "🌍 全球高纯净", "type": "select",
              "proxies": ["♻️ 自动选择", "⭐ 精选组", "🧰 备用组", "🆘 保命组"]
                         + (["🕐 保留待测组"] if retained_names else [])
-                        + (["🧲 累积保留组"] if cumulative_names else [])
-                        + premium_names + backup_names + lifeline_names
-                        + retained_names + cumulative_names},
+                        + premium_names + cum_premium_names
+                        + backup_names + cum_backup_names + lifeline_names
+                        + retained_names},
             {"name": "♻️ 自动选择", "type": "url-test", "proxies": auto,
              "url": "http://www.gstatic.com/generate_204",
              "interval": 300, "tolerance": 50},
             {"name": "⭐ 精选组", "type": "select",
-             "proxies": premium_names or backup_names},
+             "proxies": (premium_names + cum_premium_names) or backup_names},
             {"name": "🧰 备用组", "type": "select",
-             "proxies": backup_names or premium_names},
+             "proxies": (backup_names + cum_backup_names) or premium_names},
             {"name": "🆘 保命组", "type": "select",
              "proxies": lifeline_names or backup_names or premium_names},
         ] + ([{"name": "🕐 保留待测组", "type": "select",
-               "proxies": retained_names}] if retained_names else [])
-          + ([{"name": "🧲 累积保留组", "type": "select",
-               "proxies": cumulative_names}] if cumulative_names else []),
+               "proxies": retained_names}] if retained_names else []),
         "rules": ["MATCH,🌍 全球高纯净"],
     }
     now = datetime.datetime.now(
         datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     header = ("# Global clean nodes (premium = real-connect + exit + ipfinal purity"
               f">={MIN_SCORE}; backup = purity>={BACKUP_MIN_SCORE})\n"
-              f"# Updated: {now} Asia/Shanghai | premium {len(premium)} "
-              f"backup {len(backup)} lifeline {len(lifeline)} retained {len(retained)} "
-              f"cumulative {len(merged_cumulative)} cumulative_retained {len(cumulative_retained)} "
+              f"# Updated: {now} Asia/Shanghai | "
+              f"premium {len(premium) + len(cum_premium_names)} "
+              f"(requalified {len(premium)} cumulative {len(cum_premium_names)}) "
+              f"backup {len(backup) + len(cum_backup_names)} "
+              f"(requalified {len(backup)} cumulative {len(cum_backup_names)}) "
+              f"lifeline {len(lifeline)} retained {len(retained)} "
+              f"cumulative_baseline {len(merged_cumulative)} "
               f"| candidates {len(items)} alive {len(alive)}\n")
     text = header + yaml.safe_dump(config, allow_unicode=True,
                                    sort_keys=False, width=1000)
