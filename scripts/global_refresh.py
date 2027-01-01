@@ -413,6 +413,7 @@ def mihomo_test(items):
     return real
 
 POOL_FILE = f"global_pool{_SLICE}.json"
+CUMULATIVE_FILE = f"global_cumulative{_SLICE}.json"  # Wei 2027-01-02: cumulative baseline, protected until device-tested/removed
 RETAINED_FILE = f"global_retained{_SLICE}.json"  # Wei 2026-12-30: keep prev premium/backup one extra round
 RETAINED_MAX = 20
 BACKUP_MIN_SCORE = 80
@@ -460,6 +461,90 @@ def load_retained_state():
     return prev, [], []
 
 
+def load_cumulative_entries():
+    """Cumulative baseline entries {proxy,src,score,tier,last_pass}.
+
+    Wei 2027-01-02 root fix: the premium set accumulated over many mining
+    rounds is a baseline, not one refresh output. It lives in
+    global_cumulative.json apart from the published file, is fed back into
+    every refresh for retesting, and is never dropped by a single run:
+    entries that pass re-enter premium/backup on the unchanged lines,
+    entries that do not pass stay published in a clearly labelled
+    cumulative-retained group (never auto-select, never relabelled as
+    premium) and stay in the baseline for the next round, until Wei
+    device-tests the set or orders removals. Fallback when the state file
+    is absent: derive the baseline from the current published premium/
+    backup so the first run after this change is already protected."""
+    try:
+        st = json.load(open(CUMULATIVE_FILE, encoding="utf-8"))
+        entries = st.get("entries") if isinstance(st, dict) else st
+        out = [e for e in (entries or [])
+               if isinstance(e, dict) and (e.get("proxy") or {}).get("server")]
+        if out:
+            return out
+    except Exception:
+        pass
+    out = []
+    try:
+        doc = yaml.safe_load(open(OUTPUT, encoding="utf-8")) or {}
+        for pr in doc.get("proxies") or []:
+            name = str(pr.get("name", ""))
+            if "保留" in name:
+                continue
+            tier = ("premium" if "全球精选" in name
+                    else "backup" if "全球备用" in name else None)
+            if not tier:
+                continue
+            parts = [x.strip() for x in name.split("|")]
+            m = re.search(r"纯净(\d+)", name)
+            out.append({"proxy": pr,
+                        "src": parts[1] if len(parts) > 1 else "prev",
+                        "score": int(m.group(1)) if m else None,
+                        "tier": tier})
+    except Exception:
+        pass
+    return out
+
+
+def merge_cumulative(old_entries, premium, backup, today):
+    """Merge this round's passers into the baseline. Existing entries are
+    kept (score/tier refreshed when they pass again); new premium/backup
+    passers are added. Nothing is removed here: removal waits for Wei's
+    device test or explicit order, so a single weak round cannot shrink
+    the accumulated set."""
+    merged = {}
+    for e in old_entries:
+        pr = e.get("proxy") or {}
+        if pr.get("server"):
+            merged[_endpoint_key(pr)] = dict(e)
+    for tier, group in (("premium", premium), ("backup", backup)):
+        for i in group:
+            k = _endpoint_key(i["proxy"])
+            old = merged.get(k, {})
+            merged[k] = {"proxy": i["proxy"], "src": i["src"],
+                         "score": i["score"], "tier": tier,
+                         "first_seen": old.get("first_seen", today),
+                         "last_pass": today}
+    return sorted(merged.values(),
+                  key=lambda e: (-(e.get("score") or 0), str(e.get("src"))))
+
+
+def compute_cumulative_retained(cumulative_entries, current_groups):
+    """Baseline entries that did not re-qualify this round. They stay
+    published, labelled as cumulative-retained with their original score,
+    instead of vanishing or being passed off as premium."""
+    passed = {_endpoint_key(i["proxy"]) for g in current_groups for i in g}
+    out, seen = [], set()
+    for e in cumulative_entries:
+        pr = e.get("proxy") or {}
+        k = _endpoint_key(pr)
+        if not pr.get("server") or k in seen or k in passed:
+            continue
+        out.append(e)
+        seen.add(k)
+    return out
+
+
 def compute_retained(prev, force, current_groups, longterm=()):
     """Return (retained_entries, passed_keys).
     force entries are always retained once (rescue seed) and removed from
@@ -496,6 +581,28 @@ def main():
     known = {(str(i["proxy"].get("server", "")).lower(),
               str(i["proxy"].get("port", "")),
               str(i["proxy"].get("type", "")).lower()) for i in items}
+    # Cumulative baseline first: feed every accumulated premium/backup
+    # endpoint back in for retesting. Matched by endpoint+protocol; when a
+    # source still carries the endpoint its (possibly rotated) credentials
+    # are the ones retested, otherwise the baseline copy is.
+    cumulative_entries = load_cumulative_entries()
+    by_key = {_endpoint_key(i["proxy"]): i for i in items}
+    cum_added = 0
+    for e in cumulative_entries:
+        pr = e.get("proxy") or {}
+        k = _endpoint_key(pr)
+        if k in by_key:
+            by_key[k]["cumulative"] = e
+        elif pr.get("server"):
+            item = {"src": e.get("src", "cumulative"), "proxy": pr,
+                    "seen": 1, "cumulative": e}
+            items.append(item)
+            by_key[k] = item
+            known.add(k)
+            cum_added += 1
+    print(f"cumulative baseline {len(cumulative_entries)}, "
+          f"refed {cum_added}, already in sources "
+          f"{len(cumulative_entries) - cum_added}")
     pool_added = 0
     for e in pool:
         pr = e.get("proxy") or {}
@@ -514,7 +621,7 @@ def main():
     _sm=re.fullmatch(r"(\d+)/(\d+)",os.environ.get("GLOBAL_SLICE_MOD",""))
     if _sm:
         _si,_sn=int(_sm.group(1)),int(_sm.group(2))
-        alive=[i for i in alive if int(hashlib.md5(i["ip"].encode()).hexdigest(),16)%_sn==_si]
+        alive=[i for i in alive if i.get("cumulative") or int(hashlib.md5(i["ip"].encode()).hexdigest(),16)%_sn==_si]
         print(f"slice {_si}/{_sn} alive {len(alive)}")
     print(f"ALIVE {len(alive)}/{len(items)}",
           collections.Counter(i["src"] for i in alive))
@@ -556,19 +663,35 @@ def main():
         nm=str(i["proxy"].get("name",""))
         res=0 if ("residential" in i["src"] or "家宽" in nm) else 1
         prev=0 if _endpoint_key(i["proxy"]) in _prev_keys or i.get("pool") else 1
-        return (prev,-sc,i.get("_nonhost",1),res,-i.get("seen",1),i.get("latency_ms") or 9999)
+        cum=0 if i.get("cumulative") else 1
+        return (cum,prev,-sc,i.get("_nonhost",1),res,-i.get("seen",1),i.get("latency_ms") or 9999)
     alive.sort(key=_prio)
     _perip={}; _div=[]
     for i in alive:
+        if i.get("cumulative"):
+            _div.append(i); continue  # baseline retest is never capped away
         n=_perip.get(i["ip"],0)
         if n<4: _div.append(i); _perip[i["ip"]]=n+1
     alive=_div[:4500]
+    # Baseline entries whose TCP probe failed still get the real mihomo
+    # retest: one transient probe must not demote an accumulated node.
+    _in_ids={id(i) for i in alive}
+    _cum_tcp_fail=[i for i in items if i.get("cumulative") and id(i) not in _in_ids]
+    if _cum_tcp_fail:
+        print(f"cumulative tcp-fail still retested via mihomo: {len(_cum_tcp_fail)}",flush=True)
+        alive=_cum_tcp_fail+alive
     print(f"mihomo cap {len(alive)} top server scores {[(_pre.get(i['ip']) or {}).get('score') for i in alive[:20]]}",flush=True)
+    _cum_input=[i for i in alive if i.get("cumulative")]
     alive = mihomo_test(alive)
+    _passed_ids={id(i) for i in alive}
+    _cum_missed=[i for i in _cum_input if id(i) not in _passed_ids]
+    if _cum_missed:
+        print(f"cumulative retest retry for {len(_cum_missed)} missed",flush=True)
+        alive = alive + mihomo_test(_cum_missed)
     for i in alive:
         i["ip"] = i.get("exit_ip") or i["ip"]
         i["latency_ms"] = i.get("delay_ms", i.get("latency_ms"))
-    ips = sorted({i["ip"] for i in alive})
+    ips = sorted({i["ip"] for i in alive if i.get("ip")})
     print(f"purity check {len(ips)} unique IPs")
     purity = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
@@ -623,8 +746,22 @@ def main():
     # their own select group only -- never in auto-select. Strict lines
     # unchanged. Next round they are gone (state prev is rewritten below).
     prev_entries, force_entries, longterm_entries = load_retained_state()
+    cumulative_retained = compute_cumulative_retained(
+        cumulative_entries, (premium, backup, lifeline))
+    _cum_keys = {_endpoint_key(e["proxy"]) for e in cumulative_entries
+                 if (e.get("proxy") or {}).get("server")}
+    # Baseline entries are protected by the cumulative group below; do not
+    # also spend the one-round retained slots on them.
+    prev_entries = [e for e in prev_entries
+                    if _endpoint_key(e.get("proxy") or {}) not in _cum_keys]
     retained, passed_keys = compute_retained(
         prev_entries, force_entries, (premium, backup, lifeline), longterm_entries)
+    print(f"CUMULATIVE baseline {len(cumulative_entries)} "
+          f"requalified {len(cumulative_entries) - len(cumulative_retained)} "
+          f"cumulative-retained {len(cumulative_retained)}")
+    for e in cumulative_retained:
+        print(f"  [累积保留] {e.get('src')} {(e.get('proxy') or {}).get('type')} "
+              f"orig_score={e.get('score')} tier={e.get('tier')}")
     force_keys = {_endpoint_key(e["proxy"]) for e in force_entries + longterm_entries
                   if (e.get("proxy") or {}).get("server")}
     if force_keys:
@@ -687,6 +824,14 @@ def main():
     with open(RETAINED_FILE, "w", encoding="utf-8") as f:
         json.dump({"prev": next_prev, "force": [], "longterm": longterm_entries}, f, ensure_ascii=False)
     print(f"retained state saved prev={len(next_prev)}")
+    merged_cumulative = merge_cumulative(
+        cumulative_entries, premium, backup, today)
+    with open(CUMULATIVE_FILE, "w", encoding="utf-8") as f:
+        json.dump({"entries": merged_cumulative, "updated": today,
+                   "protected_until": "wei_device_test_or_removal"},
+                  f, ensure_ascii=False)
+    print(f"cumulative baseline saved {len(merged_cumulative)} "
+          f"(was {len(cumulative_entries)})")
     try:
         _cache={k:v for k,v in _PURITY_CACHE.items() if v and v.get("score") is not None}
         with open(f"purity_cache{_SLICE}.json","w",encoding="utf-8") as f: json.dump(_cache,f,ensure_ascii=False)
@@ -714,6 +859,14 @@ def main():
                          f"{q.get('type')} | 纯净{e.get('score')}")
         proxies.append(q)
         retained_names.append(q["name"])
+    cumulative_names = []
+    for n, e in enumerate(cumulative_retained, 1):
+        q = dict(e["proxy"])
+        q["name"] = (f"🌍 全球累积保留{n:02d} | {e.get('src', 'cumulative')} | "
+                     f"{q.get('type')} | 原分{e.get('score')} | "
+                     f"累积基线·本轮未过复测·待实测")
+        proxies.append(q)
+        cumulative_names.append(q["name"])
     auto = premium_names or backup_names
     config = {
         "mixed-port": 7890, "allow-lan": True, "mode": "rule",
@@ -723,7 +876,9 @@ def main():
             {"name": "🌍 全球高纯净", "type": "select",
              "proxies": ["♻️ 自动选择", "⭐ 精选组", "🧰 备用组", "🆘 保命组"]
                         + (["🕐 保留待测组"] if retained_names else [])
-                        + premium_names + backup_names + lifeline_names + retained_names},
+                        + (["🧲 累积保留组"] if cumulative_names else [])
+                        + premium_names + backup_names + lifeline_names
+                        + retained_names + cumulative_names},
             {"name": "♻️ 自动选择", "type": "url-test", "proxies": auto,
              "url": "http://www.gstatic.com/generate_204",
              "interval": 300, "tolerance": 50},
@@ -734,7 +889,9 @@ def main():
             {"name": "🆘 保命组", "type": "select",
              "proxies": lifeline_names or backup_names or premium_names},
         ] + ([{"name": "🕐 保留待测组", "type": "select",
-               "proxies": retained_names}] if retained_names else []),
+               "proxies": retained_names}] if retained_names else [])
+          + ([{"name": "🧲 累积保留组", "type": "select",
+               "proxies": cumulative_names}] if cumulative_names else []),
         "rules": ["MATCH,🌍 全球高纯净"],
     }
     now = datetime.datetime.now(
@@ -742,16 +899,21 @@ def main():
     header = ("# Global clean nodes (premium = real-connect + exit + ipfinal purity"
               f">={MIN_SCORE}; backup = purity>={BACKUP_MIN_SCORE})\n"
               f"# Updated: {now} Asia/Shanghai | premium {len(premium)} "
-              f"backup {len(backup)} lifeline {len(lifeline)} retained {len(retained)} | candidates {len(items)} alive {len(alive)}\n")
+              f"backup {len(backup)} lifeline {len(lifeline)} retained {len(retained)} "
+              f"cumulative {len(merged_cumulative)} cumulative_retained {len(cumulative_retained)} "
+              f"| candidates {len(items)} alive {len(alive)}\n")
     text = header + yaml.safe_dump(config, allow_unicode=True,
                                    sort_keys=False, width=1000)
     d = yaml.safe_load(text)
     names = [p["name"] for p in d["proxies"]]
-    assert len(names) == len(premium) + len(backup) + len(lifeline) + len(retained) and len(set(names)) == len(names)
+    assert len(names) == (len(premium) + len(backup) + len(lifeline)
+                          + len(retained) + len(cumulative_retained)) \
+        and len(set(names)) == len(names)
     for p in d["proxies"]:
         assert p.get("server") and p.get("port") and p.get("type"), p
     _auto = next(g for g in d["proxy-groups"] if g["name"] == "♻️ 自动选择")
     assert not (set(_auto["proxies"]) & set(retained_names)), "retained in auto-select"
+    assert not (set(_auto["proxies"]) & set(cumulative_names)), "cumulative-retained in auto-select"
     with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write(text)
     print("OK", OUTPUT, "bytes", len(text.encode("utf-8")))
