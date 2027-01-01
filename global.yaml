@@ -1,5 +1,5 @@
 # Global clean nodes (premium = real-connect + exit + ipfinal purity>=90; backup = purity>=80)
-# Updated: 2027-01-02 01:19 Asia/Shanghai | premium 8 (requalified 3 cumulative 5) backup 21 (requalified 1 cumulative 20) lifeline 0 retained 0 cumulative_baseline 29 | candidates 22612 alive 2341
+# Updated: 2027-01-02 01:52 Asia/Shanghai | premium 10 (requalified 3 cumulative 7) backup 19 (requalified 0 cumulative 19) lifeline 0 retained 0 cumulative_baseline 29 | candidates 22627 alive 2221
 mixed-port: 7890
 allow-lan: true
 mode: rule
@@ -27,42 +27,7 @@ proxies:
     short-id: 67e88077ab331caa
   servername: www.cloudflare.com
   client-fingerprint: chrome
-- name: 🌍 全球精选03 | ssrsub | http | US | 纯净93
-  port: 443
-  server: 12.202.180.10
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🌍 全球备用01 | ssrsub | http | US | 纯净85
-  password: None
-  port: 443
-  server: 12.202.180.118
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  type: http
-  udp: true
-  username: ''
-- name: 🌍 全球精选累积01 | Ruk1ng001 | http | 原分97 | 累积基线·本轮未过复测·待实测
-  port: 7149
-  server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
-  tls: true
-  type: http
-- name: 🌍 全球精选累积02 | Ruk1ng001 | http | 原分97 | 累积基线·本轮未过复测·待实测
-  port: 7173
-  server: 06h5j1dp1r0fut5csato7vtsfa1i21qvepb58bbuomp1pb8thdkdpmkjuo.by-us-fmt-5-edge-4.bringyour.com
-  tls: true
-  type: http
-- name: 🌍 全球精选累积03 | ProxyRift-light | ss | 原分95 | 累积基线·本轮未过复测·待实测
-  type: ss
-  server: 107.174.178.50
-  port: 10093
-  cipher: aes-128-gcm
-  password: zbks5bFgbYeSpZyEQ6QY0Xiw
-  udp: true
-- name: 🌍 全球精选累积04 | peasoft | http | 原分94 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球精选03 | peasoft | http | TW | 纯净94
   password: exaxgqkKkd0TAMrCxeonWg==
   port: 1443
   server: twmoon1-cdn-route.couldflare-cdn.com
@@ -72,23 +37,58 @@ proxies:
   type: http
   udp: true
   username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: 🌍 全球精选累积05 | proxifly-http | http | 原分92 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球精选累积01 | passionsu-su | http | 原分97 | 累积基线·本轮未过复测·待实测
+  port: 443
+  server: 206.223.183.16
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: 🌍 全球精选累积02 | Ruk1ng001 | http | 原分97 | 累积基线·本轮未过复测·待实测
+  port: 7149
+  server: 06h5j3dbmoe80gsq68nepackfuas58luss33v0dr0puj5o67qbvlgbdf10.by-us-fmt-5-edge-3.bringyour.com
+  tls: true
+  type: http
+- name: 🌍 全球精选累积03 | Ruk1ng001 | http | 原分97 | 累积基线·本轮未过复测·待实测
+  port: 7173
+  server: 06h5j1dp1r0fut5csato7vtsfa1i21qvepb58bbuomp1pb8thdkdpmkjuo.by-us-fmt-5-edge-4.bringyour.com
+  tls: true
+  type: http
+- name: 🌍 全球精选累积04 | ProxyRift-light | ss | 原分95 | 累积基线·本轮未过复测·待实测
+  type: ss
+  server: 107.174.178.50
+  port: 10093
+  cipher: aes-128-gcm
+  password: zbks5bFgbYeSpZyEQ6QY0Xiw
+  udp: true
+- name: 🌍 全球精选累积05 | ssrsub | http | 原分94 | 累积基线·本轮未过复测·待实测
+  port: 443
+  server: 12.202.180.10
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🌍 全球精选累积06 | proxifly-http | http | 原分92 | 累积基线·本轮未过复测·待实测
   type: http
   server: 45.5.57.121
   port: 3128
+- name: 🌍 全球精选累积07 | ssrsub | http | 原分90 | 累积基线·本轮未过复测·待实测
+  password: None
+  port: 443
+  server: 12.202.180.118
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  tls: true
+  type: http
+  udp: true
+  username: ''
 - name: 🌍 全球备用累积01 | passionsu-su | http | 原分88 | 累积基线·本轮未过复测·待实测
   port: 9443
   server: 23.161.192.97
   skip-cert-verify: true
   tls: true
   type: http
-- name: 🌍 全球备用累积02 | passionsu-su | http | 原分86 | 累积基线·本轮未过复测·待实测
-  port: 443
-  server: 206.223.183.16
-  skip-cert-verify: true
-  tls: true
-  type: http
-- name: 🌍 全球备用累积03 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积02 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 185.125.103.62
   port: 8082
@@ -100,7 +100,7 @@ proxies:
     path: /@Marisa_kristifp=firefox
     headers:
       Host: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-- name: 🌍 全球备用累积04 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积03 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 142.91.101.39
   port: 627
@@ -112,7 +112,7 @@ proxies:
     path: /@Marisa_kristifp=chrome
     headers:
       Host: 9qohadlkywguh.hlf9x1796lkopyju2kplt9c9smz1vyuv0u8azzk.workers.dev
-- name: 🌍 全球备用累积05 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积04 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 203.137.165.164
   port: 57554
@@ -124,7 +124,7 @@ proxies:
     path: /@Marisa_kristifp=chrome
     headers:
       Host: kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev
-- name: 🌍 全球备用累积06 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积05 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 45.77.241.190
   port: 8441
@@ -136,7 +136,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev
-- name: 🌍 全球备用累积07 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积06 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 79.137.199.52
   port: 21
@@ -148,7 +148,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
-- name: 🌍 全球备用累积08 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积07 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 5.9.117.252
   port: 4433
@@ -160,7 +160,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: 9-7u3b6e.wzkija0v0du4yhk6jfyfafml3nh22kne.workers.dev
-- name: 🌍 全球备用累积09 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积08 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 172.66.44.124
   port: 8443
@@ -172,7 +172,7 @@ proxies:
     path: /9BozNyvQ8VdRvsYX?ed=2560
     headers:
       Host: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
-- name: 🌍 全球备用累积10 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积09 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 188.34.142.174
   port: 444
@@ -184,7 +184,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: 9-7u3b6e.wzkija0v0du4yhk6jfyfafml3nh22kne.workers.dev
-- name: 🌍 全球备用累积11 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积10 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 107.191.53.86
   port: 4798
@@ -196,7 +196,7 @@ proxies:
     path: /@Marisa_kristifp=chrome
     headers:
       Host: d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev
-- name: 🌍 全球备用累积12 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积11 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 80.240.18.227
   port: 10051
@@ -208,6 +208,21 @@ proxies:
     path: /@Marisa_kristifp=chrome
     headers:
       Host: o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev
+- name: 🌍 全球备用累积12 | chenbaomei0532 | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  server: 109.120.155.155
+  port: 444
+  udp: true
+  type: vless
+  uuid: 99ab6748-3d57-4562-9451-843c15960b9b
+  tls: true
+  servername: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
 - name: 🌍 全球备用累积13 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 154.31.112.237
@@ -232,37 +247,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
-- name: 🌍 全球备用累积15 | chenbaomei0532 | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  server: 109.120.155.155
-  port: 444
-  udp: true
-  type: vless
-  uuid: 99ab6748-3d57-4562-9451-843c15960b9b
-  tls: true
-  servername: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
-- name: 🌍 全球备用累积16 | cheshi888-all | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  server: 89.22.224.146
-  port: 43788
-  udp: true
-  type: vless
-  uuid: 6fbd9bd1-ccd4-4e2f-a918-a0f871965763
-  tls: true
-  servername: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
-- name: 🌍 全球备用累积17 | looomix | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积15 | looomix | vless | 原分84 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 178.105.133.160
   port: 4443
@@ -276,7 +261,7 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: 2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev
-- name: 🌍 全球备用累积18 | nodepulse-fast | vless | 原分84 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积16 | nodepulse-fast | vless | 原分84 | 累积基线·本轮未过复测·待实测
   server: 129.153.71.28
   port: 28863
   udp: true
@@ -291,19 +276,22 @@ proxies:
     path: /@Marisa_kristi
     headers:
       Host: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-- name: 🌍 全球备用累积19 | OpenRay | vless | 原分82 | 累积基线·本轮未过复测·待实测
+- name: 🌍 全球备用累积17 | cheshi888-all | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  server: 89.22.224.146
+  port: 43788
+  udp: true
   type: vless
-  server: fans.liverpool.qzz.io
-  port: 2053
-  uuid: 2b8738de-1af5-4267-b101-c05707769ed4
+  uuid: 6fbd9bd1-ccd4-4e2f-a918-a0f871965763
   tls: true
-  servername: FaNs.livErpoOl.qZZ.io
+  servername: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /eyJqdW5rIjoiZXlpMnFWRURmWkp5ZCIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=?ed=2560
+    path: /@Marisa_kristi
     headers:
-      Host: fans.liverpool.qzz.io
-- name: 🌍 全球备用累积20 | looomix | vless | 原分82 | 累积基线·本轮未过复测·待实测
+      Host: ke859ch2gse1iery3hiz.e3q4a5mjld11kpj0zj8dq.workers.dev
+- name: 🌍 全球备用累积18 | looomix | vless | 原分82 | 累积基线·本轮未过复测·待实测
   type: vless
   server: 8.6.112.0
   port: 443
@@ -317,6 +305,18 @@ proxies:
     path: /gkOut3g6sZDs9hSO
     headers:
       Host: worker3.tixid15058.workers.dev
+- name: 🌍 全球备用累积19 | OpenRay | vless | 原分82 | 累积基线·本轮未过复测·待实测
+  type: vless
+  server: fans.liverpool.qzz.io
+  port: 2053
+  uuid: 2b8738de-1af5-4267-b101-c05707769ed4
+  tls: true
+  servername: FaNs.livErpoOl.qZZ.io
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoiZXlpMnFWRURmWkp5ZCIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=?ed=2560
+    headers:
+      Host: fans.liverpool.qzz.io
 proxy-groups:
 - name: 🌍 全球高纯净
   type: select
@@ -327,15 +327,16 @@ proxy-groups:
   - 🆘 保命组
   - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
   - 🌍 全球精选02 | cheshi888-residential | vless | TW | 纯净96
-  - 🌍 全球精选03 | ssrsub | http | US | 纯净93
-  - 🌍 全球精选累积01 | Ruk1ng001 | http | 原分97 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球精选03 | peasoft | http | TW | 纯净94
+  - 🌍 全球精选累积01 | passionsu-su | http | 原分97 | 累积基线·本轮未过复测·待实测
   - 🌍 全球精选累积02 | Ruk1ng001 | http | 原分97 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球精选累积03 | ProxyRift-light | ss | 原分95 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球精选累积04 | peasoft | http | 原分94 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球精选累积05 | proxifly-http | http | 原分92 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用01 | ssrsub | http | US | 纯净85
+  - 🌍 全球精选累积03 | Ruk1ng001 | http | 原分97 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球精选累积04 | ProxyRift-light | ss | 原分95 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球精选累积05 | ssrsub | http | 原分94 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球精选累积06 | proxifly-http | http | 原分92 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球精选累积07 | ssrsub | http | 原分90 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积01 | passionsu-su | http | 原分88 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积02 | passionsu-su | http | 原分86 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积02 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积03 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积04 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积05 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
@@ -345,21 +346,20 @@ proxy-groups:
   - 🌍 全球备用累积09 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积10 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积11 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积12 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积12 | chenbaomei0532 | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积13 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积14 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积15 | chenbaomei0532 | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积16 | cheshi888-all | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积17 | looomix | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积18 | nodepulse-fast | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积15 | looomix | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积16 | nodepulse-fast | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积17 | cheshi888-all | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积18 | looomix | vless | 原分82 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积19 | OpenRay | vless | 原分82 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积20 | looomix | vless | 原分82 | 累积基线·本轮未过复测·待实测
 - name: ♻️ 自动选择
   type: url-test
-  proxies:
+  proxies: &id001
   - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
   - 🌍 全球精选02 | cheshi888-residential | vless | TW | 纯净96
-  - 🌍 全球精选03 | ssrsub | http | US | 纯净93
+  - 🌍 全球精选03 | peasoft | http | TW | 纯净94
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -368,18 +368,19 @@ proxy-groups:
   proxies:
   - 🌍 全球精选01 | meroseem-residential | trojan | TW | 纯净96
   - 🌍 全球精选02 | cheshi888-residential | vless | TW | 纯净96
-  - 🌍 全球精选03 | ssrsub | http | US | 纯净93
-  - 🌍 全球精选累积01 | Ruk1ng001 | http | 原分97 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球精选03 | peasoft | http | TW | 纯净94
+  - 🌍 全球精选累积01 | passionsu-su | http | 原分97 | 累积基线·本轮未过复测·待实测
   - 🌍 全球精选累积02 | Ruk1ng001 | http | 原分97 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球精选累积03 | ProxyRift-light | ss | 原分95 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球精选累积04 | peasoft | http | 原分94 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球精选累积05 | proxifly-http | http | 原分92 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球精选累积03 | Ruk1ng001 | http | 原分97 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球精选累积04 | ProxyRift-light | ss | 原分95 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球精选累积05 | ssrsub | http | 原分94 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球精选累积06 | proxifly-http | http | 原分92 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球精选累积07 | ssrsub | http | 原分90 | 累积基线·本轮未过复测·待实测
 - name: 🧰 备用组
   type: select
   proxies:
-  - 🌍 全球备用01 | ssrsub | http | US | 纯净85
   - 🌍 全球备用累积01 | passionsu-su | http | 原分88 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积02 | passionsu-su | http | 原分86 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积02 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积03 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积04 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积05 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
@@ -389,18 +390,16 @@ proxy-groups:
   - 🌍 全球备用累积09 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积10 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积11 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积12 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积12 | chenbaomei0532 | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积13 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积14 | OpenRay | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积15 | chenbaomei0532 | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积16 | cheshi888-all | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积17 | looomix | vless | 原分84 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积18 | nodepulse-fast | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积15 | looomix | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积16 | nodepulse-fast | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积17 | cheshi888-all | vless | 原分84 | 累积基线·本轮未过复测·待实测
+  - 🌍 全球备用累积18 | looomix | vless | 原分82 | 累积基线·本轮未过复测·待实测
   - 🌍 全球备用累积19 | OpenRay | vless | 原分82 | 累积基线·本轮未过复测·待实测
-  - 🌍 全球备用累积20 | looomix | vless | 原分82 | 累积基线·本轮未过复测·待实测
 - name: 🆘 保命组
   type: select
-  proxies:
-  - 🌍 全球备用01 | ssrsub | http | US | 纯净85
+  proxies: *id001
 rules:
 - MATCH,🌍 全球高纯净
