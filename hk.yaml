@@ -1,12 +1,19 @@
 # Hong Kong nodes (strict: premium = alive + ipfinal purity>=60 + geo HK; backup = purity>=45)
-# Updated: 2027-01-01 10:59 Asia/Shanghai | premium 3 backup 4 lifeline 10 retained 5 | candidates 202 alive 47
+# Updated: 2027-01-02 06:20 Asia/Shanghai | premium 2 backup 3 lifeline 9 retained 5 | candidates 208 alive 41
 mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🇭🇰 香港精选01 | cheshi888-HK | vless | 纯净66
+- name: 🇭🇰 香港精选01 | zhuhaiuk | anytls | 纯净67
+  type: anytls
+  server: hk1.wmcdn.top
+  port: 2022
+  password: 7dae6af2-c9d9-421d-b083-46bb68ca72aa
+  udp: true
+  skip-cert-verify: true
+- name: 🇭🇰 香港精选02 | cheshi888-HK | vless | 纯净66
   server: 42.200.230.114
   port: 443
   udp: true
@@ -19,7 +26,148 @@ proxies:
     short-id: f3d8f175622f37
   servername: fastcdn.hoyoverse.com
   client-fingerprint: ios
-- name: 🇭🇰 香港精选02 | cheshi888-HK | vless | 纯净64
+- name: 🇭🇰 香港备用01 | ermaozi | vless | 纯净70
+  server: 39.109.101.59
+  port: 8443
+  type: vless
+  uuid: 938463b7-7a71-4d2a-872b-9db71009f440
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: gHy2BRFzbZlrW8568goKqlCQ-YpsG64iJuGMP_wtVTg
+    short-id: b23efa60
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇭🇰 香港备用02 | looomix | vless | 纯净51
+  type: vless
+  server: 209.9.201.184
+  port: 443
+  uuid: 6fd67056-b936-4e7c-bf43-fc4b69c965d8
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fastcdn.hoyoverse.com
+  client-fingerprint: ios
+  reality-opts:
+    public-key: k3nlGRWkGBxBsj97xuUU2n50Z2tcSpwVwp343h-6f3A
+    short-id: e9d638b375f67e5b
+- name: 🇭🇰 香港备用03 | cheshi888-HK | tuic | 纯净50
+  server: 1fd0c4d5-tk7400-tlbcwm-1rfon.pccw3.hyhuawei.com
+  port: 443
+  udp: true
+  type: tuic
+  uuid: aed1cc24-351d-11ef-ba52-f23c9164ca5d
+  password: aed1cc24-351d-11ef-ba52-f23c9164ca5d
+  sni: 1fd0c4d5-tk7400-tlbcwm-1rfon.pccw3.hyhuawei.com
+  skip-cert-verify: false
+  congestion-controller: bbr
+  udp-relay-mode: native
+  alpn:
+  - h3
+- name: 🇭🇰 香港保命01 | Au1rxx-HK | hysteria2 | 纯净23
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  port: 443
+  server: 202.146.222.29
+  skip-cert-verify: true
+  sni: "https://t.me/wangcai2ð\x9F\x87"
+  type: hysteria2
+- name: 🇭🇰 香港保命02 | passionsu-su | socks5 | 纯净18
+  type: socks5
+  server: 8.217.208.190
+  port: 3060
+  username: '123'
+  password: '123'
+- alterId: 0
+  cipher: auto
+  name: 🇭🇰 香港保命03 | Au1rxx-HK | vmess | 纯净15
+  network: tcp
+  port: 1270
+  server: 151.247.44.8
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇭🇰 香港保命04 | Au1rxx-HK | vmess | 纯净15
+  network: tcp
+  port: 11371
+  server: 151.247.44.6
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- cipher: aes-256-gcm
+  name: 🇭🇰 香港保命05 | peasoft | ss | 纯净15
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.44.9
+  type: ss
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: 🇭🇰 香港保命06 | Au1rxx-HK | vless | 纯净15
+  network: tcp
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 151.247.44.7
+  servername: cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- name: 🇭🇰 香港保命07 | Au1rxx-HK | hysteria2 | 纯净0
+  password: b0917015b656b3dd2286b5633af0c5c1
+  port: 50160
+  server: 31.57.248.176
+  skip-cert-verify: true
+  sni: ''
+  type: hysteria2
+- name: 🇭🇰 香港保命08 | looomix | vless | 纯净0
+  type: vless
+  server: 8.217.1.203
+  port: 8443
+  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
+    short-id: 0bf55f64
+- name: 🇭🇰 香港保命09 | cheshi888-HK | hysteria2 | 纯净0
+  server: 152.32.254.68
+  port: 5010
+  udp: true
+  type: hysteria2
+  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
+  sni: 152.32.254.68
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
+- name: 🇭🇰 香港长期保留01 | Ruk1ng001 | http | 纯净39 | 手机实测活·敏感账号别走
+  port: 443
+  server: fan.240104.xyz
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- password: '111'
+  port: 11211
+  server: 47.243.173.50
+  type: socks5
+  username: '111'
+  name: 🇭🇰 香港长期保留02 | vpn-sub-links | socks5 | 纯净0 | 手机实测活·敏感账号别走
+- name: 🇭🇰 香港保留待测03 | cheshi888-HK | vless | 纯净64
   server: 5.181.20.49
   port: 443
   udp: true
@@ -30,7 +178,7 @@ proxies:
   servername: app2.mediaarkest.com
   skip-cert-verify: false
   client-fingerprint: firefox
-- name: 🇭🇰 香港精选03 | ripaojiedian | vless | 纯净60
+- name: 🇭🇰 香港保留待测04 | ripaojiedian | vless | 纯净60
   server: 191.223.39.205
   port: 443
   type: vless
@@ -46,21 +194,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇭🇰 香港备用01 | ermaozi | vless | 纯净70
-  server: 39.109.101.59
-  port: 8443
-  type: vless
-  uuid: 938463b7-7a71-4d2a-872b-9db71009f440
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: gHy2BRFzbZlrW8568goKqlCQ-YpsG64iJuGMP_wtVTg
-    short-id: b23efa60
-  servername: www.microsoft.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇭🇰 香港备用02 | looomix | vless | 纯净70
+- name: 🇭🇰 香港保留待测05 | looomix | vless | 纯净70
   type: vless
   server: 39.109.101.59
   port: 443
@@ -73,184 +207,6 @@ proxies:
   reality-opts:
     public-key: gHy2BRFzbZlrW8568goKqlCQ-YpsG64iJuGMP_wtVTg
     short-id: b23efa60
-- name: 🇭🇰 香港备用03 | looomix | vless | 纯净51
-  type: vless
-  server: 209.9.201.184
-  port: 443
-  uuid: 6fd67056-b936-4e7c-bf43-fc4b69c965d8
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: fastcdn.hoyoverse.com
-  client-fingerprint: ios
-  reality-opts:
-    public-key: k3nlGRWkGBxBsj97xuUU2n50Z2tcSpwVwp343h-6f3A
-    short-id: e9d638b375f67e5b
-- name: 🇭🇰 香港备用04 | cheshi888-HK | tuic | 纯净47
-  server: 1fd0c4d5-tk7400-tlbcwm-1rfon.pccw3.hyhuawei.com
-  port: 443
-  udp: true
-  type: tuic
-  uuid: aed1cc24-351d-11ef-ba52-f23c9164ca5d
-  password: aed1cc24-351d-11ef-ba52-f23c9164ca5d
-  sni: 1fd0c4d5-tk7400-tlbcwm-1rfon.pccw3.hyhuawei.com
-  skip-cert-verify: false
-  congestion-controller: bbr
-  udp-relay-mode: native
-  alpn:
-  - h3
-- name: 🇭🇰 香港保命01 | cheshi888-HK | vless | 纯净30
-  server: 85.155.149.171
-  port: 443
-  udp: true
-  type: vless
-  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
-    short-id: 131762b75bb6de0e
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-- name: 🇭🇰 香港保命02 | Au1rxx-HK | hysteria2 | 纯净23
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  port: 443
-  server: 202.146.222.29
-  skip-cert-verify: true
-  sni: "https://t.me/wangcai2ð\x9F\x87"
-  type: hysteria2
-- name: 🇭🇰 香港保命03 | passionsu-su | socks5 | 纯净19
-  type: socks5
-  server: 8.210.157.145
-  port: 6666
-  username: '6666'
-  password: '6666'
-- name: 🇭🇰 香港保命04 | zhuhaiuk | socks5 | 纯净18
-  type: socks5
-  server: 8.217.208.190
-  port: 3060
-  username: '123'
-  password: '123'
-- alterId: 0
-  cipher: auto
-  name: 🇭🇰 香港保命05 | Au1rxx-HK | vmess | 纯净15
-  network: tcp
-  port: 1270
-  server: 151.247.44.8
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: 🇭🇰 香港保命06 | Au1rxx-HK | vmess | 纯净15
-  network: tcp
-  port: 11371
-  server: 151.247.44.6
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- cipher: aes-256-gcm
-  name: 🇭🇰 香港保命07 | passionsu-su | ss | 纯净15
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.247.44.9
-  type: ss
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: 🇭🇰 香港保命08 | Au1rxx-HK | vless | 纯净15
-  network: tcp
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  server: 151.247.44.7
-  servername: cloudflare.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-- name: 🇭🇰 香港保命09 | looomix | vless | 纯净11
-  type: vless
-  server: 209.9.201.21
-  port: 443
-  uuid: 7dc278be-437f-4688-8a7b-09a487f13a54
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.thermofisher.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: NkdR-D11X0PAwRCMuG3uY1Mb_Yy0HdUqCUbl1lglfAM
-    short-id: 4a8c6254
-- name: 🇭🇰 香港保命10 | yy1588133 | vless | 纯净0
-  server: 8.217.1.203
-  port: 8443
-  type: vless
-  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
-    short-id: 0bf55f64
-  servername: www.apple.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇭🇰 香港长期保留01 | Ruk1ng001 | http | 纯净39 | 手机实测活·敏感账号别走
-  port: 443
-  server: fan.240104.xyz
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
-- password: '111'
-  port: 11211
-  server: 47.243.173.50
-  type: socks5
-  username: '111'
-  name: 🇭🇰 香港长期保留02 | vpn-sub-links | socks5 | 纯净0 | 手机实测活·敏感账号别走
-- name: 🇭🇰 香港保留待测03 | looomix | vless | 纯净65
-  type: vless
-  server: 108.165.255.247
-  port: 443
-  uuid: 788e3dcd-678d-4f3b-9d05-21bba808d0a3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.microsoft.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: mqhLngU5Ca_Hl55BBlHU1QhNtMuac176HZhMpDY1vgA
-    short-id: 4937bba3910cddd1
-- name: 🇭🇰 香港保留待测04 | looomix | vless | 纯净81
-  type: vless
-  server: 103.158.117.233
-  port: 1443
-  uuid: cfdece4b-8f92-42ef-a9ff-ccc48dc92125
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: store.steampowered.com
-  client-fingerprint: edge
-  reality-opts:
-    public-key: UbVfStAqDtGD2-dQyqvQgXtIJeo1uQAVq5SNnhYX60w
-- name: 🇭🇰 香港保留待测05 | cheshi888-HK | hysteria2 | 纯净50
-  server: 149.104.3.16
-  port: 43474
-  udp: true
-  type: hysteria2
-  password: vhujj2s8lhdqi0i5
-  sni: 149.104.3.16
-  skip-cert-verify: false
-  obfs: salamander
-  obfs-password: sk5qeik477no18ep
 proxy-groups:
 - name: 🇭🇰 香港节点
   type: select
@@ -260,34 +216,30 @@ proxy-groups:
   - 🧰 备用组
   - 🆘 保命组
   - 🕐 保留待测组
-  - 🇭🇰 香港精选01 | cheshi888-HK | vless | 纯净66
-  - 🇭🇰 香港精选02 | cheshi888-HK | vless | 纯净64
-  - 🇭🇰 香港精选03 | ripaojiedian | vless | 纯净60
+  - 🇭🇰 香港精选01 | zhuhaiuk | anytls | 纯净67
+  - 🇭🇰 香港精选02 | cheshi888-HK | vless | 纯净66
   - 🇭🇰 香港备用01 | ermaozi | vless | 纯净70
-  - 🇭🇰 香港备用02 | looomix | vless | 纯净70
-  - 🇭🇰 香港备用03 | looomix | vless | 纯净51
-  - 🇭🇰 香港备用04 | cheshi888-HK | tuic | 纯净47
-  - 🇭🇰 香港保命01 | cheshi888-HK | vless | 纯净30
-  - 🇭🇰 香港保命02 | Au1rxx-HK | hysteria2 | 纯净23
-  - 🇭🇰 香港保命03 | passionsu-su | socks5 | 纯净19
-  - 🇭🇰 香港保命04 | zhuhaiuk | socks5 | 纯净18
-  - 🇭🇰 香港保命05 | Au1rxx-HK | vmess | 纯净15
-  - 🇭🇰 香港保命06 | Au1rxx-HK | vmess | 纯净15
-  - 🇭🇰 香港保命07 | passionsu-su | ss | 纯净15
-  - 🇭🇰 香港保命08 | Au1rxx-HK | vless | 纯净15
-  - 🇭🇰 香港保命09 | looomix | vless | 纯净11
-  - 🇭🇰 香港保命10 | yy1588133 | vless | 纯净0
+  - 🇭🇰 香港备用02 | looomix | vless | 纯净51
+  - 🇭🇰 香港备用03 | cheshi888-HK | tuic | 纯净50
+  - 🇭🇰 香港保命01 | Au1rxx-HK | hysteria2 | 纯净23
+  - 🇭🇰 香港保命02 | passionsu-su | socks5 | 纯净18
+  - 🇭🇰 香港保命03 | Au1rxx-HK | vmess | 纯净15
+  - 🇭🇰 香港保命04 | Au1rxx-HK | vmess | 纯净15
+  - 🇭🇰 香港保命05 | peasoft | ss | 纯净15
+  - 🇭🇰 香港保命06 | Au1rxx-HK | vless | 纯净15
+  - 🇭🇰 香港保命07 | Au1rxx-HK | hysteria2 | 纯净0
+  - 🇭🇰 香港保命08 | looomix | vless | 纯净0
+  - 🇭🇰 香港保命09 | cheshi888-HK | hysteria2 | 纯净0
   - 🇭🇰 香港长期保留01 | Ruk1ng001 | http | 纯净39 | 手机实测活·敏感账号别走
   - 🇭🇰 香港长期保留02 | vpn-sub-links | socks5 | 纯净0 | 手机实测活·敏感账号别走
-  - 🇭🇰 香港保留待测03 | looomix | vless | 纯净65
-  - 🇭🇰 香港保留待测04 | looomix | vless | 纯净81
-  - 🇭🇰 香港保留待测05 | cheshi888-HK | hysteria2 | 纯净50
+  - 🇭🇰 香港保留待测03 | cheshi888-HK | vless | 纯净64
+  - 🇭🇰 香港保留待测04 | ripaojiedian | vless | 纯净60
+  - 🇭🇰 香港保留待测05 | looomix | vless | 纯净70
 - name: ♻️ 自动选择
   type: url-test
   proxies: &id001
-  - 🇭🇰 香港精选01 | cheshi888-HK | vless | 纯净66
-  - 🇭🇰 香港精选02 | cheshi888-HK | vless | 纯净64
-  - 🇭🇰 香港精选03 | ripaojiedian | vless | 纯净60
+  - 🇭🇰 香港精选01 | zhuhaiuk | anytls | 纯净67
+  - 🇭🇰 香港精选02 | cheshi888-HK | vless | 纯净66
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -298,29 +250,27 @@ proxy-groups:
   type: select
   proxies:
   - 🇭🇰 香港备用01 | ermaozi | vless | 纯净70
-  - 🇭🇰 香港备用02 | looomix | vless | 纯净70
-  - 🇭🇰 香港备用03 | looomix | vless | 纯净51
-  - 🇭🇰 香港备用04 | cheshi888-HK | tuic | 纯净47
+  - 🇭🇰 香港备用02 | looomix | vless | 纯净51
+  - 🇭🇰 香港备用03 | cheshi888-HK | tuic | 纯净50
 - name: 🆘 保命组
   type: select
   proxies:
-  - 🇭🇰 香港保命01 | cheshi888-HK | vless | 纯净30
-  - 🇭🇰 香港保命02 | Au1rxx-HK | hysteria2 | 纯净23
-  - 🇭🇰 香港保命03 | passionsu-su | socks5 | 纯净19
-  - 🇭🇰 香港保命04 | zhuhaiuk | socks5 | 纯净18
-  - 🇭🇰 香港保命05 | Au1rxx-HK | vmess | 纯净15
-  - 🇭🇰 香港保命06 | Au1rxx-HK | vmess | 纯净15
-  - 🇭🇰 香港保命07 | passionsu-su | ss | 纯净15
-  - 🇭🇰 香港保命08 | Au1rxx-HK | vless | 纯净15
-  - 🇭🇰 香港保命09 | looomix | vless | 纯净11
-  - 🇭🇰 香港保命10 | yy1588133 | vless | 纯净0
+  - 🇭🇰 香港保命01 | Au1rxx-HK | hysteria2 | 纯净23
+  - 🇭🇰 香港保命02 | passionsu-su | socks5 | 纯净18
+  - 🇭🇰 香港保命03 | Au1rxx-HK | vmess | 纯净15
+  - 🇭🇰 香港保命04 | Au1rxx-HK | vmess | 纯净15
+  - 🇭🇰 香港保命05 | peasoft | ss | 纯净15
+  - 🇭🇰 香港保命06 | Au1rxx-HK | vless | 纯净15
+  - 🇭🇰 香港保命07 | Au1rxx-HK | hysteria2 | 纯净0
+  - 🇭🇰 香港保命08 | looomix | vless | 纯净0
+  - 🇭🇰 香港保命09 | cheshi888-HK | hysteria2 | 纯净0
 - name: 🕐 保留待测组
   type: select
   proxies:
   - 🇭🇰 香港长期保留01 | Ruk1ng001 | http | 纯净39 | 手机实测活·敏感账号别走
   - 🇭🇰 香港长期保留02 | vpn-sub-links | socks5 | 纯净0 | 手机实测活·敏感账号别走
-  - 🇭🇰 香港保留待测03 | looomix | vless | 纯净65
-  - 🇭🇰 香港保留待测04 | looomix | vless | 纯净81
-  - 🇭🇰 香港保留待测05 | cheshi888-HK | hysteria2 | 纯净50
+  - 🇭🇰 香港保留待测03 | cheshi888-HK | vless | 纯净64
+  - 🇭🇰 香港保留待测04 | ripaojiedian | vless | 纯净60
+  - 🇭🇰 香港保留待测05 | looomix | vless | 纯净70
 rules:
 - MATCH,🇭🇰 香港节点
