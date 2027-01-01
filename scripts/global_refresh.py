@@ -521,8 +521,17 @@ def merge_cumulative(old_entries, premium, backup, today):
         for i in group:
             k = _endpoint_key(i["proxy"])
             old = merged.get(k, {})
+            # Tier is monotonic in the baseline: one round's purity dip
+            # (e.g. 97 -> 86 on the same exit) must not erode the
+            # accumulated premium set before Wei device-tests it. The
+            # published name still shows the original score as 原分 and
+            # the not-requalified label when it misses a round; only
+            # Wei's test or explicit removal demotes/removes it.
+            keep_tier = ("premium" if "premium" in (old.get("tier"), tier)
+                         else "backup")
             merged[k] = {"proxy": i["proxy"], "src": i["src"],
-                         "score": i["score"], "tier": tier,
+                         "score": max(old.get("score") or 0, i["score"]),
+                         "tier": keep_tier,
                          "first_seen": old.get("first_seen", today),
                          "last_pass": today}
     return sorted(merged.values(),
@@ -749,6 +758,20 @@ def main():
     # their own select group only -- never in auto-select. Strict lines
     # unchanged. Next round they are gone (state prev is rewritten below).
     prev_entries, force_entries, longterm_entries = load_retained_state()
+    # A baseline premium node that only requalifies as backup this round
+    # (purity dip) stays published as premium-cumulative, not demoted:
+    # tier erosion by single-round score fluctuation is exactly the
+    #刷掉 failure Wei ordered fixed. It is labelled not-requalified and
+    # kept out of auto-select, so nothing is passed off as fresh premium.
+    _cum_premium_keys = {_endpoint_key(e["proxy"]) for e in cumulative_entries
+                         if e.get("tier") == "premium"
+                         and (e.get("proxy") or {}).get("server")}
+    _demoted = [i for i in backup
+                if _endpoint_key(i["proxy"]) in _cum_premium_keys]
+    if _demoted:
+        print(f"cumulative premium purity-dip kept in premium tier: {len(_demoted)}")
+        backup = [i for i in backup
+                  if _endpoint_key(i["proxy"]) not in _cum_premium_keys]
     cumulative_retained = compute_cumulative_retained(
         cumulative_entries, (premium, backup, lifeline))
     _cum_keys = {_endpoint_key(e["proxy"]) for e in cumulative_entries
